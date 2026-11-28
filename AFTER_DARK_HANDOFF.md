@@ -30,7 +30,7 @@ node tests/after-dark-browser.mjs
 
 The browser test uses installed Chrome and Playwright. It checks startup, WebGL, walking, car entry and driving, exit, graphics switching, photo capture, carnival interaction and mobile controls. It writes actual screenshots, `gameplay.webm`, and `metrics.json` under `qa/after-dark/`. It uses `?qa=1` to skip the cinematic intro and move to the carnival for repeatable captures. Baseline comparison is made with `baseline-preview.html` generated from the pre-edition commit; this temporary file is not part of the edition.
 
-The local desktop and mobile regression passed with zero JavaScript errors and zero missing resources. That runner uses SwiftShader, so its 2 fps result is only a software smoke test. To check the hosted preview, set `AFTER_DARK_URL` to the preview URL and `SKIP_BASELINE=1`; output goes to `qa/hosted-preview/`.
+The local and hosted desktop/mobile regression passed with zero JavaScript errors and zero missing resources. The hosted run loaded in 16.0 seconds with a cold browser cache; [its metrics](qa/hosted-preview/metrics.json), [startup](qa/hosted-preview/after-start.png), [carnival](qa/hosted-preview/carnival-gameplay.png), and [mobile view](qa/hosted-preview/mobile-gameplay.png) are saved. That regression runner uses SwiftShader, so its 2 fps result is only a software smoke test. To repeat the hosted check, set `AFTER_DARK_URL` to the preview URL and `SKIP_BASELINE=1`.
 
 ### Real GPU drive profile
 
