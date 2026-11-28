@@ -56,7 +56,7 @@ await page.screenshot({ path: path.join(output, 'after-start.png') });
 await page.locator('#startButton').click();
 const beforeMove = await page.evaluate(() => window.__afterDarkQA.snapshot());
 await page.keyboard.down('w');
-await page.waitForTimeout(900);
+await page.waitForFunction(({ z }) => Math.abs(window.__afterDarkQA.snapshot().z - z) > 0.005, beforeMove, { timeout: 12000 });
 await page.keyboard.up('w');
 const afterMove = await page.evaluate(() => window.__afterDarkQA.snapshot());
 assert.notEqual(afterMove.z, beforeMove.z, 'Walking should move Chase');
@@ -66,7 +66,10 @@ await page.waitForFunction(() => window.__afterDarkQA.snapshot().driving, undefi
 assert.equal((await page.evaluate(() => window.__afterDarkQA.snapshot())).driving, true, 'E should enter a car');
 const carBefore = await page.evaluate(() => window.__afterDarkQA.snapshot());
 await page.keyboard.down('w');
-await page.waitForTimeout(2400);
+await page.waitForFunction(({ x, z }) => {
+  const current = window.__afterDarkQA.snapshot();
+  return current.carSpeed > 0 && Math.hypot(current.x - x, current.z - z) > 0.005;
+}, carBefore, { timeout: 12000 });
 await page.keyboard.up('w');
 const carAfter = await page.evaluate(() => window.__afterDarkQA.snapshot());
 assert.ok(carAfter.carSpeed > 0 && Math.hypot(carAfter.x - carBefore.x, carAfter.z - carBefore.z) > 0.005, 'Throttle should move the car');
