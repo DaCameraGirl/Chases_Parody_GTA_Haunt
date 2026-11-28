@@ -3035,6 +3035,29 @@ new GLTFLoader().load(
           uv[i * 2 + 1] = THREE.MathUtils.clamp(0.5 - pos.getY(i) / 0.96, 0, 1);
         }
         glbSkull.geometry.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+        // The old planar projection also printed Chase's face on the back
+        // of the skull. Give the rear hemisphere its own skin material so
+        // the rear silhouette reads as hair and head, not a second face.
+        const indices = glbSkull.geometry.index
+          ? Array.from(glbSkull.geometry.index.array)
+          : Array.from({ length: pos.count }, (_, i) => i);
+        const frontIndices = [];
+        const rearIndices = [];
+        for (let i = 0; i < indices.length; i += 3) {
+          const triangle = indices.slice(i, i + 3);
+          const z = triangle.reduce((sum, vertex) => sum + pos.getZ(vertex), 0) / 3;
+          (z >= 0 ? frontIndices : rearIndices).push(...triangle);
+        }
+        glbSkull.geometry.setIndex([...frontIndices, ...rearIndices]);
+        glbSkull.geometry.clearGroups();
+        glbSkull.geometry.addGroup(0, frontIndices.length, 0);
+        glbSkull.geometry.addGroup(frontIndices.length, rearIndices.length, 1);
+        const rearSkin = glbSkull.material.clone();
+        rearSkin.map = null;
+        rearSkin.color.set(0x8b634c);
+        rearSkin.emissive.set(0x29180f);
+        rearSkin.emissiveIntensity = 0.12;
+        glbSkull.material = [glbSkull.material, rearSkin];
       }
     }
 
@@ -3068,7 +3091,7 @@ let chaseGlbRoot = null;
 const bodyVariants = {};
 let activeBodyKey = null;
 const BODY_ANIM_FADE = 0.25;
-const CHASE_HEAD_HEIGHT_RATIO = 0.17;
+const CHASE_HEAD_HEIGHT_RATIO = 0.18;
 
 function loadBodyVariant(key, url, isPreferredDefault) {
   new GLTFLoader().load(
@@ -3157,6 +3180,7 @@ function loadBodyVariant(key, url, isPreferredDefault) {
       const headEndBone = model.getObjectByName("Head_end");
       if (chaseHeadTemplate && headBone && neckBone && headEndBone) {
         const headClone = chaseHeadTemplate.clone(true);
+        headClone.name = 'chase-head-attachment';
         headClone.position.set(0, 0, 0);
         headClone.rotation.set(0, 0, 0);
         headClone.scale.set(1, 1, 1);
@@ -3189,7 +3213,7 @@ function loadBodyVariant(key, url, isPreferredDefault) {
         headBone.matrixWorld.decompose(new THREE.Vector3(), new THREE.Quaternion(), boneWorldScale);
         if (headOwnHeight > 0 && boneWorldScale.x) {
           const headScale = (targetHeadSpan / headOwnHeight) / boneWorldScale.x;
-          headClone.scale.set(headScale * 1.25, headScale, headScale * 1.18);
+          headClone.scale.set(headScale * 1.35, headScale, headScale * 1.22);
         }
 
         headBone.add(headClone);
@@ -3199,11 +3223,16 @@ function loadBodyVariant(key, url, isPreferredDefault) {
         const currentWorldPos = headClone.getWorldPosition(new THREE.Vector3());
         const desiredWorldPos = currentWorldPos.add(new THREE.Vector3(
           neckWorldPos.x - fittedCenter.x,
-          neckWorldPos.y - fittedBox.min.y - targetHeadSpan * 0.35,
+          neckWorldPos.y - fittedBox.min.y - 0.15,
           neckWorldPos.z - fittedCenter.z
         ));
         headBone.worldToLocal(desiredWorldPos);
         headClone.position.copy(desiredWorldPos);
+        headClone.updateWorldMatrix(true, true);
+        const headAnchor = new THREE.Object3D();
+        headAnchor.name = 'chase-costume-anchor';
+        headAnchor.position.copy(headClone.worldToLocal(new THREE.Box3().setFromObject(headClone).getCenter(new THREE.Vector3())));
+        headClone.add(headAnchor);
       }
 
       const mixer = new THREE.AnimationMixer(model);
@@ -3215,7 +3244,16 @@ function loadBodyVariant(key, url, isPreferredDefault) {
 
       model.visible = false;
       chase.add(model);
-      bodyVariants[key] = { model, mixer, actions, currentAction: null };
+      // The skin triangles driven by Head were removed to avoid a second face.
+      // Restore only the exposed neck between the body's collar and Chase's chin.
+      const neckBridge = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.115, 0.145, 0.34, 12),
+        new THREE.MeshStandardMaterial({ color: 0x8b634c, roughness: 0.86 })
+      );
+      neckBridge.castShadow = true;
+      neckBridge.visible = false;
+      chase.add(neckBridge);
+      bodyVariants[key] = { model, mixer, actions, currentAction: null, headAnchor: model.getObjectByName('chase-costume-anchor'), neckBone, neckBridge };
 
       if (isPreferredDefault || !activeBodyKey) {
         setActiveBody(key);
@@ -3236,6 +3274,7 @@ function setActiveBody(key) {
   }
   for (const otherKey of Object.keys(bodyVariants)) {
     bodyVariants[otherKey].model.visible = otherKey === key;
+    bodyVariants[otherKey].neckBridge.visible = otherKey === key;
   }
   document.querySelectorAll(".bodySwitcherBtn").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.body === key);
@@ -3254,6 +3293,29 @@ function setActiveBody(key) {
     }
   }
   activeBodyKey = key;
+  if (!chaseCostumeRig.userData.rigged) {
+    witchHat.position.set(0, 0.38, 0.01);
+    for (const horn of devilHorns.children) horn.position.y = 0.31;
+    pumpkinMask.position.set(0, 0.01, 0.31);
+    saintMask.position.set(0, 0.01, 0.31);
+    saintGrin.position.set(0, -0.075, 0.43);
+    chaseCostumeRig.userData.rigged = true;
+  }
+  updateChaseCostumeRig();
+}
+
+function updateChaseCostumeRig() {
+  const variant = bodyVariants[activeBodyKey];
+  const anchor = variant?.headAnchor;
+  if (!anchor) return;
+  anchor.updateWorldMatrix(true, false);
+  variant.neckBone.updateWorldMatrix(true, false);
+  chase.updateWorldMatrix(true, false);
+  variant.neckBridge.position.copy(chase.worldToLocal(variant.neckBone.getWorldPosition(new THREE.Vector3()))).add(new THREE.Vector3(0, -0.13, 0));
+  const worldPosition = anchor.getWorldPosition(new THREE.Vector3());
+  chaseCostumeRig.position.copy(chase.worldToLocal(worldPosition));
+  const chaseRotation = chase.getWorldQuaternion(new THREE.Quaternion());
+  chaseCostumeRig.quaternion.copy(chaseRotation.invert().multiply(anchor.getWorldQuaternion(new THREE.Quaternion())));
 }
 
 function playBodyAction(variant, name) {
@@ -3279,6 +3341,7 @@ function updateBodyAnimation(dt, moving, sprinting) {
   const desired = !moving ? "Idle" : sprinting ? "Run" : "Walk";
   playBodyAction(variant, desired);
   variant.mixer.update(dt);
+  updateChaseCostumeRig();
 }
 
 const noFaceModel = createCharacter(0x441013, 0x22070b, { kind: "noface" });
@@ -6013,7 +6076,7 @@ const qaFrameSamples = [];
 let lastQaFrameStarted = 0;
 if (new URLSearchParams(location.search).has('qa')) {
   window.__afterDarkQA = {
-    visit(x, z, yaw = input.yaw) { chase.position.set(x, 0, z); input.yaw = yaw; updateCamera(1); },
+    visit(x, z, yaw = input.yaw) { chase.position.set(x, 0, z); chase.rotation.y = yaw; input.yaw = yaw; updateCamera(1); },
     stageDrive() {
       const car = world.cars[0];
       car.group.position.set(20, 0, 20);
@@ -6052,6 +6115,15 @@ if (new URLSearchParams(location.search).has('qa')) {
     },
     clearProfile() { qaFrameSamples.length = 0; lastQaFrameStarted = 0; },
     cameraPose() { return { position: camera.position.toArray(), quaternion: camera.quaternion.toArray() }; },
+    inspectChaseHead() {
+      return Object.fromEntries(Object.entries(bodyVariants).map(([key, variant]) => {
+        const head = variant.model.getObjectByName('chase-head-attachment');
+        const bone = variant.model.getObjectByName('Head');
+        const neck = variant.model.getObjectByName('Neck');
+        const box = head ? new THREE.Box3().setFromObject(head) : null;
+        return [key, { active: key === activeBodyKey, headScale: head?.scale.toArray(), headPosition: head?.position.toArray(), headSize: box?.getSize(new THREE.Vector3()).toArray(), headCenter: box?.getCenter(new THREE.Vector3()).toArray(), boneWorldScale: bone?.getWorldScale(new THREE.Vector3()).toArray(), neckWorld: neck?.getWorldPosition(new THREE.Vector3()).toArray(), neckBridgeCenter: variant.neckBridge.getWorldPosition(new THREE.Vector3()).toArray(), neckBridgeVisible: variant.neckBridge.visible }];
+      }));
+    },
     musicDiagnostics() {
       const data = listener.musicSource?.buffer?.getChannelData(0);
       if (!data) return null;
@@ -6069,7 +6141,7 @@ if (new URLSearchParams(location.search).has('qa')) {
       const p = activeCar?.group.position || chase.position;
       const blockers = world.solids.filter(s => Math.hypot(p.x - clamp(p.x, s.minX, s.maxX), p.z - clamp(p.z, s.minZ, s.maxZ)) < 1.55).length;
       const carnivalClown = world.drainClowns.find(c => c.x === 82 && c.z === 48);
-      return { x: chase.position.x, z: chase.position.z, driving: state.driving, started: state.started, ended: state.ended, introActive: afterDark.introActive, inputForward: input.forward, inputYaw: input.yaw, inputLocked: input.locked, carSpeed: activeCar?.speed || 0, blockers, musicPlaying: !!listener.musicSource, musicStarts: listener.musicStarts, musicTime: listener.ctx?.currentTime || 0, audioState: listener.ctx?.state || null, musicLevel: listener.musicLevel, effectsLevel: listener.effectsLevel, musicGain: listener.musicGain?.gain.value ?? null, effectsGain: listener.gain?.gain.value ?? null, bodyReady: !!activeBodyKey, clowns: world.drainClowns.length, heroCarReady: !!world.cars[0].group.userData.upgradedModel, carnivalClownReady: !!carnivalClown?.group.userData.upgradedModel, carnivalClownState: carnivalClown?.state || null, preset: afterDark.preset, attraction: afterDark.nearestAttraction()?.label || null };
+      return { x: chase.position.x, z: chase.position.z, driving: state.driving, started: state.started, ended: state.ended, introActive: afterDark.introActive, inputForward: input.forward, inputYaw: input.yaw, inputLocked: input.locked, carSpeed: activeCar?.speed || 0, blockers, musicPlaying: !!listener.musicSource, musicStarts: listener.musicStarts, musicTime: listener.ctx?.currentTime || 0, audioState: listener.ctx?.state || null, musicLevel: listener.musicLevel, effectsLevel: listener.effectsLevel, musicGain: listener.musicGain?.gain.value ?? null, effectsGain: listener.gain?.gain.value ?? null, bodyReady: !!activeBodyKey, bodyVariant: activeBodyKey, costumeIndex: state.costumeIndex, disguised: state.story.disguise, clowns: world.drainClowns.length, heroCarReady: !!world.cars[0].group.userData.upgradedModel, carnivalClownReady: !!carnivalClown?.group.userData.upgradedModel, carnivalClownState: carnivalClown?.state || null, preset: afterDark.preset, attraction: afterDark.nearestAttraction()?.label || null };
     }
   };
 }

@@ -47,6 +47,12 @@ These are individual runs, not a statistically stable benchmark. Loading varies 
 
 Raw results: [before Low/Medium](qa/performance-tuned-carnival-before/metrics.json), [before High/Ultra](qa/performance-optimized-before-high/metrics.json), [after all presets](qa/performance-optimized-after/metrics.json). The [recorded Medium drive](qa/performance-optimized-after/medium-drive.webm) is actual browser gameplay. Exact camera pose comparisons: [car before](qa/model-comparison/car-before.png), [car after](qa/model-comparison/car-after.png), [clown before](qa/model-comparison/clown-before.png), [clown after](qa/model-comparison/clown-after.png), [camera coordinates](qa/model-comparison/camera-poses.json). Chase review views: [front](qa/chase-review/front-close.png), [side](qa/chase-review/side-close.png), [full body](qa/chase-review/full-body.png).
 
+### Chase head correction
+
+The prior head mesh measured near the intended size but was sunk into the shoulder geometry, leaving only a small visible portion. The correction raises the attachment, adjusts its width and height against each body variant's full bone hierarchy scale, and restores a neck bridge after removal of the duplicate skinned head. The portrait is now restricted to the front hemisphere; the rear has skin and hair. Costume masks and hats follow the animated head anchor rather than fixed body coordinates. The browser capture test checks head size and neck overlap during idle, walking, disguise, disguised walking, and on both body variants. It also performs the real Costume Crypt interaction.
+
+Review captures: [front](qa/chase-review/front-close.png), [side](qa/chase-review/side-close.png), [rear](qa/chase-review/rear-close.png), [full body](qa/chase-review/full-body.png), [normal gameplay distance](qa/chase-review/gameplay-distance.png), [walking](qa/chase-review/walking.png), [disguised](qa/chase-review/disguise-full-body.png), [disguised walking](qa/chase-review/disguised-walking.png), [alternate body unmasked](qa/chase-review/man-variant-unmasked.png), and [measured checks](qa/chase-review/measurements.json). The facial likeness remains for user visual approval.
+
 ## Known limits and next work
 
 - Wet materials and puddles are glossy, but there are no screen-space planar reflections.
