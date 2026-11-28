@@ -190,7 +190,8 @@ export function createAfterDark({ scene, renderer, camera, world, chase, state, 
     bulb.position.set(x, 7.05, 33); district.add(bulb);
   }
 
-  const wheel = new THREE.Group(); wheel.position.set(75, 11.8, 55); district.add(wheel);
+  const wheelLOD = new THREE.LOD(); wheelLOD.position.set(75, 11.8, 55); district.add(wheelLOD);
+  const wheel = new THREE.Group(); wheelLOD.addLevel(wheel, 0);
   const spokeMat = mat(0x698ca4, 0.36, 0.62);
   const rimMat = neon(0xff56bd, 1.6);
   for (const depth of [-0.7, 0.7]) {
@@ -201,6 +202,10 @@ export function createAfterDark({ scene, renderer, camera, world, chase, state, 
       tube(wheel, [[0, 0, depth], [Math.sin(angle) * 9.5, Math.cos(angle) * 9.5, depth]], 0.065, spokeMat);
     }
   }
+  const distantWheel = new THREE.Group();
+  distantWheel.add(new THREE.Mesh(new THREE.TorusGeometry(9.5, 0.22, 6, 32), rimMat));
+  distantWheel.add(new THREE.Mesh(new THREE.TorusGeometry(0.7, 0.18, 6, 12), spokeMat));
+  wheelLOD.addLevel(distantWheel, 75);
   box(district, 0.5, 13, 0.5, 71.5, 6.5, 55, darkSteel).rotation.z = -0.28;
   box(district, 0.5, 13, 0.5, 78.5, 6.5, 55, darkSteel).rotation.z = 0.28;
   const gondolas = [];
@@ -211,6 +216,8 @@ export function createAfterDark({ scene, renderer, camera, world, chase, state, 
   }
   function animateWheel(dt) {
     wheel.rotation.z += dt * (carnivalRide === 'wheel' ? 0.25 : 0.075);
+    distantWheel.rotation.z = wheel.rotation.z;
+    wheelLOD.update(camera);
     gondolas.forEach((g, i) => {
       const a = i * Math.PI / 6;
       g.position.set(Math.sin(a) * 9.5, Math.cos(a) * 9.5, 0);
@@ -218,11 +225,16 @@ export function createAfterDark({ scene, renderer, camera, world, chase, state, 
     });
   }
 
-  const carousel = new THREE.Group(); carousel.position.set(60, 0, 57); district.add(carousel);
+  const carouselLOD = new THREE.LOD(); carouselLOD.position.set(60, 0, 57); district.add(carouselLOD);
+  const carousel = new THREE.Group(); carouselLOD.addLevel(carousel, 0);
   const platform = new THREE.Mesh(new THREE.CylinderGeometry(6.3, 6.3, 0.55, 32), paintedSteel);
   platform.position.y = 0.38; carousel.add(platform);
   const canopy = new THREE.Mesh(new THREE.ConeGeometry(6.6, 3.2, 12), mat(0x62204e, 0.55, 0.08));
   canopy.position.y = 5.6; carousel.add(canopy);
+  const distantCarousel = new THREE.Group();
+  const distantCanopy = canopy.clone(); distantCarousel.add(distantCanopy);
+  const distantPlatform = platform.clone(); distantCarousel.add(distantPlatform);
+  carouselLOD.addLevel(distantCarousel, 70);
   box(carousel, 0.3, 4, 0.3, 0, 2.8, 0, neon(0xffc36d, 0.8));
   for (let i = 0; i < 8; i++) {
     const a = i * Math.PI / 4;
@@ -493,6 +505,8 @@ export function createAfterDark({ scene, renderer, camera, world, chase, state, 
     if (firstFrameMs === null) firstFrameMs = Math.round(performance.now() - startedAt);
     animateWheel(dt);
     carousel.rotation.y += dt * (carnivalRide === 'carousel' ? 0.8 : 0.23);
+    distantCarousel.rotation.y = carousel.rotation.y;
+    carouselLOD.update(camera);
     animated.forEach(fn => fn(elapsed));
     for (const item of carDetails) {
       const active = state.driving && item.car.group.position.distanceTo(chase.position) < 2;

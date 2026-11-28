@@ -3284,17 +3284,39 @@ function loadDrainCreatureTemplate(asset) {
   });
 }
 
+function progressivelyLoadDrainCreatures() {
+  for (const asset of DRAIN_CREATURE_ASSETS) {
+    loadDrainCreatureTemplate(asset).then(() => {
+      if (!drainCreatureTemplates[asset.key]) return;
+      for (const clown of world.drainClowns) {
+        if (clown.creatureKey !== asset.key) continue;
+        const previous = clown.group;
+        const upgraded = buildDrainCreature(asset.key);
+        upgraded.group.position.copy(previous.position);
+        upgraded.group.rotation.copy(previous.rotation);
+        upgraded.group.visible = previous.visible;
+        scene.remove(previous);
+        scene.add(upgraded.group);
+        clown.group = upgraded.group;
+        clown.rig = upgraded.rig;
+      }
+    });
+  }
+}
+
 new GLTFLoader().load(
   CLOWN_GLB_URL,
   (gltf) => {
     prepareDrainCreatureModel(gltf.scene, CLOWN_TARGET_HEIGHT);
     drainClownTemplate = gltf.scene;
-    Promise.all(DRAIN_CREATURE_ASSETS.map(loadDrainCreatureTemplate)).then(initDrainClowns);
+    initDrainClowns();
+    progressivelyLoadDrainCreatures();
   },
   undefined,
   (err) => {
     console.warn("Evil clown GLB failed to load, using fallback model.", err);
     initDrainClowns();
+    progressivelyLoadDrainCreatures();
   }
 );
 
