@@ -62,3 +62,26 @@ The same capture and measurement test passed against the live GitHub Pages previ
 - The new carnival clown is more detailed than the original encounter model but retains the stylized look of the game. Full navigation AI and cinematic skeletal attacks are not yet present.
 - The new GLBs are small and use no external textures; the car uses eight material batches and the clown uses 20. Draco mesh compression and compressed textures are not applied.
 - Hardware performance varies. Low and Medium are the intended settings for the tested integrated AMD GPU; High and Ultra remain expensive there. Chase's facial likeness awaits the user's visual approval from the front, side and full-body captures.
+
+## November 27 startup and Chase body follow-up
+
+The preview now holds Start until all ten essential GLBs have loaded or a fallback has been selected, the scene shaders and opening camera views have been prepared, and the audio graph has been built. The title shows the number of models prepared, any fallback count, and the current shader or audio preparation stage. On the tested AMD D3D11 renderer, constructing Web Audio on Start had caused a 708 ms long task in a focused CPU trace; moving that construction into loading removed the Start long task in the repeat focused test. The same gameplay regression observed one continuous music source while walking and driving.
+
+Movement and driving now use a bounded 60 Hz fixed step. Camera damping uses the elapsed frame time and the intro finishes at the gameplay camera pose. A camera transition test measured a maximum 0.019 world-unit step at the join. Mission HUD DOM work runs at 10 Hz instead of every render frame. These changes limit movement jumps, but they cannot eliminate browser or GPU frame gaps.
+
+Blender inspection of the source `body-man` GLBs found a skinned body with no morph targets or UVs, and glossy clothing materials (metalness 0.4, roughness 0.415). The runtime mesh correction modifies shirt, sleeve, hand and leg vertices directly, broadens the shoulder and waist profile, flattens the shirt's frontal projection, and applies a matte woven fabric texture with subtle folds and seams. The existing head and neck rig attachment is preserved. Both body variants were checked while idle, walking, disguised and walking in disguise; the objective markers were raised above the face. Current review captures: [front](qa/chase-review/front-close.png), [side](qa/chase-review/side-close.png), [rear](qa/chase-review/rear-close.png), [full body](qa/chase-review/full-body.png), [gameplay distance](qa/chase-review/gameplay-distance.png), [walking](qa/chase-review/walking.png), [disguise](qa/chase-review/disguise-full-body.png), and [measurements](qa/chase-review/measurements.json).
+
+### First-minute AMD frame pacing
+
+`node tests/profile-startup.mjs` used installed Chrome with ANGLE D3D11 on AMD Radeon(TM) Graphics (0x00001506), at 1280 × 900. Each row is one 60-second run with keyboard input, measured by requestAnimationFrame intervals and a browser long-task observer. Cold, refresh and repeated-page sessions were run for Low and Medium. “1% low” is the reciprocal of the mean of the slowest 1% of frame intervals. The raw [baseline](qa/startup-before/metrics.json) and [updated preview](qa/startup-audio-preloaded-final/metrics.json) include 0–10, 10–30 and 30–60 second bins, long tasks, resource timings and renderer strings. The final measured build preceded the last small shirt-front vertex adjustment; no rendering path changed afterward.
+
+| Preset and session | Baseline p95 / worst / 1% low | Updated p95 / worst / 1% low | Controls ready |
+| --- | ---: | ---: | ---: |
+| Low cold | 16.9 / 83.2 ms / 48.8 FPS | 16.8 / 50.1 ms / 36.1 FPS | 10.0 s |
+| Low refresh | 16.8 / 18.6 ms / 57.7 FPS | 33.4 / 450.2 ms / 10.2 FPS | 17.8 s |
+| Low repeated | 16.8 / 100.3 ms / 44.8 FPS | 16.9 / 116.8 ms / 22.2 FPS | 8.3 s |
+| Medium cold | 17.0 / 316.7 ms / 16.8 FPS | 50.0 / 216.8 ms / 8.9 FPS | 18.4 s |
+| Medium refresh | 16.9 / 183.3 ms / 20.8 FPS | 33.5 / 466.6 ms / 8.4 FPS | 16.9 s |
+| Medium repeated | 33.2 / 126.6 ms / 15.0 FPS | 50.0 / 299.9 ms / 7.3 FPS | 22.4 s |
+
+This is **not a stutter resolution**. Precompilation moves major work into loading and the focused Start task is gone, but the full AMD runs remain inconsistent and sometimes worse than baseline. The cold Low run had no gameplay long tasks, while Low refresh had 15 and Medium repeated had 31; some long frame gaps exceeded observed JavaScript task lengths, consistent with rendering or browser scheduling stalls. A CPU trace found shader program work as a major startup cost, and a separate frame-source trace recorded both 45–100 ms renders and missed animation frames with little JavaScript work. Browser load, shader preparation and GPU contention still need investigation. The test recorded JavaScript heap, not GPU memory. The main gameplay pass still works with zero JavaScript errors or missing assets on desktop and mobile under SwiftShader; its FPS is not a hardware measurement.

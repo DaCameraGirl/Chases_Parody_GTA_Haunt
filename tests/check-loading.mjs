@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const { chromium } = require('playwright');
+
+const browser = await chromium.launch({ executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', headless: true, args: ['--enable-webgl', '--use-gl=angle', '--use-angle=d3d11'] });
+const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+await context.route('**/*.glb', async route => {
+  await new Promise(resolve => setTimeout(resolve, 450));
+  await route.continue();
+});
+const page = await context.newPage();
+const errors = [];
+page.on('pageerror', error => errors.push(error.message));
+await page.goto('http://127.0.0.1:8000/?qa=1', { waitUntil: 'domcontentloaded' });
+const initial = await page.evaluate(() => ({ disabled: document.getElementById('startButton').disabled, progress: document.getElementById('assetProgress').value, status: document.getElementById('loadingStatus').textContent }));
+assert(initial.disabled, 'Start button enabled before models and shader warm-up');
+assert(initial.progress < 10, 'Loading indicator completed before delayed models loaded');
+await page.waitForFunction(() => window.__afterDarkQA?.snapshot().assetsReady, undefined, { timeout: 60000 });
+const ready = await page.evaluate(() => ({ snapshot: window.__afterDarkQA.snapshot(), disabled: document.getElementById('startButton').disabled, progress: document.getElementById('assetProgress').value, status: document.getElementById('loadingStatus').textContent }));
+assert.equal(ready.progress, 10);
+assert.equal(ready.snapshot.assetsRemaining, 0);
+assert.equal(ready.snapshot.shaderPreparation, 'complete');
+assert.equal(ready.disabled, false);
+assert.equal(ready.snapshot.assetFailures.length, 0);
+assert.equal(errors.length, 0, errors.join('\n'));
+await page.locator('#startButton').click();
+await page.waitForFunction(() => window.__afterDarkQA.snapshot().started);
+console.log(JSON.stringify({ initial, ready: { progress: ready.progress, status: ready.status, shaderPreparation: ready.snapshot.shaderPreparation, assetFailures: ready.snapshot.assetFailures }, errors }));
+await browser.close();

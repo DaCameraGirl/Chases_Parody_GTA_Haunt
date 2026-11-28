@@ -1,0 +1,127 @@
+{
+  "durationMs": 61567.214,
+  "samples": 35678,
+  "topSelfMs": [
+    [
+      "(idle) @ :0",
+      43927.263000000254
+    ],
+    [
+      "(program) @ :0",
+      3029.545999999997
+    ],
+    [
+      "updateMatrixWorld @ three.module.js:7720",
+      1398.3519999999994
+    ],
+    [
+      "compose @ three.module.js:6571",
+      1323.5829999999992
+    ],
+    [
+      "projectObject @ three.module.js:29679",
+      1123.6579999999992
+    ],
+    [
+      "updateMatrix @ three.module.js:7712",
+      892.2320000000001
+    ],
+    [
+      "multiplyMatrices @ three.module.js:6224",
+      785.3159999999998
+    ],
+    [
+      "uniform3f @ :0",
+      560.4120000000001
+    ],
+    [
+      "applyMatrix4 @ three.module.js:4130",
+      546.5369999999999
+    ],
+    [
+      "setValue @ three.module.js:19190",
+      526.001
+    ],
+    [
+      "setValueV3f @ three.module.js:18400",
+      423.4459999999999
+    ],
+    [
+      "copy @ three.module.js:3989",
+      309.3590000000001
+    ],
+    [
+      "setProgram @ three.module.js:30131",
+      266.644
+    ],
+    [
+      "setValueV1f @ three.module.js:18359",
+      243.80599999999993
+    ],
+    [
+      "WebGLRenderer.renderBufferDirect @ three.module.js:29173",
+      237.11
+    ],
+    [
+      "bindVertexArray @ :0",
+      222.34099999999987
+    ],
+    [
+      "(garbage collector) @ :0",
+      168.8130000000001
+    ],
+    [
+      "tick @ :6327",
+      165.31500000000005
+    ],
+    [
+      "renderObjects @ three.module.js:29931",
+      157.31999999999996
+    ],
+    [
+      "update @ three.module.js:18062",
+      148.295
+    ],
+    [
+      "uniformMatrix4fv @ :0",
+      144.964
+    ],
+    [
+      "refreshFogUniforms @ three.module.js:27520",
+      133.45199999999997
+    ],
+    [
+      "getProgramInfoLog @ :0",
+      127.23800000000003
+    ],
+    [
+      "copy @ three.module.js:5200",
+      115.702
+    ],
+    [
+      "getProgram @ three.module.js:29985",
+      111.287
+    ],
+    [
+      "needsUpdate @ three.module.js:15223",
+      110.50400000000003
+    ],
+    [
+      "drawElements @ :0",
+      110.20400000000004
+    ],
+    [
+      "bufferSubData @ :0",
+      105.36100000000002
+    ],
+    [
+      "upload @ three.module.js:19316",
+      101.01100000000002
+    ],
+    [
+      "intersectsObject @ three.module.js:13353",
+      100.436
+    ]
+  ],
+  "heap": 33954299
+}

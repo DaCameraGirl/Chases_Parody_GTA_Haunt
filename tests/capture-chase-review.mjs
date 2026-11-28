@@ -44,6 +44,7 @@ await page.keyboard.up('w');
 const afterWalk = await page.evaluate(() => window.__afterDarkQA.snapshot());
 assert(Math.hypot(afterWalk.x - beforeWalk.x, afterWalk.z - beforeWalk.z) > .2, 'walking did not move Chase');
 await page.evaluate(() => window.__afterDarkQA.visit(-18, 18, 0));
+await page.waitForTimeout(600);
 for (const [label, yaw, pitch, distance, height] of [
   ['front-close', 0, 0, 1.2, 3.02],
   ['side-close', Math.PI / 2, 0, 1.2, 3.02],
@@ -55,6 +56,12 @@ for (const [label, yaw, pitch, distance, height] of [
   await page.screenshot({ path: path.join(output, `${label}.png`) });
 }
 await page.waitForFunction(() => !!window.__afterDarkQA.inspectChaseHead().man, undefined, { timeout: 20000 });
+const bodyMaterials = await page.evaluate(() => window.__afterDarkQA.inspectChaseBody());
+for (const [variant, parts] of Object.entries(bodyMaterials)) {
+  const shirt = parts.find(part => part.name === 'Shirt');
+  assert(shirt && shirt.roughness >= .9 && shirt.metallic < .03 && shirt.fabric && shirt.uv, `${variant}: shirt is not matte textured fabric`);
+  assert.equal(shirt.morphTargets, 0, `${variant}: unexpected morph targets`);
+}
 await page.evaluate(() => document.querySelector('.bodySwitcherBtn[data-body="man"]').click());
 measurements.push(await checkHead('idle-man'));
 await page.evaluate(() => window.__afterDarkQA.frameChase(0, .08, 6.2, 1.6));
@@ -73,6 +80,7 @@ await page.screenshot({ path: path.join(output, 'disguised-walking.png') });
 measurements.push(await checkHead('disguised-walking-long-sleeve'));
 await page.keyboard.up('w');
 await page.evaluate(() => window.__afterDarkQA.visit(-18, 18, 0));
+await page.waitForTimeout(600);
 await page.evaluate(() => window.__afterDarkQA.frameChase(0, .08, 6.2, 1.6));
 await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
 await page.screenshot({ path: path.join(output, 'disguise-full-body.png') });
@@ -82,7 +90,7 @@ measurements.push(await checkHead('disguised-man'));
 await page.evaluate(() => window.__afterDarkQA.frameChase(0, .08, 6.2, 1.6));
 await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
 await page.screenshot({ path: path.join(output, 'man-variant-full-body.png') });
-fs.writeFileSync(path.join(output, 'measurements.json'), JSON.stringify({ beforeWalk, afterWalk, measurements }, null, 2));
+fs.writeFileSync(path.join(output, 'measurements.json'), JSON.stringify({ beforeWalk, afterWalk, measurements, bodyMaterials }, null, 2));
 await browser.close();
 if (errors.length) throw Error(errors.join('\n'));
 console.log(output);

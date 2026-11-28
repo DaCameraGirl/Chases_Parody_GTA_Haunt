@@ -1,0 +1,106 @@
+{
+  "clickedAt": 14834.600000023842,
+  "tasks": [],
+  "topSelfMs": [
+    [
+      "(idle) @ :0",
+      1638.1660000000002
+    ],
+    [
+      "(program) @ :0",
+      617.8179999999998
+    ],
+    [
+      "updateMatrixWorld @ three.module.js:7720",
+      263.9049999999999
+    ],
+    [
+      "setProgram @ three.module.js:30131",
+      105.57600000000002
+    ],
+    [
+      "projectObject @ three.module.js:29679",
+      103.612
+    ],
+    [
+      "setValue @ three.module.js:19190",
+      82.40299999999999
+    ],
+    [
+      "WebGLRenderer.renderBufferDirect @ three.module.js:29173",
+      72.12800000000001
+    ],
+    [
+      "setValueV3f @ three.module.js:18400",
+      71.15
+    ],
+    [
+      "multiplyMatrices @ three.module.js:6224",
+      63.099000000000004
+    ],
+    [
+      "uniform3f @ :0",
+      61.815999999999995
+    ],
+    [
+      "refreshFogUniforms @ three.module.js:27520",
+      60.184000000000005
+    ],
+    [
+      "refreshUniformsCommon @ three.module.js:27617",
+      50.346
+    ],
+    [
+      "needsUpdate @ three.module.js:15223",
+      49.426
+    ],
+    [
+      "bindVertexArray @ :0",
+      43.60999999999999
+    ],
+    [
+      "markUniformsLightsNeedsUpdate @ three.module.js:30506",
+      42.92099999999999
+    ],
+    [
+      "update @ three.module.js:18062",
+      41.632999999999996
+    ],
+    [
+      "setup @ three.module.js:15073",
+      41.025
+    ],
+    [
+      "uniformMatrix4fv @ :0",
+      40.966
+    ],
+    [
+      "setValueV1f @ three.module.js:18359",
+      35.483999999999995
+    ],
+    [
+      "copyArray @ three.module.js:18319",
+      34.959999999999994
+    ],
+    [
+      "renderObjects @ three.module.js:29931",
+      34.48700000000001
+    ],
+    [
+      "(garbage collector) @ :0",
+      33.651999999999994
+    ],
+    [
+      "applyMatrix4 @ three.module.js:4130",
+      27.616000000000003
+    ],
+    [
+      "upload @ three.module.js:19316",
+      25.933
+    ],
+    [
+      "update @ three.module.js:13683",
+      25.401
+    ]
+  ]
+}

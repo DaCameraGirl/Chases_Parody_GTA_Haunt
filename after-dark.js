@@ -472,7 +472,7 @@ export function createAfterDark({ scene, renderer, camera, world, chase, state, 
     photoTargetHeight = targetHeight;
   }
   function beginIntro() {
-    if (new URLSearchParams(location.search).has('qa')) return;
+    if (new URLSearchParams(location.search).has('qa') && !new URLSearchParams(location.search).has('intro')) return;
     introTime = 4.2;
     introEndsAt = performance.now() + 4200;
     intro.classList.add('active');
@@ -575,8 +575,15 @@ export function createAfterDark({ scene, renderer, camera, world, chase, state, 
       introTime = Math.max(0, (introEndsAt - performance.now()) / 1000);
       const phase = 1 - introTime / 4.2;
       const target = chase.position;
-      camera.position.set(target.x + 18 * (1 - phase), 7.5 + 5 * (1 - phase), target.z + 15 * Math.cos(phase * Math.PI));
-      camera.lookAt(target.x + 4 * (1 - phase), 1.7, target.z);
+      const eased = phase * phase * (3 - 2 * phase);
+      const gameplayX = target.x + Math.sin(input.yaw) * 7.4;
+      const gameplayZ = target.z + Math.cos(input.yaw) * 7.4;
+      camera.position.set(
+        THREE.MathUtils.lerp(target.x + 18, gameplayX, eased),
+        THREE.MathUtils.lerp(12.5, target.y + 4.4, eased),
+        THREE.MathUtils.lerp(target.z + 15, gameplayZ, eased)
+      );
+      camera.lookAt(THREE.MathUtils.lerp(target.x + 4, target.x, eased), target.y + 1.7, target.z);
       if (introTime === 0) intro.classList.remove('active');
     }
     if (perfFrames % 8 === 0) drawMap();

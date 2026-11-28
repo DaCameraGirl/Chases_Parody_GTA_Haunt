@@ -455,6 +455,19 @@
     letter-spacing: 0.04em;
   }
 
+  #loadingStatus {
+    color: var(--accent-cool);
+    font: 700 0.76rem/1.4 "Azeret Mono", monospace;
+  }
+  #assetProgress {
+    display: block;
+    width: min(340px, 90%);
+    height: 9px;
+    margin: 10px auto 0;
+    accent-color: #71e9ef;
+  }
+  #startButton:disabled { opacity: 0.58; cursor: wait; }
+
   .button-row {
     margin-top: 18px;
     display: flex;
@@ -1157,8 +1170,10 @@
    <h2>After Dark Edition</h2>
    <p>Neon rain. A haunted midway beyond the east road. Slip Chase into a disguise, raid the block, light the beacon, and outrun No-Face. Parked cars are still yours to drive.</p>
   <p class="score-line" id="bestScoreLine"></p>
+  <p id="loadingStatus" role="status" aria-live="polite">Preparing 0 of 10 game models</p>
+  <progress id="assetProgress" max="10" value="0" aria-label="Game models prepared"></progress>
   <div class="button-row">
-    <button id="startButton" type="button">Start the Night</button>
+    <button id="startButton" type="button" disabled>Preparing the Night</button>
     <button class="secondary" id="howButton" type="button">Show Mission</button>
   </div>
 </section>
@@ -1248,6 +1263,61 @@ const ui = {
   dialogueText: document.getElementById("dialogueText"),
   dialogueChoices: document.getElementById("dialogueChoices")
 };
+
+const essentialAssets = new Set(['hero-car', 'chase', 'longsleeve', 'man', 'evil-clown', 'carnival-clown', 'scorpion', 'monster', 'gator', 'lionfish']);
+const essentialAssetCount = essentialAssets.size;
+const assetFailures = [];
+let assetsReady = false;
+let shaderPreparation = 'waiting';
+let assetsReadyAt = null;
+const loadingStatus = document.getElementById('loadingStatus');
+const assetProgress = document.getElementById('assetProgress');
+function finishEssentialAsset(name, error = null) {
+  if (!essentialAssets.delete(name)) return;
+  if (error) assetFailures.push(name);
+  const completed = essentialAssetCount - essentialAssets.size;
+  assetProgress.value = completed;
+  loadingStatus.textContent = `Preparing ${completed} of ${essentialAssetCount} game models${assetFailures.length ? ` · ${assetFailures.length} fallback` : ''}`;
+  if (essentialAssets.size) return;
+  shaderPreparation = 'running';
+  loadingStatus.textContent = 'Preparing scene lighting and shaders';
+  // Let the progress text paint before the synchronous shader warm-up.
+  requestAnimationFrame(() => setTimeout(() => {
+    try {
+      const hidden = [];
+      scene.traverse(object => {
+        if (!object.visible) { hidden.push(object); object.visible = true; }
+      });
+      try {
+        renderer.compile(scene, camera);
+      } finally {
+        for (const object of hidden) object.visible = false;
+      }
+      // Warm both camera frustums at the selected preset before controls.
+      // Only visible opening assets render, keeping this phase bounded.
+      const savedPosition = camera.position.clone();
+      const savedRotation = camera.quaternion.clone();
+      camera.position.set(chase.position.x + 18, 12.5, chase.position.z + 15);
+      camera.lookAt(chase.position.x + 4, chase.position.y + 1.7, chase.position.z);
+      renderer.render(scene, camera);
+      camera.position.copy(savedPosition);
+      camera.quaternion.copy(savedRotation);
+      renderer.render(scene, camera);
+      shaderPreparation = 'complete';
+    } catch (error) {
+      shaderPreparation = 'failed';
+      console.warn('Shader warm-up failed; gameplay will use runtime compilation.', error);
+    }
+    loadingStatus.textContent = 'Preparing audio';
+    try { ensureAudio(false); }
+    catch (error) { console.warn('Audio warm-up failed; retrying on Start.', error); }
+    assetsReady = true;
+    assetsReadyAt = performance.now();
+    loadingStatus.textContent = assetFailures.length ? `Ready · ${assetFailures.length} model fallback${assetFailures.length > 1 ? 's' : ''}` : 'Ready · all 10 models prepared';
+    ui.startButton.disabled = false;
+    ui.startButton.textContent = 'Start the Night';
+  }, 0));
+}
 
 const world = {
   roads: [],
@@ -1951,14 +2021,17 @@ createCar(-24, -2, -Math.PI / 2, 0x463f7b);
 // collision checks, and driving code remain the original gameplay objects.
 const heroCar = world.cars[0];
 const heroCarFallback = heroCar.group.children.slice();
-if (!(new URLSearchParams(location.search).has('qa') && new URLSearchParams(location.search).has('baseline-models'))) new GLTFLoader().load('./assets/after-dark-muscle-car.glb', gltf => {
+const baselineModelVisuals = new URLSearchParams(location.search).has('qa') && new URLSearchParams(location.search).has('baseline-models');
+if (!baselineModelVisuals) new GLTFLoader().load('./assets/after-dark-muscle-car.glb', gltf => {
   for (const child of heroCarFallback) heroCar.group.remove(child);
   gltf.scene.traverse(child => {
     if (child.isMesh) { child.castShadow = true; child.receiveShadow = true; }
   });
   heroCar.group.add(gltf.scene);
   heroCar.group.userData.upgradedModel = true;
-}, undefined, error => console.warn('Hero car GLB failed; retaining original car.', error));
+  finishEssentialAsset('hero-car');
+}, undefined, error => { console.warn('Hero car GLB failed; retaining original car.', error); finishEssentialAsset('hero-car', error); });
+else finishEssentialAsset('hero-car');
 
 function createGrave(x, z, height = 1.2) {
   const head = new THREE.Mesh(
@@ -2979,6 +3052,7 @@ new GLTFLoader().load(
     const glbLeftLeg = model.getObjectByName("left-leg");
     const glbRightLeg = model.getObjectByName("right-leg");
     if (!glbTorso || !glbLeftArm || !glbRightArm || !glbLeftLeg || !glbRightLeg) {
+      finishEssentialAsset('chase', new Error('Missing body parts'));
       return;
     }
 
@@ -3071,11 +3145,15 @@ new GLTFLoader().load(
     chaseHeadTemplate = model.getObjectByName("head");
     loadBodyVariant("longsleeve", "./assets/body-man-longsleeve.glb", true);
     loadBodyVariant("man", "./assets/body-man.glb", false);
+    finishEssentialAsset('chase');
   },
   undefined,
   () => {
     // Falls back to the primitive block-person automatically - nothing
     // was hidden, so the existing visible model just keeps working.
+    finishEssentialAsset('chase', new Error('Chase GLB failed'));
+    finishEssentialAsset('longsleeve', new Error('Body source unavailable'));
+    finishEssentialAsset('man', new Error('Body source unavailable'));
   }
 );
 
@@ -3093,6 +3171,90 @@ let activeBodyKey = null;
 const BODY_ANIM_FADE = 0.25;
 const CHASE_HEAD_HEIGHT_RATIO = 0.18;
 
+function makeChaseFabricTexture() {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 128;
+  const context = canvas.getContext('2d');
+  const image = context.createImageData(128, 128);
+  for (let y = 0; y < 128; y++) {
+    for (let x = 0; x < 128; x++) {
+      const thread = (x % 6 === 0 ? -3 : 0) + (y % 7 === 0 ? -2 : 0);
+      const fold = Math.sin(y * 0.12 + Math.sin(x * 0.035) * 1.6) * 4;
+      const seam = x % 64 < 2 ? -5 : 0;
+      const shade = Math.max(225, Math.min(252, 244 + thread + fold + seam));
+      const i = (y * 128 + x) * 4;
+      image.data[i] = image.data[i + 1] = image.data[i + 2] = shade;
+      image.data[i + 3] = 255;
+    }
+  }
+  context.putImageData(image, 0, 0);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+  texture.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+  return texture;
+}
+const chaseFabricTexture = makeChaseFabricTexture();
+
+function shapeChaseBodyMesh(mesh) {
+  const material = mesh.material;
+  if (!material || !['Shirt', 'Pants', 'Skin'].includes(material.name)) return;
+  mesh.geometry = mesh.geometry.clone();
+  material.metalness = material.name === 'Skin' ? 0 : 0.015;
+  material.roughness = material.name === 'Skin' ? 0.84 : 0.94;
+  const positions = mesh.geometry.attributes.position;
+  const uvs = new Float32Array(positions.count * 2);
+  for (let i = 0; i < positions.count; i++) {
+    let x = positions.getX(i);
+    let y = positions.getY(i);
+    const z = positions.getZ(i); // Source pack is Z-up before its node rotation.
+    uvs[2 * i] = x * 190;
+    uvs[2 * i + 1] = z * 210;
+    if (material.name === 'Shirt') {
+      const torso = Math.abs(x) < 0.009 && z > 0.025 && z < 0.041;
+      if (torso) {
+        const waist = Math.max(0, 1 - Math.abs(z - 0.0315) / 0.006);
+        x *= 1 + 0.17 * waist;
+        const chest = Math.max(0, 1 - Math.abs(z - 0.037) / 0.004);
+        if (y < 0) {
+          // The source shirt projects sharply at the stomach and upper chest.
+          // Keep the front a continuous, gently tapered fabric plane.
+          const frontPlane = -0.0029 + (z - 0.03) * 0.1;
+          y = Math.max(y, frontPlane);
+          y += 0.00035 * chest * Math.max(0, 1 - Math.abs(x) / 0.009);
+        }
+        y += 0.00007 * Math.sin(z * 3500 + x * 900) * Math.max(waist, chest);
+      }
+      if (z > 0.034 && Math.abs(x) > 0.003 && Math.abs(x) < 0.014) {
+        x *= 1.065;
+      }
+      if (Math.abs(x) > 0.010 && z < 0.037) y *= 1.045;
+    } else if (material.name === 'Pants' && z < 0.024) {
+      const legCenter = Math.sign(x || 1) * 0.0023;
+      x = legCenter + (x - legCenter) * 1.08;
+    } else if (material.name === 'Skin') {
+      if (z < 0.025 && Math.abs(x) < 0.006) {
+        const legCenter = Math.sign(x || 1) * 0.0023;
+        x = legCenter + (x - legCenter) * 1.12;
+      }
+      if (Math.abs(x) > 0.009 && z > 0.020 && z < 0.041) {
+        const armCenter = Math.sign(x) * 0.016;
+        x = armCenter + (x - armCenter) * 1.06;
+        y *= 1.08;
+      }
+      if (Math.abs(x) > 0.018 && z < 0.029) y *= 1.09;
+    }
+    positions.setXYZ(i, x, y, z);
+  }
+  positions.needsUpdate = true;
+  mesh.geometry.computeVertexNormals();
+  if (material.name !== 'Skin') {
+    mesh.geometry.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+    material.map = chaseFabricTexture;
+  }
+  material.needsUpdate = true;
+}
+
 function loadBodyVariant(key, url, isPreferredDefault) {
   new GLTFLoader().load(
     url,
@@ -3102,6 +3264,7 @@ function loadBodyVariant(key, url, isPreferredDefault) {
         if (child.isMesh) {
           child.castShadow = true;
         }
+        if (child.isSkinnedMesh) shapeChaseBodyMesh(child);
         // Each clothing/skin/hair region is its own SkinnedMesh primitive
         // (named via its material, not the object). Hiding Hair + Eyes is a
         // real mesh-level removal, not a z-fighting hack.
@@ -3258,11 +3421,13 @@ function loadBodyVariant(key, url, isPreferredDefault) {
       if (isPreferredDefault || !activeBodyKey) {
         setActiveBody(key);
       }
+      finishEssentialAsset(key);
     },
     undefined,
     () => {
       // Leaves whichever earlier tier (chase.glb full body, or the
       // primitive) already visible - no partial/broken state possible.
+      finishEssentialAsset(key, new Error('Body GLB failed'));
     }
   );
 }
@@ -3379,11 +3544,13 @@ function loadDrainCreatureTemplate(asset) {
       (gltf) => {
         prepareDrainCreatureModel(gltf.scene, asset.height);
         drainCreatureTemplates[asset.key] = gltf.scene;
+        finishEssentialAsset(asset.key);
         resolve();
       },
       undefined,
       (err) => {
         console.warn(`GLB_FACTORY ${asset.key} failed to load; that drain will use the clown fallback.`, err);
+        finishEssentialAsset(asset.key, err);
         resolve();
       }
     );
@@ -3418,6 +3585,7 @@ new GLTFLoader().load(
     initDrainClowns();
     applyCarnivalClownUpgrade();
     progressivelyLoadDrainCreatures();
+    finishEssentialAsset('evil-clown');
   },
   undefined,
   (err) => {
@@ -3425,6 +3593,7 @@ new GLTFLoader().load(
     initDrainClowns();
     applyCarnivalClownUpgrade();
     progressivelyLoadDrainCreatures();
+    finishEssentialAsset('evil-clown', err);
   }
 );
 
@@ -3446,11 +3615,13 @@ function applyCarnivalClownUpgrade() {
   clown.rig = collectDrainClownRig(upgraded);
   clown.group.userData.upgradedModel = true;
 }
-if (!(new URLSearchParams(location.search).has('qa') && new URLSearchParams(location.search).has('baseline-models'))) new GLTFLoader().load('./assets/after-dark-carnival-clown.glb', gltf => {
+if (!baselineModelVisuals) new GLTFLoader().load('./assets/after-dark-carnival-clown.glb', gltf => {
   prepareDrainCreatureModel(gltf.scene, 2.35);
   carnivalClownModel = gltf.scene;
   applyCarnivalClownUpgrade();
-}, undefined, error => console.warn('Carnival clown GLB failed; retaining original clown.', error));
+  finishEssentialAsset('carnival-clown');
+}, undefined, error => { console.warn('Carnival clown GLB failed; retaining original clown.', error); finishEssentialAsset('carnival-clown', error); });
+else finishEssentialAsset('carnival-clown');
 
 const noFaceMask = new THREE.Mesh(
   new THREE.SphereGeometry(0.22, 12, 12),
@@ -3465,7 +3636,7 @@ const arrowBody = new THREE.Mesh(
   new THREE.MeshStandardMaterial({ color: 0xffd264, emissive: 0xffac39, emissiveIntensity: 0.9, roughness: 0.35 })
 );
 arrowBody.rotation.x = Math.PI;
-arrowBody.position.y = 3.95;
+arrowBody.position.y = 5.2;
 targetArrow.add(arrowBody);
 
 const arrowRing = new THREE.Mesh(
@@ -3473,7 +3644,7 @@ const arrowRing = new THREE.Mesh(
   new THREE.MeshBasicMaterial({ color: 0x7cf4da, transparent: true, opacity: 0.85 })
 );
 arrowRing.rotation.x = Math.PI / 2;
-arrowRing.position.y = 3.34;
+arrowRing.position.y = 4.55;
 targetArrow.add(arrowRing);
 scene.add(targetArrow);
 
@@ -3501,9 +3672,9 @@ const rain = new THREE.Points(
 );
 scene.add(rain);
 
-function ensureAudio() {
+function ensureAudio(allowResume = true) {
   if (listener.ctx) {
-    if (listener.ctx.state === "suspended") {
+    if (allowResume && listener.ctx.state === "suspended") {
       listener.ctx.resume();
     }
     return;
@@ -3526,7 +3697,7 @@ function ensureAudio() {
   listener.musicGain = listener.ctx.createGain();
   listener.musicGain.gain.value = 0.35 * listener.musicLevel;
   listener.musicGain.connect(listener.limiter);
-  if (listener.ctx.state === "suspended") listener.ctx.resume().catch(() => {});
+  if (allowResume && listener.ctx.state === "suspended") listener.ctx.resume().catch(() => {});
 }
 
 function playTone({ frequency = 440, frequencyEnd = frequency, duration = 0.12, type = "sine", volume = 0.4 }) {
@@ -4176,14 +4347,14 @@ const missionArrowBody = new THREE.Mesh(
   new THREE.MeshStandardMaterial({ color: 0xff5fb0, emissive: 0xff2f86, emissiveIntensity: 0.9, roughness: 0.35 })
 );
 missionArrowBody.rotation.x = Math.PI;
-missionArrowBody.position.y = 3.5;
+missionArrowBody.position.y = 4.8;
 missionArrow.add(missionArrowBody);
 const missionArrowRing = new THREE.Mesh(
   new THREE.TorusGeometry(0.36, 0.06, 10, 24),
   new THREE.MeshBasicMaterial({ color: 0xff8fce, transparent: true, opacity: 0.85 })
 );
 missionArrowRing.rotation.x = Math.PI / 2;
-missionArrowRing.position.y = 3.0;
+missionArrowRing.position.y = 4.2;
 missionArrow.add(missionArrowRing);
 missionArrow.visible = false;
 scene.add(missionArrow);
@@ -4380,9 +4551,9 @@ function missionTargetZone() {
   return null;
 }
 
-function updateMissionArrow() {
+function updateMissionArrow(dt) {
   if (protectiveCharmRing.material.opacity > 0) {
-    protectiveCharmRing.rotation.z += 0.01;
+    protectiveCharmRing.rotation.z += 0.6 * dt;
   }
   const zone = missionTargetZone();
   if (!zone) {
@@ -4394,7 +4565,7 @@ function updateMissionArrow() {
   const dx = zone.x - chase.position.x;
   const dz = zone.z - chase.position.z;
   missionArrow.rotation.y = Math.atan2(dx, dz);
-  missionArrowRing.rotation.z += 0.03;
+  missionArrowRing.rotation.z += 1.8 * dt;
 }
 
 /* ---- mission enemies ---- */
@@ -5116,7 +5287,7 @@ function finalOutcomeDestroy() {
 /* ===================== end Costume Debt side mission ===================== */
 
 function startGame() {
-  if (state.started) {
+  if (state.started || !assetsReady) {
     return;
   }
   state.started = true;
@@ -5435,7 +5606,9 @@ function applyMovement(dt) {
     if (!collides(chase.position.x, nextZ)) {
       chase.position.z = nextZ;
     }
-    chase.rotation.y = Math.atan2(worldMove.x, worldMove.z);
+    const facing = Math.atan2(worldMove.x, worldMove.z);
+    const turn = Math.atan2(Math.sin(facing - chase.rotation.y), Math.cos(facing - chase.rotation.y));
+    chase.rotation.y += turn * (1 - Math.exp(-12 * dt));
 
     const leanTarget = -moveVector.x * (sprinting ? 0.16 : 0.09);
     chase.rotation.z = THREE.MathUtils.lerp(chase.rotation.z, leanTarget, 1 - Math.exp(-10 * dt));
@@ -6003,7 +6176,7 @@ function toggleHaunt(force) {
   }
 }
 
-function updateTargetArrow() {
+function updateTargetArrow(dt) {
   const target = currentObjectiveTarget();
   if (!target) {
     targetArrow.visible = false;
@@ -6014,7 +6187,7 @@ function updateTargetArrow() {
   const dx = target.x - chase.position.x;
   const dz = target.z - chase.position.z;
   targetArrow.rotation.y = Math.atan2(dx, dz);
-  arrowRing.rotation.z += 0.03;
+  arrowRing.rotation.z += 1.8 * dt;
   targetArrow.position.y = Math.sin(clock.elapsedTime * 3) * 0.08;
   state.objectiveDistance = Math.hypot(dx, dz);
 }
@@ -6114,6 +6287,7 @@ if (new URLSearchParams(location.search).has('qa')) {
       afterDark.setPhotoCamera(0, 0.12, 5, 0.8);
     },
     clearProfile() { qaFrameSamples.length = 0; lastQaFrameStarted = 0; },
+    profileTimeline() { return [...qaFrameSamples].sort((a, b) => b.interval - a.interval).slice(0, 25); },
     cameraPose() { return { position: camera.position.toArray(), quaternion: camera.quaternion.toArray() }; },
     inspectChaseHead() {
       return Object.fromEntries(Object.entries(bodyVariants).map(([key, variant]) => {
@@ -6122,6 +6296,17 @@ if (new URLSearchParams(location.search).has('qa')) {
         const neck = variant.model.getObjectByName('Neck');
         const box = head ? new THREE.Box3().setFromObject(head) : null;
         return [key, { active: key === activeBodyKey, headScale: head?.scale.toArray(), headPosition: head?.position.toArray(), headSize: box?.getSize(new THREE.Vector3()).toArray(), headCenter: box?.getCenter(new THREE.Vector3()).toArray(), boneWorldScale: bone?.getWorldScale(new THREE.Vector3()).toArray(), neckWorld: neck?.getWorldPosition(new THREE.Vector3()).toArray(), neckBridgeCenter: variant.neckBridge.getWorldPosition(new THREE.Vector3()).toArray(), neckBridgeVisible: variant.neckBridge.visible }];
+      }));
+    },
+    inspectChaseBody() {
+      return Object.fromEntries(Object.entries(bodyVariants).map(([key, variant]) => {
+        const parts = [];
+        variant.model.traverse(object => {
+          if (!object.isSkinnedMesh || !object.material) return;
+          if (!['Shirt', 'Pants', 'Skin'].includes(object.material.name)) return;
+          parts.push({ name: object.material.name, metallic: object.material.metalness, roughness: object.material.roughness, fabric: !!object.material.map, uv: !!object.geometry.attributes.uv, morphTargets: Object.keys(object.morphTargetDictionary || {}).length });
+        });
+        return [key, parts];
       }));
     },
     musicDiagnostics() {
@@ -6141,15 +6326,19 @@ if (new URLSearchParams(location.search).has('qa')) {
       const p = activeCar?.group.position || chase.position;
       const blockers = world.solids.filter(s => Math.hypot(p.x - clamp(p.x, s.minX, s.maxX), p.z - clamp(p.z, s.minZ, s.maxZ)) < 1.55).length;
       const carnivalClown = world.drainClowns.find(c => c.x === 82 && c.z === 48);
-      return { x: chase.position.x, z: chase.position.z, driving: state.driving, started: state.started, ended: state.ended, introActive: afterDark.introActive, inputForward: input.forward, inputYaw: input.yaw, inputLocked: input.locked, carSpeed: activeCar?.speed || 0, blockers, musicPlaying: !!listener.musicSource, musicStarts: listener.musicStarts, musicTime: listener.ctx?.currentTime || 0, audioState: listener.ctx?.state || null, musicLevel: listener.musicLevel, effectsLevel: listener.effectsLevel, musicGain: listener.musicGain?.gain.value ?? null, effectsGain: listener.gain?.gain.value ?? null, bodyReady: !!activeBodyKey, bodyVariant: activeBodyKey, costumeIndex: state.costumeIndex, disguised: state.story.disguise, clowns: world.drainClowns.length, heroCarReady: !!world.cars[0].group.userData.upgradedModel, carnivalClownReady: !!carnivalClown?.group.userData.upgradedModel, carnivalClownState: carnivalClown?.state || null, preset: afterDark.preset, attraction: afterDark.nearestAttraction()?.label || null };
+      return { x: chase.position.x, z: chase.position.z, driving: state.driving, started: state.started, ended: state.ended, introActive: afterDark.introActive, inputForward: input.forward, inputYaw: input.yaw, inputLocked: input.locked, carSpeed: activeCar?.speed || 0, blockers, musicPlaying: !!listener.musicSource, musicStarts: listener.musicStarts, musicTime: listener.ctx?.currentTime || 0, audioState: listener.ctx?.state || null, musicLevel: listener.musicLevel, effectsLevel: listener.effectsLevel, musicGain: listener.musicGain?.gain.value ?? null, effectsGain: listener.gain?.gain.value ?? null, bodyReady: !!activeBodyKey, bodyVariant: activeBodyKey, costumeIndex: state.costumeIndex, disguised: state.story.disguise, assetsReady, assetsReadyAt, assetsRemaining: essentialAssets.size, assetFailures: assetFailures.slice(), shaderPreparation, clowns: world.drainClowns.length, heroCarReady: !!world.cars[0].group.userData.upgradedModel, carnivalClownReady: !!carnivalClown?.group.userData.upgradedModel, carnivalClownState: carnivalClown?.state || null, preset: afterDark.preset, attraction: afterDark.nearestAttraction()?.label || null };
     }
   };
 }
 
+let movementAccumulator = 0;
+let hudAccumulator = 0;
 function tick() {
   requestAnimationFrame(tick);
   const frameStarted = performance.now();
-  const dt = Math.min(clock.getDelta(), 0.08);
+  const elapsed = clock.getDelta();
+  const dt = Math.min(elapsed, 0.08);
+  const cameraDt = Math.min(elapsed, 0.2);
 
   if (state.started && !state.ended && !state.win && !afterDark.photoMode && !afterDark.introActive) {
     state.eggCooldown = Math.max(0, state.eggCooldown - dt);
@@ -6160,11 +6349,15 @@ function tick() {
       state.lightningTimer = 6 + Math.random() * 10;
     }
 
-    if (state.driving && !afterDark.photoMode) {
-      driveCar(dt);
-    } else if (!afterDark.photoMode) {
-      applyMovement(dt);
+    movementAccumulator = Math.min(movementAccumulator + Math.min(elapsed, 0.1), 0.1);
+    let movementSteps = 0;
+    while (movementAccumulator >= 1 / 60 && movementSteps < 4) {
+      if (state.driving) driveCar(1 / 60);
+      else applyMovement(1 / 60);
+      movementAccumulator -= 1 / 60;
+      movementSteps++;
     }
+    if (movementSteps === 4 && movementAccumulator >= 1 / 60) movementAccumulator = 0;
     updateCandies(dt);
     updateEnemy(dt);
     updateProjectiles(dt);
@@ -6177,22 +6370,23 @@ function tick() {
     updateAtmosphere(dt);
     updateHauntedHouses(dt);
     updateBlackout(dt);
-    updateTargetArrow();
-    updateMissionArrow();
+    updateTargetArrow(dt);
+    updateMissionArrow(dt);
     if (state.driving) {
-      updateDrivingCamera(dt);
+      updateDrivingCamera(cameraDt);
     } else {
-      updateCamera(dt);
+      updateCamera(cameraDt);
     }
     updateMissionProximity();
     updatePrompt();
     runQueuedActions();
   } else {
+    movementAccumulator = 0;
     updateAtmosphere(dt);
     updateHauntedHouses(dt);
-    updateTargetArrow();
-    updateMissionArrow();
-    updateCamera(dt);
+    updateTargetArrow(dt);
+    updateMissionArrow(dt);
+    updateCamera(cameraDt);
   }
 
   if (state.toastTimer > 0) {
@@ -6209,9 +6403,13 @@ function tick() {
     }
   }
 
-  refreshMissionProgress();
-  updateStatusUI();
-  updateMissionPanel();
+  hudAccumulator += dt;
+  if (hudAccumulator >= 0.1) {
+    hudAccumulator %= 0.1;
+    refreshMissionProgress();
+    updateStatusUI();
+    updateMissionPanel();
+  }
   afterDark.update(dt, clock.elapsedTime);
   if (afterDark.photoMode) {
     targetArrow.visible = false;
@@ -6220,8 +6418,8 @@ function tick() {
   const renderStarted = performance.now();
   afterDark.render();
   if (window.__afterDarkQA) {
-    qaFrameSamples.push({ interval: lastQaFrameStarted ? frameStarted - lastQaFrameStarted : 0, update: renderStarted - frameStarted, render: performance.now() - renderStarted });
-    if (qaFrameSamples.length > 180) qaFrameSamples.shift();
+    qaFrameSamples.push({ t: frameStarted, interval: lastQaFrameStarted ? frameStarted - lastQaFrameStarted : 0, update: renderStarted - frameStarted, render: performance.now() - renderStarted });
+    if (qaFrameSamples.length > 3600) qaFrameSamples.shift();
     lastQaFrameStarted = frameStarted;
   }
 }

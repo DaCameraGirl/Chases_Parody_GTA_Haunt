@@ -1,0 +1,1316 @@
+[
+  {
+    "preset": "Low",
+    "session": "cold",
+    "seconds": 60,
+    "domMs": 4897,
+    "controlsMs": 9672,
+    "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001506) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "startTimeMs": 9723.899999976158,
+    "frames": 3547,
+    "p50Ms": 16.69999999999709,
+    "p95Ms": 16.900000000001455,
+    "p99Ms": 19.899999999997817,
+    "worstMs": 200,
+    "onePercentLowFps": 23.809523809523725,
+    "bins": [
+      {
+        "seconds": "0-10",
+        "frames": 569,
+        "p50Ms": 16.69999999999891,
+        "p95Ms": 16.900000000001455,
+        "p99Ms": 33.600000000000364,
+        "worstMs": 200
+      },
+      {
+        "seconds": "10-30",
+        "frames": 1180,
+        "p50Ms": 16.69999999999709,
+        "p95Ms": 16.900000000001455,
+        "p99Ms": 33.29999999999927,
+        "worstMs": 96.70000000000073
+      },
+      {
+        "seconds": "30-60",
+        "frames": 1798,
+        "p50Ms": 16.69999999999709,
+        "p95Ms": 16.89999999999418,
+        "p99Ms": 17,
+        "worstMs": 33.400000000001455
+      }
+    ],
+    "topSpikes": [
+      {
+        "t": 566.7000000238422,
+        "ms": 200
+      },
+      {
+        "t": 12284.300000023843,
+        "ms": 96.70000000000073
+      },
+      {
+        "t": 116.80000002384259,
+        "ms": 66.70000000000073
+      },
+      {
+        "t": 13801.000000023843,
+        "ms": 50.10000000000218
+      },
+      {
+        "t": 616.8000000238426,
+        "ms": 50.100000000000364
+      },
+      {
+        "t": 13884.400000023841,
+        "ms": 50.099999999998545
+      },
+      {
+        "t": 683.4000000238411,
+        "ms": 49.899999999999636
+      },
+      {
+        "t": 316.8000000238426,
+        "ms": 49.80000000000109
+      },
+      {
+        "t": 15367.800000023843,
+        "ms": 37
+      },
+      {
+        "t": 12187.600000023842,
+        "ms": 36.70000000000073
+      },
+      {
+        "t": 267.0000000238415,
+        "ms": 33.600000000000364
+      },
+      {
+        "t": 1283.8000000238426,
+        "ms": 33.600000000000364
+      }
+    ],
+    "preStartLongTasks": [
+      {
+        "t": 487.60000002384186,
+        "ms": 4133,
+        "name": "self"
+      },
+      {
+        "t": 7112.399999976158,
+        "ms": 1764,
+        "name": "self"
+      },
+      {
+        "t": 4955.600000023842,
+        "ms": 854,
+        "name": "self"
+      },
+      {
+        "t": 6284,
+        "ms": 754,
+        "name": "self"
+      },
+      {
+        "t": 5830.799999952316,
+        "ms": 432,
+        "name": "self"
+      },
+      {
+        "t": 9089.299999952316,
+        "ms": 338,
+        "name": "self"
+      },
+      {
+        "t": 236.29999995231628,
+        "ms": 119,
+        "name": "self"
+      }
+    ],
+    "longTasks": [
+      {
+        "t": 10091.299999952316,
+        "ms": 213,
+        "name": "self"
+      },
+      {
+        "t": 21929.100000023842,
+        "ms": 99,
+        "name": "self"
+      }
+    ],
+    "resources": [
+      {
+        "name": "after-dark-muscle-car.glb",
+        "startMs": 1856.2999999523163,
+        "durationMs": 9.5,
+        "transferSize": 341580,
+        "decodedBodySize": 341280
+      },
+      {
+        "name": "chase.glb",
+        "startMs": 1895.6000000238419,
+        "durationMs": 10.099999904632568,
+        "transferSize": 834188,
+        "decodedBodySize": 833888
+      },
+      {
+        "name": "evil-clown.glb",
+        "startMs": 1907.5,
+        "durationMs": 11.799999952316284,
+        "transferSize": 852264,
+        "decodedBodySize": 851964
+      },
+      {
+        "name": "after-dark-carnival-clown.glb",
+        "startMs": 1908,
+        "durationMs": 9.299999952316284,
+        "transferSize": 261044,
+        "decodedBodySize": 260744
+      },
+      {
+        "name": "glbfactory-scorpion.glb",
+        "startMs": 4892.299999952316,
+        "durationMs": 10.399999976158142,
+        "transferSize": 349196,
+        "decodedBodySize": 348896
+      },
+      {
+        "name": "glbfactory-monster.glb",
+        "startMs": 4892.5,
+        "durationMs": 17.799999952316284,
+        "transferSize": 311412,
+        "decodedBodySize": 311112
+      },
+      {
+        "name": "glbfactory-gator.glb",
+        "startMs": 4892.699999928474,
+        "durationMs": 18.300000071525574,
+        "transferSize": 334700,
+        "decodedBodySize": 334400
+      },
+      {
+        "name": "glbfactory-lionfish.glb",
+        "startMs": 4892.899999976158,
+        "durationMs": 18.899999976158142,
+        "transferSize": 346364,
+        "decodedBodySize": 346064
+      },
+      {
+        "name": "body-man-longsleeve.glb",
+        "startMs": 4900.100000023842,
+        "durationMs": 23.5,
+        "transferSize": 504288,
+        "decodedBodySize": 503988
+      },
+      {
+        "name": "body-man.glb",
+        "startMs": 4900.899999976158,
+        "durationMs": 25.5,
+        "transferSize": 493496,
+        "decodedBodySize": 493196
+      }
+    ],
+    "heap": 36459101,
+    "errors": []
+  },
+  {
+    "preset": "Low",
+    "session": "refresh",
+    "seconds": 60,
+    "domMs": 808,
+    "controlsMs": 1905,
+    "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001506) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "startTimeMs": 1893,
+    "frames": 3537,
+    "p50Ms": 16.69999999999709,
+    "p95Ms": 16.899999999999636,
+    "p99Ms": 33.29999999999927,
+    "worstMs": 135.60000000000218,
+    "onePercentLowFps": 22.93139690426136,
+    "bins": [
+      {
+        "seconds": "0-10",
+        "frames": 586,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 16.899999999999636,
+        "p99Ms": 33.399999999999636,
+        "worstMs": 116.70000000000073
+      },
+      {
+        "seconds": "10-30",
+        "frames": 1151,
+        "p50Ms": 16.69999999999891,
+        "p95Ms": 17,
+        "p99Ms": 33.399999999999636,
+        "worstMs": 135.60000000000218
+      },
+      {
+        "seconds": "30-60",
+        "frames": 1800,
+        "p50Ms": 16.69999999999709,
+        "p95Ms": 16.89999999999418,
+        "p99Ms": 17.19999999999709,
+        "worstMs": 18
+      }
+    ],
+    "topSpikes": [
+      {
+        "t": 17234.9,
+        "ms": 135.60000000000218
+      },
+      {
+        "t": 9648.7,
+        "ms": 116.70000000000073
+      },
+      {
+        "t": 26383.6,
+        "ms": 100.5
+      },
+      {
+        "t": 27899.9,
+        "ms": 99.80000000000291
+      },
+      {
+        "t": 26283.1,
+        "ms": 66.59999999999854
+      },
+      {
+        "t": 3264.8999999999996,
+        "ms": 50
+      },
+      {
+        "t": 27800.1,
+        "ms": 33.599999999998545
+      },
+      {
+        "t": 12632.2,
+        "ms": 33.400000000001455
+      },
+      {
+        "t": 12882.2,
+        "ms": 33.400000000001455
+      },
+      {
+        "t": 17049.2,
+        "ms": 33.400000000001455
+      },
+      {
+        "t": 9081.9,
+        "ms": 33.399999999999636
+      },
+      {
+        "t": 9365.3,
+        "ms": 33.399999999999636
+      }
+    ],
+    "preStartLongTasks": [
+      {
+        "t": 1031,
+        "ms": 488,
+        "name": "self"
+      },
+      {
+        "t": 112.5,
+        "ms": 463,
+        "name": "self"
+      },
+      {
+        "t": 1568.3999999761581,
+        "ms": 126,
+        "name": "self"
+      },
+      {
+        "t": 808,
+        "ms": 65,
+        "name": "self"
+      },
+      {
+        "t": 1766.1000000238419,
+        "ms": 56,
+        "name": "self"
+      }
+    ],
+    "longTasks": [
+      {
+        "t": 11438.100000023842,
+        "ms": 109,
+        "name": "self"
+      },
+      {
+        "t": 19039.299999952316,
+        "ms": 90,
+        "name": "self"
+      }
+    ],
+    "resources": [
+      {
+        "name": "after-dark-muscle-car.glb",
+        "startMs": 261.10000002384186,
+        "durationMs": 1.5,
+        "transferSize": 0,
+        "decodedBodySize": 341280
+      },
+      {
+        "name": "chase.glb",
+        "startMs": 297,
+        "durationMs": 3.399999976158142,
+        "transferSize": 0,
+        "decodedBodySize": 833888
+      },
+      {
+        "name": "evil-clown.glb",
+        "startMs": 304.2000000476837,
+        "durationMs": 4.699999928474426,
+        "transferSize": 0,
+        "decodedBodySize": 851964
+      },
+      {
+        "name": "after-dark-carnival-clown.glb",
+        "startMs": 304.7999999523163,
+        "durationMs": 6,
+        "transferSize": 0,
+        "decodedBodySize": 260744
+      },
+      {
+        "name": "glbfactory-scorpion.glb",
+        "startMs": 794.7000000476837,
+        "durationMs": 2.899999976158142,
+        "transferSize": 0,
+        "decodedBodySize": 348896
+      },
+      {
+        "name": "glbfactory-monster.glb",
+        "startMs": 795.3999999761581,
+        "durationMs": 4.600000023841858,
+        "transferSize": 0,
+        "decodedBodySize": 311112
+      },
+      {
+        "name": "glbfactory-gator.glb",
+        "startMs": 796,
+        "durationMs": 9.100000023841858,
+        "transferSize": 0,
+        "decodedBodySize": 334400
+      },
+      {
+        "name": "glbfactory-lionfish.glb",
+        "startMs": 796.6000000238419,
+        "durationMs": 8.699999928474426,
+        "transferSize": 0,
+        "decodedBodySize": 346064
+      },
+      {
+        "name": "body-man-longsleeve.glb",
+        "startMs": 803.1000000238419,
+        "durationMs": 8.5,
+        "transferSize": 0,
+        "decodedBodySize": 503988
+      },
+      {
+        "name": "body-man.glb",
+        "startMs": 804.2000000476837,
+        "durationMs": 11.699999928474426,
+        "transferSize": 0,
+        "decodedBodySize": 493196
+      }
+    ],
+    "heap": 27282859,
+    "errors": []
+  },
+  {
+    "preset": "Low",
+    "session": "repeated",
+    "seconds": 60,
+    "domMs": 1005,
+    "controlsMs": 1744,
+    "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001506) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "startTimeMs": 1759.2000000476837,
+    "frames": 3048,
+    "p50Ms": 16.699999999999818,
+    "p95Ms": 33.400000000001455,
+    "p99Ms": 50,
+    "worstMs": 255.5,
+    "onePercentLowFps": 12.261688157582434,
+    "bins": [
+      {
+        "seconds": "0-10",
+        "frames": 488,
+        "p50Ms": 16.700000000000273,
+        "p95Ms": 33.400000000000546,
+        "p99Ms": 50.100000000000364,
+        "worstMs": 83.69999999999982
+      },
+      {
+        "seconds": "10-30",
+        "frames": 997,
+        "p50Ms": 16.700000000000728,
+        "p95Ms": 33.5,
+        "p99Ms": 50,
+        "worstMs": 200
+      },
+      {
+        "seconds": "30-60",
+        "frames": 1563,
+        "p50Ms": 16.69999999999709,
+        "p95Ms": 33.400000000001455,
+        "p99Ms": 49.900000000001455,
+        "worstMs": 255.5
+      }
+    ],
+    "topSpikes": [
+      {
+        "t": 33821.59999995232,
+        "ms": 255.5
+      },
+      {
+        "t": 10303.199999952316,
+        "ms": 200
+      },
+      {
+        "t": 36005.09999995232,
+        "ms": 166.8000000000029
+      },
+      {
+        "t": 20303.899999952315,
+        "ms": 149.6999999999971
+      },
+      {
+        "t": 40889.19999995232,
+        "ms": 117
+      },
+      {
+        "t": 36121.69999995232,
+        "ms": 116.59999999999854
+      },
+      {
+        "t": 41672.19999995232,
+        "ms": 100
+      },
+      {
+        "t": 5069.799999952316,
+        "ms": 83.69999999999982
+      },
+      {
+        "t": 19637.399999952315,
+        "ms": 83.59999999999854
+      },
+      {
+        "t": 20387.399999952315,
+        "ms": 83.5
+      },
+      {
+        "t": 5852.799999952316,
+        "ms": 83.39999999999964
+      },
+      {
+        "t": 28037.799999952316,
+        "ms": 83.29999999999927
+      }
+    ],
+    "preStartLongTasks": [
+      {
+        "t": 219.60000002384186,
+        "ms": 585,
+        "name": "self"
+      },
+      {
+        "t": 1409.8999999761581,
+        "ms": 147,
+        "name": "self"
+      },
+      {
+        "t": 49.60000002384186,
+        "ms": 104,
+        "name": "self"
+      },
+      {
+        "t": 1623.3999999761581,
+        "ms": 75,
+        "name": "self"
+      },
+      {
+        "t": 1265.7999999523163,
+        "ms": 70,
+        "name": "self"
+      },
+      {
+        "t": 1089.1000000238419,
+        "ms": 50,
+        "name": "self"
+      }
+    ],
+    "longTasks": [
+      {
+        "t": 11867.5,
+        "ms": 211,
+        "name": "self"
+      },
+      {
+        "t": 21923.600000023842,
+        "ms": 130,
+        "name": "self"
+      },
+      {
+        "t": 7539.399999976158,
+        "ms": 73,
+        "name": "self"
+      },
+      {
+        "t": 4721.299999952316,
+        "ms": 52,
+        "name": "self"
+      }
+    ],
+    "resources": [
+      {
+        "name": "after-dark-muscle-car.glb",
+        "startMs": 402.7999999523163,
+        "durationMs": 2.100000023841858,
+        "transferSize": 0,
+        "decodedBodySize": 341280
+      },
+      {
+        "name": "chase.glb",
+        "startMs": 444,
+        "durationMs": 6.200000047683716,
+        "transferSize": 0,
+        "decodedBodySize": 833888
+      },
+      {
+        "name": "evil-clown.glb",
+        "startMs": 460.89999997615814,
+        "durationMs": 4.600000023841858,
+        "transferSize": 0,
+        "decodedBodySize": 851964
+      },
+      {
+        "name": "after-dark-carnival-clown.glb",
+        "startMs": 461.5,
+        "durationMs": 8,
+        "transferSize": 0,
+        "decodedBodySize": 260744
+      },
+      {
+        "name": "glbfactory-scorpion.glb",
+        "startMs": 1076.7999999523163,
+        "durationMs": 2.9000000953674316,
+        "transferSize": 0,
+        "decodedBodySize": 348896
+      },
+      {
+        "name": "glbfactory-monster.glb",
+        "startMs": 1077.2999999523163,
+        "durationMs": 5.300000071525574,
+        "transferSize": 0,
+        "decodedBodySize": 311112
+      },
+      {
+        "name": "glbfactory-gator.glb",
+        "startMs": 1077.7000000476837,
+        "durationMs": 9.799999952316284,
+        "transferSize": 0,
+        "decodedBodySize": 334400
+      },
+      {
+        "name": "glbfactory-lionfish.glb",
+        "startMs": 1078.3999999761581,
+        "durationMs": 9.399999976158142,
+        "transferSize": 0,
+        "decodedBodySize": 346064
+      },
+      {
+        "name": "body-man-longsleeve.glb",
+        "startMs": 1087.7000000476837,
+        "durationMs": 3.1999999284744263,
+        "transferSize": 0,
+        "decodedBodySize": 503988
+      },
+      {
+        "name": "body-man.glb",
+        "startMs": 1088.6000000238419,
+        "durationMs": 5.399999976158142,
+        "transferSize": 0,
+        "decodedBodySize": 493196
+      }
+    ],
+    "heap": 29173252,
+    "errors": []
+  },
+  {
+    "preset": "Medium",
+    "session": "cold",
+    "seconds": 60,
+    "domMs": 9857,
+    "controlsMs": 13730,
+    "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001506) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "startTimeMs": 14286,
+    "frames": 3526,
+    "p50Ms": 16.69999999999709,
+    "p95Ms": 16.80000000000291,
+    "p99Ms": 33.29999999999927,
+    "worstMs": 166.90000000000146,
+    "onePercentLowFps": 20.8586824265598,
+    "bins": [
+      {
+        "seconds": "0-10",
+        "frames": 586,
+        "p50Ms": 16.700000000000728,
+        "p95Ms": 16.80000000000291,
+        "p99Ms": 33.30000000000109,
+        "worstMs": 50
+      },
+      {
+        "seconds": "10-30",
+        "frames": 1200,
+        "p50Ms": 16.69999999999709,
+        "p95Ms": 16.80000000000291,
+        "p99Ms": 17.19999999999709,
+        "worstMs": 18.200000000004366
+      },
+      {
+        "seconds": "30-60",
+        "frames": 1739,
+        "p50Ms": 16.69999999999709,
+        "p95Ms": 16.89999999999418,
+        "p99Ms": 33.40000000000873,
+        "worstMs": 166.90000000000146
+      }
+    ],
+    "topSpikes": [
+      {
+        "t": 38998.8,
+        "ms": 166.90000000000146
+      },
+      {
+        "t": 59650.100000000006,
+        "ms": 150
+      },
+      {
+        "t": 36781.9,
+        "ms": 83.30000000000291
+      },
+      {
+        "t": 59024.600000000006,
+        "ms": 74.5
+      },
+      {
+        "t": 58900.2,
+        "ms": 66.80000000000291
+      },
+      {
+        "t": 36865.2,
+        "ms": 50.099999999998545
+      },
+      {
+        "t": 12.5,
+        "ms": 50
+      },
+      {
+        "t": 36115.1,
+        "ms": 50
+      },
+      {
+        "t": 39081.9,
+        "ms": 50
+      },
+      {
+        "t": 57233.2,
+        "ms": 50
+      },
+      {
+        "t": 57333.2,
+        "ms": 50
+      },
+      {
+        "t": 58250,
+        "ms": 50
+      }
+    ],
+    "preStartLongTasks": [
+      {
+        "t": 1289.2999999523163,
+        "ms": 6804,
+        "name": "self"
+      },
+      {
+        "t": 9897.699999928474,
+        "ms": 1291,
+        "name": "self"
+      },
+      {
+        "t": 8855.699999928474,
+        "ms": 958,
+        "name": "self"
+      },
+      {
+        "t": 12509.799999952316,
+        "ms": 941,
+        "name": "self"
+      },
+      {
+        "t": 11279.399999976158,
+        "ms": 822,
+        "name": "self"
+      },
+      {
+        "t": 977.1999999284744,
+        "ms": 209,
+        "name": "self"
+      },
+      {
+        "t": 8280.299999952316,
+        "ms": 207,
+        "name": "self"
+      },
+      {
+        "t": 12140.299999952316,
+        "ms": 154,
+        "name": "self"
+      },
+      {
+        "t": 13900.399999976158,
+        "ms": 76,
+        "name": "self"
+      },
+      {
+        "t": 8208.5,
+        "ms": 71,
+        "name": "self"
+      },
+      {
+        "t": 13795.899999976158,
+        "ms": 70,
+        "name": "self"
+      },
+      {
+        "t": 12377,
+        "ms": 69,
+        "name": "self"
+      },
+      {
+        "t": 8104.399999976158,
+        "ms": 52,
+        "name": "self"
+      }
+    ],
+    "longTasks": [
+      {
+        "t": 51004.5,
+        "ms": 72,
+        "name": "self"
+      }
+    ],
+    "resources": [
+      {
+        "name": "after-dark-muscle-car.glb",
+        "startMs": 1596.7999999523163,
+        "durationMs": 13.399999976158142,
+        "transferSize": 341580,
+        "decodedBodySize": 341280
+      },
+      {
+        "name": "chase.glb",
+        "startMs": 1675.3999999761581,
+        "durationMs": 28.100000023841858,
+        "transferSize": 834188,
+        "decodedBodySize": 833888
+      },
+      {
+        "name": "evil-clown.glb",
+        "startMs": 1704.7999999523163,
+        "durationMs": 22,
+        "transferSize": 852264,
+        "decodedBodySize": 851964
+      },
+      {
+        "name": "after-dark-carnival-clown.glb",
+        "startMs": 1705.3999999761581,
+        "durationMs": 16.399999976158142,
+        "transferSize": 261044,
+        "decodedBodySize": 260744
+      },
+      {
+        "name": "glbfactory-scorpion.glb",
+        "startMs": 9876.5,
+        "durationMs": 13.399999976158142,
+        "transferSize": 349196,
+        "decodedBodySize": 348896
+      },
+      {
+        "name": "glbfactory-monster.glb",
+        "startMs": 9877,
+        "durationMs": 19.899999976158142,
+        "transferSize": 311412,
+        "decodedBodySize": 311112
+      },
+      {
+        "name": "glbfactory-gator.glb",
+        "startMs": 9877.599999904633,
+        "durationMs": 28.100000023841858,
+        "transferSize": 334700,
+        "decodedBodySize": 334400
+      },
+      {
+        "name": "glbfactory-lionfish.glb",
+        "startMs": 9878.199999928474,
+        "durationMs": 25.200000047683716,
+        "transferSize": 346364,
+        "decodedBodySize": 346064
+      },
+      {
+        "name": "body-man-longsleeve.glb",
+        "startMs": 9894.199999928474,
+        "durationMs": 17.700000047683716,
+        "transferSize": 504288,
+        "decodedBodySize": 503988
+      },
+      {
+        "name": "body-man.glb",
+        "startMs": 9895.099999904633,
+        "durationMs": 21.700000047683716,
+        "transferSize": 493496,
+        "decodedBodySize": 493196
+      }
+    ],
+    "heap": 34395634,
+    "errors": []
+  },
+  {
+    "preset": "Medium",
+    "session": "refresh",
+    "seconds": 60,
+    "domMs": 6393,
+    "controlsMs": 14176,
+    "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001506) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "startTimeMs": 14144.199999928474,
+    "frames": 3010,
+    "p50Ms": 16.69999999999709,
+    "p95Ms": 33.400000000001455,
+    "p99Ms": 50.400000000001455,
+    "worstMs": 133.29999999999563,
+    "onePercentLowFps": 13.085137816048366,
+    "bins": [
+      {
+        "seconds": "0-10",
+        "frames": 455,
+        "p50Ms": 16.700000000000728,
+        "p95Ms": 33.400000000001455,
+        "p99Ms": 50,
+        "worstMs": 66.69999999999891
+      },
+      {
+        "seconds": "10-30",
+        "frames": 1080,
+        "p50Ms": 16.69999999999709,
+        "p95Ms": 33.30000000000291,
+        "p99Ms": 49.599999999998545,
+        "worstMs": 121.80000000000291
+      },
+      {
+        "seconds": "30-60",
+        "frames": 1475,
+        "p50Ms": 16.69999999999709,
+        "p95Ms": 33.5,
+        "p99Ms": 66.59999999999854,
+        "worstMs": 133.29999999999563
+      }
+    ],
+    "topSpikes": [
+      {
+        "t": 35587.50000007152,
+        "ms": 133.29999999999563
+      },
+      {
+        "t": 39117.400000071524,
+        "ms": 125.69999999999709
+      },
+      {
+        "t": 25313.60000007153,
+        "ms": 121.80000000000291
+      },
+      {
+        "t": 33050.20000007153,
+        "ms": 119.40000000000146
+      },
+      {
+        "t": 15279.600000071525,
+        "ms": 116.70000000000073
+      },
+      {
+        "t": 51515.50000007152,
+        "ms": 116.5
+      },
+      {
+        "t": 49782.00000007152,
+        "ms": 99.19999999999709
+      },
+      {
+        "t": 49682.800000071526,
+        "ms": 84.09999999999854
+      },
+      {
+        "t": 38898.00000007152,
+        "ms": 83.39999999999418
+      },
+      {
+        "t": 32930.800000071526,
+        "ms": 68.40000000000146
+      },
+      {
+        "t": 38067.60000007153,
+        "ms": 67.40000000000146
+      },
+      {
+        "t": 14113.300000071526,
+        "ms": 67.09999999999854
+      }
+    ],
+    "preStartLongTasks": [
+      {
+        "t": 324.10000002384186,
+        "ms": 5408,
+        "name": "self"
+      },
+      {
+        "t": 11022.100000023842,
+        "ms": 2337,
+        "name": "self"
+      },
+      {
+        "t": 6370.799999952316,
+        "ms": 1809,
+        "name": "self"
+      },
+      {
+        "t": 9129.699999928474,
+        "ms": 1583,
+        "name": "self"
+      },
+      {
+        "t": 8185.100000023842,
+        "ms": 802,
+        "name": "self"
+      },
+      {
+        "t": 13905.399999976158,
+        "ms": 187,
+        "name": "self"
+      },
+      {
+        "t": 10721.5,
+        "ms": 95,
+        "name": "self"
+      },
+      {
+        "t": 6192.299999952316,
+        "ms": 67,
+        "name": "self"
+      }
+    ],
+    "longTasks": [
+      {
+        "t": 53141.5,
+        "ms": 122,
+        "name": "self"
+      },
+      {
+        "t": 29311.899999976158,
+        "ms": 116,
+        "name": "self"
+      },
+      {
+        "t": 39352,
+        "ms": 109,
+        "name": "self"
+      },
+      {
+        "t": 28216.899999976158,
+        "ms": 52,
+        "name": "self"
+      }
+    ],
+    "resources": [
+      {
+        "name": "after-dark-muscle-car.glb",
+        "startMs": 648.6000000238419,
+        "durationMs": 6.399999976158142,
+        "transferSize": 0,
+        "decodedBodySize": 341280
+      },
+      {
+        "name": "chase.glb",
+        "startMs": 730.6000000238419,
+        "durationMs": 5.599999904632568,
+        "transferSize": 0,
+        "decodedBodySize": 833888
+      },
+      {
+        "name": "evil-clown.glb",
+        "startMs": 742.1000000238419,
+        "durationMs": 7.199999928474426,
+        "transferSize": 0,
+        "decodedBodySize": 851964
+      },
+      {
+        "name": "after-dark-carnival-clown.glb",
+        "startMs": 742.7999999523163,
+        "durationMs": 8.600000023841858,
+        "transferSize": 0,
+        "decodedBodySize": 260744
+      },
+      {
+        "name": "glbfactory-scorpion.glb",
+        "startMs": 6357.100000023842,
+        "durationMs": 30.299999952316284,
+        "transferSize": 349196,
+        "decodedBodySize": 348896
+      },
+      {
+        "name": "glbfactory-monster.glb",
+        "startMs": 6357.799999952316,
+        "durationMs": 15,
+        "transferSize": 0,
+        "decodedBodySize": 311112
+      },
+      {
+        "name": "glbfactory-gator.glb",
+        "startMs": 6358.399999976158,
+        "durationMs": 14.899999976158142,
+        "transferSize": 0,
+        "decodedBodySize": 334400
+      },
+      {
+        "name": "glbfactory-lionfish.glb",
+        "startMs": 6359.100000023842,
+        "durationMs": 14.299999952316284,
+        "transferSize": 0,
+        "decodedBodySize": 346064
+      },
+      {
+        "name": "body-man-longsleeve.glb",
+        "startMs": 6366,
+        "durationMs": 13.199999928474426,
+        "transferSize": 0,
+        "decodedBodySize": 503988
+      },
+      {
+        "name": "body-man.glb",
+        "startMs": 6366.600000023842,
+        "durationMs": 19.399999976158142,
+        "transferSize": 0,
+        "decodedBodySize": 493196
+      }
+    ],
+    "heap": 33037610,
+    "errors": []
+  },
+  {
+    "preset": "Medium",
+    "session": "repeated",
+    "seconds": 60,
+    "domMs": 3157,
+    "controlsMs": 4120,
+    "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001506) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "startTimeMs": 4119.700000047684,
+    "frames": 3542,
+    "p50Ms": 16.69999999999709,
+    "p95Ms": 16.80000000000291,
+    "p99Ms": 31.800000000000182,
+    "worstMs": 150.09999999999945,
+    "onePercentLowFps": 22.704339051463368,
+    "bins": [
+      {
+        "seconds": "0-10",
+        "frames": 567,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 16.900000000001455,
+        "p99Ms": 36.600000000000364,
+        "worstMs": 150.09999999999945
+      },
+      {
+        "seconds": "10-30",
+        "frames": 1197,
+        "p50Ms": 16.69999999999891,
+        "p95Ms": 16.80000000000291,
+        "p99Ms": 17.100000000002183,
+        "worstMs": 33.39999999999782
+      },
+      {
+        "seconds": "30-60",
+        "frames": 1778,
+        "p50Ms": 16.69999999999709,
+        "p95Ms": 16.80000000000291,
+        "p99Ms": 17.900000000001455,
+        "worstMs": 83.40000000000146
+      }
+    ],
+    "topSpikes": [
+      {
+        "t": 2188.499999952316,
+        "ms": 150.09999999999945
+      },
+      {
+        "t": 3073.999999952316,
+        "ms": 98.09999999999945
+      },
+      {
+        "t": 49041.899999952315,
+        "ms": 83.40000000000146
+      },
+      {
+        "t": 49208.49999995231,
+        "ms": 83.19999999999709
+      },
+      {
+        "t": 49425.299999952316,
+        "ms": 66.69999999999709
+      },
+      {
+        "t": 2856.199999952316,
+        "ms": 64.39999999999964
+      },
+      {
+        "t": 2975.8999999523166,
+        "ms": 52.600000000000364
+      },
+      {
+        "t": 48958.49999995231,
+        "ms": 50
+      },
+      {
+        "t": 2791.7999999523163,
+        "ms": 36.69999999999982
+      },
+      {
+        "t": 3142.3999999523166,
+        "ms": 36.600000000000364
+      },
+      {
+        "t": 3176.699999952316,
+        "ms": 34.29999999999927
+      },
+      {
+        "t": 46108.399999952315,
+        "ms": 33.400000000001455
+      }
+    ],
+    "preStartLongTasks": [
+      {
+        "t": 278.10000002384186,
+        "ms": 2632,
+        "name": "self"
+      },
+      {
+        "t": 3383,
+        "ms": 436,
+        "name": "self"
+      },
+      {
+        "t": 3854.100000023842,
+        "ms": 112,
+        "name": "self"
+      },
+      {
+        "t": 101.5,
+        "ms": 104,
+        "name": "self"
+      },
+      {
+        "t": 3184,
+        "ms": 87,
+        "name": "self"
+      },
+      {
+        "t": 4007.399999976158,
+        "ms": 69,
+        "name": "self"
+      }
+    ],
+    "longTasks": [
+      {
+        "t": 7102.5,
+        "ms": 85,
+        "name": "self"
+      },
+      {
+        "t": 6927.600000023842,
+        "ms": 56,
+        "name": "self"
+      }
+    ],
+    "resources": [
+      {
+        "name": "after-dark-muscle-car.glb",
+        "startMs": 923.8999999761581,
+        "durationMs": 2.399999976158142,
+        "transferSize": 0,
+        "decodedBodySize": 341280
+      },
+      {
+        "name": "chase.glb",
+        "startMs": 989.7000000476837,
+        "durationMs": 4,
+        "transferSize": 0,
+        "decodedBodySize": 833888
+      },
+      {
+        "name": "evil-clown.glb",
+        "startMs": 1015.6000000238419,
+        "durationMs": 5.799999952316284,
+        "transferSize": 0,
+        "decodedBodySize": 851964
+      },
+      {
+        "name": "after-dark-carnival-clown.glb",
+        "startMs": 1016.1000000238419,
+        "durationMs": 9.399999976158142,
+        "transferSize": 0,
+        "decodedBodySize": 260744
+      },
+      {
+        "name": "glbfactory-scorpion.glb",
+        "startMs": 3170,
+        "durationMs": 4.299999952316284,
+        "transferSize": 0,
+        "decodedBodySize": 348896
+      },
+      {
+        "name": "glbfactory-monster.glb",
+        "startMs": 3170.7999999523163,
+        "durationMs": 6.5,
+        "transferSize": 0,
+        "decodedBodySize": 311112
+      },
+      {
+        "name": "glbfactory-gator.glb",
+        "startMs": 3171.2999999523163,
+        "durationMs": 13.700000047683716,
+        "transferSize": 0,
+        "decodedBodySize": 334400
+      },
+      {
+        "name": "glbfactory-lionfish.glb",
+        "startMs": 3171.899999976158,
+        "durationMs": 13.399999976158142,
+        "transferSize": 0,
+        "decodedBodySize": 346064
+      },
+      {
+        "name": "body-man-longsleeve.glb",
+        "startMs": 3181.7000000476837,
+        "durationMs": 7.599999904632568,
+        "transferSize": 0,
+        "decodedBodySize": 503988
+      },
+      {
+        "name": "body-man.glb",
+        "startMs": 3182.7000000476837,
+        "durationMs": 10.799999952316284,
+        "transferSize": 0,
+        "decodedBodySize": 493196
+      }
+    ],
+    "heap": 28509919,
+    "errors": []
+  }
+]
