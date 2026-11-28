@@ -55,3 +55,12 @@ Blender 5.1 generated a local Emperor web LOD with 14,057 triangles, 56 bones, t
 | Medium refresh | 1.23 s | 17.0 ms | 70.8 ms | 27.1 FPS |
 
 These noisy short runs do not show a startup fix. The imported sports car has a small file size, but frame pacing remains below the requested target. Full 60-second hosted runs should be repeated after deployment.
+
+### Hosted Edge checkpoint after preview deployment (60 seconds, AMD Radeon D3D11)
+
+| Preset / session | Controls ready | Frame p95 | Worst frame | 1% low |
+| --- | ---: | ---: | ---: | ---: |
+| Medium cold | 9.42 s | 17.0 ms | 67.7 ms | 27.5 FPS |
+| Medium refresh | 3.65 s | 33.1 ms | 66.6 ms | 23.8 FPS |
+
+The hosted browser job test loaded all 11 required models with no missing resources or page errors, completed Midnight Run, saved the reward through refresh, entered and drove the recovered sedan, then exited it. It used QA waypoint placement for the mission route; it does not establish that the whole route is enjoyable or that the other job can be completed by hand. Startup pacing is still inconsistent and remains open.

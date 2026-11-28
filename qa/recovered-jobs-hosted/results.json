@@ -1,0 +1,28 @@
+{
+  "browser": "Microsoft Edge",
+  "base": "https://dacameragirl.github.io/Chases_Parody_GTA_Haunt_After_Dark_Preview/",
+  "ready": {
+    "recoveredSportsReady": true,
+    "assetFailures": []
+  },
+  "completed": {
+    "status": "complete",
+    "activeId": "midnight_run",
+    "title": "Midnight Run",
+    "step": 3,
+    "objective": null,
+    "remaining": 150,
+    "completed": [
+      "midnight_run"
+    ],
+    "earnedCash": 500,
+    "lastFailure": null
+  },
+  "driving": {
+    "speed": 0.3666666666666666,
+    "x": 13.935833333333333,
+    "z": -5
+  },
+  "errors": [],
+  "missing": []
+}
