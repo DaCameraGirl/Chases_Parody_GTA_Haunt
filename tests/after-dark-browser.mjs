@@ -6,7 +6,8 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const root = path.resolve(import.meta.dirname, '..');
-const output = path.join(root, 'qa', 'after-dark');
+const output = path.join(root, 'qa', process.env.AFTER_DARK_URL ? 'hosted-preview' : 'after-dark');
+const baseUrl = process.env.AFTER_DARK_URL || 'http://127.0.0.1:8000/';
 fs.mkdirSync(output, { recursive: true });
 const browser = await chromium.launch({
   executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
@@ -20,7 +21,7 @@ let baselineFps = fs.existsSync(path.join(output, 'metrics.json'))
   : null;
 if (!process.env.SKIP_BASELINE && fs.existsSync(path.join(root, 'baseline-preview.html'))) {
   const before = await context.newPage();
-  await before.goto('http://127.0.0.1:8000/baseline-preview.html', { waitUntil: 'domcontentloaded' });
+  await before.goto(new URL('baseline-preview.html', baseUrl).href, { waitUntil: 'domcontentloaded' });
   await before.waitForTimeout(3000);
   await before.screenshot({ path: path.join(output, 'before-start.png') });
   baselineFps = await before.evaluate(() => new Promise(resolve => {
@@ -44,7 +45,7 @@ page.on('pageerror', error => errors.push(error.message));
 page.on('console', message => { if (message.type() === 'error' && !message.text().includes('404')) errors.push(message.text()); });
 page.on('response', response => { if (response.status() >= 400) missing.push(`${response.status()} ${response.url()}`); });
 const started = Date.now();
-await page.goto('http://127.0.0.1:8000/?qa=1', { waitUntil: 'domcontentloaded' });
+await page.goto(`${baseUrl}?qa=1`, { waitUntil: 'domcontentloaded' });
 await page.locator('#afterDarkControls').waitFor({ timeout: 30000 });
 const loadMs = Date.now() - started;
 await page.waitForTimeout(8000);
@@ -118,7 +119,7 @@ const mobileContext = await browser.newContext({ viewport: { width: 390, height:
 await mobileContext.addInitScript(() => localStorage.setItem('chase-after-dark-graphics', 'Low'));
 const mobilePage = await mobileContext.newPage();
 mobilePage.on('pageerror', error => errors.push(`mobile: ${error.message}`));
-await mobilePage.goto('http://127.0.0.1:8000/', { waitUntil: 'domcontentloaded' });
+await mobilePage.goto(baseUrl, { waitUntil: 'domcontentloaded' });
 await mobilePage.locator('#afterDarkControls').waitFor({ timeout: 30000 });
 await mobilePage.locator('#startButton').click();
 await mobilePage.screenshot({ path: path.join(output, 'mobile-gameplay.png') });

@@ -31,7 +31,7 @@ This is the loud, stylized, Halloween-parody version of the game: low-poly, dram
 
 ## After Dark Edition branch
 
-The `after-dark-edition` branch adds a connected haunted carnival district, neon skyline, wet streets, upgraded car lighting, interactive rides, graphics presets, photo mode, and a minimap while retaining the original mission and driving systems. The public `main` deployment remains the original game. See [the edition handoff](AFTER_DARK_HANDOFF.md) and [asset manifest](assets/AFTER_DARK_ASSET_MANIFEST.md) for implementation details and measured test results.
+The `after-dark-edition` branch adds a connected haunted carnival district, neon skyline, wet streets, upgraded car lighting, interactive rides, graphics presets, photo mode, and a minimap while retaining the original mission and driving systems. [Play the separate After Dark preview](https://dacameragirl.github.io/Chases_Parody_GTA_Haunt_After_Dark_Preview/). The public `main` deployment remains the original game. See [the edition handoff](AFTER_DARK_HANDOFF.md) and [asset manifest](assets/AFTER_DARK_ASSET_MANIFEST.md) for implementation details and measured test results.
 
 Additional edition controls: `P` enters photo mode, `C` saves a screenshot, and `U` cycles a car's underglow color while driving. Graphics quality can also be changed from the on-screen menu.
 
