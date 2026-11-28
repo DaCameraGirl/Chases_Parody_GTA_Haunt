@@ -5,14 +5,14 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
-const output = path.resolve(import.meta.dirname, '..', 'qa', 'chase-review');
+const output = path.resolve(import.meta.dirname, '..', process.env.CHASE_REVIEW_OUTPUT || 'qa/chase-review');
 fs.mkdirSync(output, { recursive: true });
 const browser = await chromium.launch({ executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', headless: true,
   args: ['--enable-webgl', '--use-gl=angle', '--use-angle=d3d11'] });
 const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 });
 const errors = [];
 page.on('pageerror', error => errors.push(error.message));
-await page.goto('http://127.0.0.1:8000/?qa=1', { waitUntil: 'domcontentloaded' });
+await page.goto(new URL('?qa=1', process.env.AFTER_DARK_URL || 'http://127.0.0.1:8000/').toString(), { waitUntil: 'domcontentloaded' });
 await page.locator('#afterDarkControls').waitFor();
 await page.waitForFunction(() => window.__afterDarkQA.snapshot().bodyReady);
 await page.locator('#startButton').click();

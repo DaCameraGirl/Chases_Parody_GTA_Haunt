@@ -53,6 +53,8 @@ The prior head mesh measured near the intended size but was sunk into the should
 
 Review captures: [front](qa/chase-review/front-close.png), [side](qa/chase-review/side-close.png), [rear](qa/chase-review/rear-close.png), [full body](qa/chase-review/full-body.png), [normal gameplay distance](qa/chase-review/gameplay-distance.png), [walking](qa/chase-review/walking.png), [disguised](qa/chase-review/disguise-full-body.png), [disguised walking](qa/chase-review/disguised-walking.png), [alternate body unmasked](qa/chase-review/man-variant-unmasked.png), and [measured checks](qa/chase-review/measurements.json). The facial likeness remains for user visual approval.
 
+The same capture and measurement test passed against the live GitHub Pages preview on an AMD Radeon D3D11 browser session. The [hosted measurements](qa/hosted-chase-review/measurements.json), [full body](qa/hosted-chase-review/full-body.png), [gameplay distance](qa/hosted-chase-review/gameplay-distance.png), and [disguise](qa/hosted-chase-review/disguise-full-body.png) are captured from the deployed build; the remaining angles are in that directory.
+
 ## Known limits and next work
 
 - Wet materials and puddles are glossy, but there are no screen-space planar reflections.
