@@ -9,6 +9,7 @@
 | Other creature GLBs | In-house GLB_FACTORY; see existing asset history | Original project assets |
 | `after-dark-muscle-car.glb` | Built from original Blender meshes by `tools/build_feature_models.py`; eight material batches, no external textures | Original project asset |
 | `after-dark-carnival-clown.glb` | Built from original Blender meshes by `tools/build_feature_models.py`; 20 material batches with named pose pivots for the existing encounter | Original project asset |
+| `recovered/kenney/sedan-sports.glb` and shared `Textures/colormap.png` | Kenney sports sedan copied individually from `DaCameraGirl/haunt-city-halloween-heat` `main`, `assets/models/vehicles/`; attached to the second existing drivable car | Kenney CC0; original car controls and collision retained |
 | Three.js 0.160.0 and example modules | threejs.org via jsDelivr | MIT |
 | Google Fonts (Azeret Mono, Bungee, Space Grotesk) | Google Fonts | Open Font License; served by Google Fonts |
 

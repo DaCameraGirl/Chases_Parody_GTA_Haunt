@@ -1,0 +1,28 @@
+{
+  "browser": "Microsoft Edge",
+  "base": "http://127.0.0.1:8000/",
+  "ready": {
+    "recoveredSportsReady": true,
+    "assetFailures": []
+  },
+  "completed": {
+    "status": "complete",
+    "activeId": "midnight_run",
+    "title": "Midnight Run",
+    "step": 3,
+    "objective": null,
+    "remaining": 150,
+    "completed": [
+      "midnight_run"
+    ],
+    "earnedCash": 500,
+    "lastFailure": null
+  },
+  "driving": {
+    "speed": 1.1000000000000003,
+    "x": 13.8075,
+    "z": -5
+  },
+  "errors": [],
+  "missing": []
+}

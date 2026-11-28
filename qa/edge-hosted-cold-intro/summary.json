@@ -1,0 +1,3276 @@
+{
+  "seconds": 60,
+  "browser": "edge",
+  "baseUrl": "https://dacameragirl.github.io/Chases_Parody_GTA_Haunt_After_Dark_Preview/",
+  "intro": true,
+  "renderer": {
+    "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001506) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "timerQuery": true
+  },
+  "controlsReadyMs": 16440,
+  "markNow": 17263.599999904633,
+  "traceMarkFound": true,
+  "frameCount": 3931,
+  "topFrames": [
+    {
+      "t": 17234.5,
+      "ms": 283.40000000000146,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 264.613,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "CpuProfiler::StartProfiling",
+          "ms": 263.597,
+          "category": "v8"
+        },
+        {
+          "name": "RunTask",
+          "ms": 32.255,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 28.321,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 28.283,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 28.278,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 28.259,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "WebGL",
+          "ms": 28.199,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "ms": 28.197,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "CommandBufferStub::OnAsyncFlush",
+          "ms": 28.195,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBufferService:PutChanged",
+          "ms": 28.182,
+          "category": "gpu"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.817,
+          "category": "disabled-by-default-devtools.timeline"
+        }
+      ]
+    },
+    {
+      "t": 21868.3,
+      "ms": 200.20000000000073,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 17.971,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 17.962,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 17.959,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 17.94,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "WebGL",
+          "ms": 17.879,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "ms": 17.877,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "CommandBufferStub::OnAsyncFlush",
+          "ms": 17.875,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBufferService:PutChanged",
+          "ms": 17.862,
+          "category": "gpu"
+        },
+        {
+          "name": "RunTask",
+          "ms": 17.77,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 17.755,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 17.744,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 17.74,
+          "category": "disabled-by-default-devtools.timeline"
+        }
+      ]
+    },
+    {
+      "t": 29318.7,
+      "ms": 183.40000000000146,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 21.638,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 21.622,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 21.609,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 21.593,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "WebGL",
+          "ms": 21.551,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "ms": 21.548,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "CommandBufferStub::OnAsyncFlush",
+          "ms": 21.547,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBufferService:PutChanged",
+          "ms": 21.52,
+          "category": "gpu"
+        },
+        {
+          "name": "RunTask",
+          "ms": 18.259,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 18.246,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 18.234,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 18.223,
+          "category": "disabled-by-default-devtools.timeline"
+        }
+      ]
+    },
+    {
+      "t": 22018.3,
+      "ms": 116.89999999999782,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 126.857,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 126.849,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 126.844,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 126.837,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "WebGL",
+          "ms": 126.819,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "ms": 126.818,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "CommandBufferStub::OnAsyncFlush",
+          "ms": 126.817,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBufferService:PutChanged",
+          "ms": 126.811,
+          "category": "gpu"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.872,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.709,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.664,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.647,
+          "category": "disabled-by-default-devtools.timeline"
+        }
+      ]
+    },
+    {
+      "t": 29468.7,
+      "ms": 116.60000000000218,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 119.757,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 119.749,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 119.695,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 119.691,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "WebGL",
+          "ms": 119.676,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "ms": 119.675,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "CommandBufferStub::OnAsyncFlush",
+          "ms": 119.674,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBufferService:PutChanged",
+          "ms": 119.663,
+          "category": "gpu"
+        },
+        {
+          "name": "RunTask",
+          "ms": 118.212,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 31.569,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 31.559,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 31.556,
+          "category": "gpu"
+        }
+      ]
+    },
+    {
+      "t": 84239.2,
+      "ms": 100.09999999999127,
+      "events": []
+    },
+    {
+      "t": 18234.6,
+      "ms": 100,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 103.518,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 103.512,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 103.505,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 103.48,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "WebGL",
+          "ms": 99.265,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "ms": 99.262,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "CommandBufferStub::OnAsyncFlush",
+          "ms": 99.255,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBufferService:PutChanged",
+          "ms": 99.239,
+          "category": "gpu"
+        },
+        {
+          "name": "RunTask",
+          "ms": 24.436,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "FireAnimationFrame",
+          "ms": 20.84,
+          "category": "devtools.timeline"
+        },
+        {
+          "name": "v8.callFunction",
+          "ms": 20.815,
+          "category": "v8"
+        },
+        {
+          "name": "FunctionCall",
+          "ms": 20.771,
+          "category": "devtools.timeline"
+        }
+      ]
+    },
+    {
+      "t": 67354.6,
+      "ms": 100,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 58.542,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 58.532,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "RunTask",
+          "ms": 39.916,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 39.906,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "DXGISwapChainImageBacking::Present",
+          "ms": 39.036,
+          "category": "gpu"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.762,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.701,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.674,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.674,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.604,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.602,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.584,
+          "category": "disabled-by-default-devtools.timeline"
+        }
+      ]
+    },
+    {
+      "t": 20384.8,
+      "ms": 83.39999999999782,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 72.835,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 72.822,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 72.818,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 72.809,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "WebGL",
+          "ms": 72.787,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "ms": 72.785,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "CommandBufferStub::OnAsyncFlush",
+          "ms": 72.785,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBufferService:PutChanged",
+          "ms": 72.775,
+          "category": "gpu"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.804,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.705,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.703,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.695,
+          "category": "disabled-by-default-devtools.timeline"
+        }
+      ]
+    },
+    {
+      "t": 18317.9,
+      "ms": 83.30000000000291,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 103.518,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 103.512,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 103.505,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 103.48,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 73.809,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 73.799,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 73.794,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 73.778,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "WebGL",
+          "ms": 73.743,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "ms": 73.741,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "CommandBufferStub::OnAsyncFlush",
+          "ms": 73.739,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBufferService:PutChanged",
+          "ms": 73.727,
+          "category": "gpu"
+        }
+      ]
+    },
+    {
+      "t": 20268,
+      "ms": 83.09999999999854,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 37.067,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 37.058,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 37.049,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 37.039,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "WebGL",
+          "ms": 36.982,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "ms": 36.98,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "CommandBufferStub::OnAsyncFlush",
+          "ms": 36.978,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBufferService:PutChanged",
+          "ms": 36.957,
+          "category": "gpu"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.691,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.691,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.65,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.644,
+          "category": "disabled-by-default-devtools.timeline"
+        }
+      ]
+    },
+    {
+      "t": 20884.8,
+      "ms": 66.79999999999927,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 51.307,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 51.295,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 51.29,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 51.281,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "WebGL",
+          "ms": 51.258,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "ms": 51.257,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "CommandBufferStub::OnAsyncFlush",
+          "ms": 51.256,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBufferService:PutChanged",
+          "ms": 51.246,
+          "category": "gpu"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.735,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.712,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.631,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.631,
+          "category": "disabled-by-default-devtools.timeline"
+        }
+      ]
+    },
+    {
+      "t": 24268.3,
+      "ms": 66.70000000000073,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 50.713,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 50.697,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 50.692,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 50.67,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "WebGL",
+          "ms": 50.629,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "ms": 50.626,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "CommandBufferStub::OnAsyncFlush",
+          "ms": 50.625,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBufferService:PutChanged",
+          "ms": 50.609,
+          "category": "gpu"
+        },
+        {
+          "name": "RunTask",
+          "ms": 40.816,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 40.805,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 40.801,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 40.793,
+          "category": "disabled-by-default-devtools.timeline"
+        }
+      ]
+    },
+    {
+      "t": 22651.6,
+      "ms": 66.69999999999709,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 49.324,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 49.314,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 49.31,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 49.289,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "WebGL",
+          "ms": 49.253,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "ms": 49.252,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "CommandBufferStub::OnAsyncFlush",
+          "ms": 49.25,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBufferService:PutChanged",
+          "ms": 49.235,
+          "category": "gpu"
+        },
+        {
+          "name": "RunTask",
+          "ms": 34.907,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 34.895,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 34.892,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 34.881,
+          "category": "disabled-by-default-devtools.timeline"
+        }
+      ]
+    },
+    {
+      "t": 21168,
+      "ms": 66.59999999999854,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 58.129,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 58.118,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 58.113,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 58.103,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "WebGL",
+          "ms": 58.088,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "ms": 58.087,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "CommandBufferStub::OnAsyncFlush",
+          "ms": 58.087,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBufferService:PutChanged",
+          "ms": 58.077,
+          "category": "gpu"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.71,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.689,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.613,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.6,
+          "category": "disabled-by-default-devtools.timeline"
+        }
+      ]
+    },
+    {
+      "t": 23551.6,
+      "ms": 66.59999999999854,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 55.048,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 55.037,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 55.032,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 55.001,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "WebGL",
+          "ms": 54.96,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "ms": 54.957,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "CommandBufferStub::OnAsyncFlush",
+          "ms": 54.956,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBufferService:PutChanged",
+          "ms": 54.939,
+          "category": "gpu"
+        },
+        {
+          "name": "RunTask",
+          "ms": 23.757,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 23.29,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 23.279,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 23.271,
+          "category": "disabled-by-default-devtools.timeline"
+        }
+      ]
+    },
+    {
+      "t": 20801.3,
+      "ms": 66.5,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 48.025,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 48.011,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 48.005,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 47.975,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "WebGL",
+          "ms": 47.918,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "ms": 47.916,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "CommandBufferStub::OnAsyncFlush",
+          "ms": 47.915,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBufferService:PutChanged",
+          "ms": 47.893,
+          "category": "gpu"
+        },
+        {
+          "name": "RunTask",
+          "ms": 46.268,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 46.258,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 46.254,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 46.244,
+          "category": "disabled-by-default-devtools.timeline"
+        }
+      ]
+    },
+    {
+      "t": 22551.5,
+      "ms": 66.5,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 45.621,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 45.607,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 45.602,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 45.584,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "WebGL",
+          "ms": 45.547,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "ms": 45.545,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "CommandBufferStub::OnAsyncFlush",
+          "ms": 45.543,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBufferService:PutChanged",
+          "ms": 45.528,
+          "category": "gpu"
+        },
+        {
+          "name": "RunTask",
+          "ms": 21.563,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 21.552,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 21.547,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 21.535,
+          "category": "disabled-by-default-devtools.timeline"
+        }
+      ]
+    },
+    {
+      "t": 24485.5,
+      "ms": 50.400000000001455,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 43.99,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 43.978,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 43.971,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 43.95,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "WebGL",
+          "ms": 43.913,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "ms": 43.912,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "CommandBufferStub::OnAsyncFlush",
+          "ms": 43.91,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBufferService:PutChanged",
+          "ms": 43.894,
+          "category": "gpu"
+        },
+        {
+          "name": "RunTask",
+          "ms": 39.728,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 39.714,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 39.71,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 39.702,
+          "category": "disabled-by-default-devtools.timeline"
+        }
+      ]
+    },
+    {
+      "t": 19884.8,
+      "ms": 50.20000000000073,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 32.327,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 32.314,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 32.31,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 32.299,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "WebGL",
+          "ms": 32.291,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "ms": 32.29,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "CommandBufferStub::OnAsyncFlush",
+          "ms": 32.29,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBufferService:PutChanged",
+          "ms": 32.28,
+          "category": "gpu"
+        },
+        {
+          "name": "RunTask",
+          "ms": 17.746,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 17.147,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 17.132,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 17.127,
+          "category": "gpu"
+        }
+      ]
+    },
+    {
+      "t": 22268.3,
+      "ms": 50.20000000000073,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 42.498,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 42.487,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 42.483,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 42.477,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "WebGL",
+          "ms": 42.457,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "ms": 42.456,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "CommandBufferStub::OnAsyncFlush",
+          "ms": 42.455,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBufferService:PutChanged",
+          "ms": 42.446,
+          "category": "gpu"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.7,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.681,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.676,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.649,
+          "category": "disabled-by-default-devtools.timeline"
+        }
+      ]
+    },
+    {
+      "t": 24385.2,
+      "ms": 50.20000000000073,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 44.614,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 44.599,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 44.594,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 44.575,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "WebGL",
+          "ms": 44.543,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "ms": 44.542,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "CommandBufferStub::OnAsyncFlush",
+          "ms": 44.54,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBufferService:PutChanged",
+          "ms": 44.522,
+          "category": "gpu"
+        },
+        {
+          "name": "RunTask",
+          "ms": 25.414,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 25.402,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 25.397,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 25.373,
+          "category": "disabled-by-default-devtools.timeline"
+        }
+      ]
+    },
+    {
+      "t": 20184.9,
+      "ms": 50.10000000000218,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 23.76,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 23.747,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 23.743,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 23.724,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "WebGL",
+          "ms": 23.698,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "ms": 23.695,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "CommandBufferStub::OnAsyncFlush",
+          "ms": 23.693,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBufferService:PutChanged",
+          "ms": 23.681,
+          "category": "gpu"
+        },
+        {
+          "name": "RunTask",
+          "ms": 21.593,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 21.585,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 21.582,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 21.563,
+          "category": "disabled-by-default-devtools.timeline"
+        }
+      ]
+    },
+    {
+      "t": 21018.2,
+      "ms": 50.10000000000218,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 42.325,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 42.315,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 42.311,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 42.303,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "WebGL",
+          "ms": 42.283,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "ms": 42.282,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "CommandBufferStub::OnAsyncFlush",
+          "ms": 42.28,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBufferService:PutChanged",
+          "ms": 42.272,
+          "category": "gpu"
+        },
+        {
+          "name": "RunTask",
+          "ms": 35.642,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 35.631,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 35.626,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 35.613,
+          "category": "disabled-by-default-devtools.timeline"
+        }
+      ]
+    },
+    {
+      "t": 23201.7,
+      "ms": 50.10000000000218,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 38.308,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 38.292,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 38.287,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 38.275,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "WebGL",
+          "ms": 38.25,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "ms": 38.249,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "CommandBufferStub::OnAsyncFlush",
+          "ms": 38.248,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBufferService:PutChanged",
+          "ms": 38.235,
+          "category": "gpu"
+        },
+        {
+          "name": "RunTask",
+          "ms": 25.15,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 25.14,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 25.136,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 25.113,
+          "category": "disabled-by-default-devtools.timeline"
+        }
+      ]
+    }
+  ],
+  "preStartLongTasks": [
+    {
+      "t": 553.1999999284744,
+      "ms": 134
+    },
+    {
+      "t": 771.0999999046326,
+      "ms": 8289
+    },
+    {
+      "t": 9306.299999952316,
+      "ms": 185
+    },
+    {
+      "t": 9631.599999904633,
+      "ms": 1715
+    },
+    {
+      "t": 11493.599999904633,
+      "ms": 958
+    },
+    {
+      "t": 12580.199999928474,
+      "ms": 3251
+    },
+    {
+      "t": 16323.299999952316,
+      "ms": 52
+    },
+    {
+      "t": 16520.5,
+      "ms": 53
+    }
+  ],
+  "longTasks": [],
+  "draws": [
+    {
+      "t": 22302.099999904633,
+      "profile": {
+        "samples": 223,
+        "intervalP50": 23.299999952316284,
+        "intervalP95": 104,
+        "updateP95": 2.6999999284744263,
+        "renderP95": 24.100000023841858,
+        "drawCalls": 170,
+        "triangles": 24148
+      },
+      "heap": 25759991,
+      "snapshot": {
+        "x": -20.175479640399686,
+        "z": 11.304562125282128,
+        "driving": false,
+        "started": true,
+        "ended": false,
+        "introActive": false,
+        "inputForward": 1,
+        "inputYaw": 0.3141592653589793,
+        "inputLocked": false,
+        "carSpeed": 0,
+        "blockers": 1,
+        "musicPlaying": true,
+        "musicStarts": 1,
+        "musicTime": 5.010666666666666,
+        "audioState": "running",
+        "musicLevel": 0.65,
+        "effectsLevel": 0.7,
+        "musicGain": 0.22750000655651093,
+        "effectsGain": 0.26600000262260437,
+        "bodyReady": true,
+        "bodyVariant": "longsleeve",
+        "costumeIndex": 0,
+        "disguised": false,
+        "assetsReady": true,
+        "assetsReadyAt": 15831,
+        "assetsRemaining": 0,
+        "assetFailures": [],
+        "shaderPreparation": "complete",
+        "clowns": 7,
+        "heroCarReady": true,
+        "carnivalClownReady": true,
+        "carnivalClownState": "hidden",
+        "preset": "Medium",
+        "attraction": null
+      }
+    },
+    {
+      "t": 27341.799999952316,
+      "profile": {
+        "samples": 407,
+        "intervalP50": 24.399999976158142,
+        "intervalP95": 62.700000047683716,
+        "updateP95": 1.8000000715255737,
+        "renderP95": 18.5,
+        "drawCalls": 78,
+        "triangles": 16316
+      },
+      "heap": 35883376,
+      "snapshot": {
+        "x": -41.3003347606006,
+        "z": 18.593522307223832,
+        "driving": false,
+        "started": true,
+        "ended": false,
+        "introActive": false,
+        "inputForward": 0,
+        "inputYaw": 0.3141592653589793,
+        "inputLocked": false,
+        "carSpeed": 0,
+        "blockers": 0,
+        "musicPlaying": true,
+        "musicStarts": 1,
+        "musicTime": 10.050666666666666,
+        "audioState": "running",
+        "musicLevel": 0.65,
+        "effectsLevel": 0.7,
+        "musicGain": 0.22750000655651093,
+        "effectsGain": 0.26600000262260437,
+        "bodyReady": true,
+        "bodyVariant": "longsleeve",
+        "costumeIndex": 0,
+        "disguised": false,
+        "assetsReady": true,
+        "assetsReadyAt": 15831,
+        "assetsRemaining": 0,
+        "assetFailures": [],
+        "shaderPreparation": "complete",
+        "clowns": 7,
+        "heroCarReady": true,
+        "carnivalClownReady": true,
+        "carnivalClownState": "hidden",
+        "preset": "Medium",
+        "attraction": null
+      }
+    },
+    {
+      "t": 32381.799999952316,
+      "profile": {
+        "samples": 612,
+        "intervalP50": 23.90000009536743,
+        "intervalP95": 54.699999928474426,
+        "updateP95": 1.6999999284744263,
+        "renderP95": 15.299999952316284,
+        "drawCalls": 37,
+        "triangles": 11424
+      },
+      "heap": 26707308,
+      "snapshot": {
+        "x": -48.469529030098535,
+        "z": -3.470988870823709,
+        "driving": false,
+        "started": true,
+        "ended": false,
+        "introActive": false,
+        "inputForward": 1,
+        "inputYaw": 0.3141592653589793,
+        "inputLocked": false,
+        "carSpeed": 0,
+        "blockers": 0,
+        "musicPlaying": true,
+        "musicStarts": 1,
+        "musicTime": 15.090666666666667,
+        "audioState": "running",
+        "musicLevel": 0.65,
+        "effectsLevel": 0.7,
+        "musicGain": 0.22750000655651093,
+        "effectsGain": 0.26600000262260437,
+        "bodyReady": true,
+        "bodyVariant": "longsleeve",
+        "costumeIndex": 0,
+        "disguised": false,
+        "assetsReady": true,
+        "assetsReadyAt": 15831,
+        "assetsRemaining": 0,
+        "assetFailures": [],
+        "shaderPreparation": "complete",
+        "clowns": 7,
+        "heroCarReady": true,
+        "carnivalClownReady": true,
+        "carnivalClownState": "hidden",
+        "preset": "Medium",
+        "attraction": null
+      }
+    },
+    {
+      "t": 37418.699999928474,
+      "profile": {
+        "samples": 896,
+        "intervalP50": 20.200000047683716,
+        "intervalP95": 46.5,
+        "updateP95": 1.5,
+        "renderP95": 13.399999976158142,
+        "drawCalls": 18,
+        "triangles": 10918
+      },
+      "heap": 27316501,
+      "snapshot": {
+        "x": -71.31960678073256,
+        "z": 3.869334472871441,
+        "driving": false,
+        "started": true,
+        "ended": false,
+        "introActive": false,
+        "inputForward": 0,
+        "inputYaw": 0.3141592653589793,
+        "inputLocked": false,
+        "carSpeed": 0,
+        "blockers": 0,
+        "musicPlaying": true,
+        "musicStarts": 1,
+        "musicTime": 20.12,
+        "audioState": "running",
+        "musicLevel": 0.65,
+        "effectsLevel": 0.7,
+        "musicGain": 0.22750000655651093,
+        "effectsGain": 0.26600000262260437,
+        "bodyReady": true,
+        "bodyVariant": "longsleeve",
+        "costumeIndex": 0,
+        "disguised": false,
+        "assetsReady": true,
+        "assetsReadyAt": 15831,
+        "assetsRemaining": 0,
+        "assetFailures": [],
+        "shaderPreparation": "complete",
+        "clowns": 7,
+        "heroCarReady": true,
+        "carnivalClownReady": true,
+        "carnivalClownState": "hidden",
+        "preset": "Medium",
+        "attraction": null
+      }
+    },
+    {
+      "t": 42437.09999990463,
+      "profile": {
+        "samples": 1197,
+        "intervalP50": 17.300000071525574,
+        "intervalP95": 44.299999952316284,
+        "updateP95": 1.2999999523162842,
+        "renderP95": 12.200000047683716,
+        "drawCalls": 17,
+        "triangles": 10906
+      },
+      "heap": 27443684,
+      "snapshot": {
+        "x": -78.83682052658617,
+        "z": -19.007385079965847,
+        "driving": false,
+        "started": true,
+        "ended": false,
+        "introActive": false,
+        "inputForward": 1,
+        "inputYaw": 0.3141592653589793,
+        "inputLocked": false,
+        "carSpeed": 0,
+        "blockers": 0,
+        "musicPlaying": true,
+        "musicStarts": 1,
+        "musicTime": 25.141333333333332,
+        "audioState": "running",
+        "musicLevel": 0.65,
+        "effectsLevel": 0.7,
+        "musicGain": 0.22750000655651093,
+        "effectsGain": 0.26600000262260437,
+        "bodyReady": true,
+        "bodyVariant": "longsleeve",
+        "costumeIndex": 0,
+        "disguised": false,
+        "assetsReady": true,
+        "assetsReadyAt": 15831,
+        "assetsRemaining": 0,
+        "assetFailures": [],
+        "shaderPreparation": "complete",
+        "clowns": 7,
+        "heroCarReady": true,
+        "carnivalClownReady": true,
+        "carnivalClownState": "hidden",
+        "preset": "Medium",
+        "attraction": null
+      }
+    },
+    {
+      "t": 47458.39999997616,
+      "profile": {
+        "samples": 1499,
+        "intervalP50": 16.899999976158142,
+        "intervalP95": 40.60000002384186,
+        "updateP95": 1.2000000476837158,
+        "renderP95": 11.199999928474426,
+        "drawCalls": 17,
+        "triangles": 10906
+      },
+      "heap": 26040892,
+      "snapshot": {
+        "x": -94,
+        "z": -11.66706173627053,
+        "driving": false,
+        "started": true,
+        "ended": false,
+        "introActive": false,
+        "inputForward": 0,
+        "inputYaw": 0.3141592653589793,
+        "inputLocked": false,
+        "carSpeed": 0,
+        "blockers": 0,
+        "musicPlaying": true,
+        "musicStarts": 1,
+        "musicTime": 30.170666666666666,
+        "audioState": "running",
+        "musicLevel": 0.65,
+        "effectsLevel": 0.7,
+        "musicGain": 0.22750000655651093,
+        "effectsGain": 0.26600000262260437,
+        "bodyReady": true,
+        "bodyVariant": "longsleeve",
+        "costumeIndex": 0,
+        "disguised": false,
+        "assetsReady": true,
+        "assetsReadyAt": 15831,
+        "assetsRemaining": 0,
+        "assetFailures": [],
+        "shaderPreparation": "complete",
+        "clowns": 7,
+        "heroCarReady": true,
+        "carnivalClownReady": true,
+        "carnivalClownState": "hidden",
+        "preset": "Medium",
+        "attraction": null
+      }
+    },
+    {
+      "t": 52492.39999997616,
+      "profile": {
+        "samples": 1801,
+        "intervalP50": 16.800000071525574,
+        "intervalP95": 37.299999952316284,
+        "updateP95": 1.100000023841858,
+        "renderP95": 10.799999952316284,
+        "drawCalls": 17,
+        "triangles": 10906
+      },
+      "heap": 27845584,
+      "snapshot": {
+        "x": -94,
+        "z": -34.54378128910807,
+        "driving": false,
+        "started": true,
+        "ended": false,
+        "introActive": false,
+        "inputForward": 1,
+        "inputYaw": 0.3141592653589793,
+        "inputLocked": false,
+        "carSpeed": 0,
+        "blockers": 0,
+        "musicPlaying": true,
+        "musicStarts": 1,
+        "musicTime": 35.2,
+        "audioState": "running",
+        "musicLevel": 0.65,
+        "effectsLevel": 0.7,
+        "musicGain": 0.22750000655651093,
+        "effectsGain": 0.26600000262260437,
+        "bodyReady": true,
+        "bodyVariant": "longsleeve",
+        "costumeIndex": 0,
+        "disguised": false,
+        "assetsReady": true,
+        "assetsReadyAt": 15831,
+        "assetsRemaining": 0,
+        "assetFailures": [],
+        "shaderPreparation": "complete",
+        "clowns": 7,
+        "heroCarReady": true,
+        "carnivalClownReady": true,
+        "carnivalClownState": "hidden",
+        "preset": "Medium",
+        "attraction": null
+      }
+    },
+    {
+      "t": 57526.199999928474,
+      "profile": {
+        "samples": 2103,
+        "intervalP50": 16.799999952316284,
+        "intervalP95": 34.800000071525574,
+        "updateP95": 1.100000023841858,
+        "renderP95": 10.399999976158142,
+        "drawCalls": 17,
+        "triangles": 10906
+      },
+      "heap": 27755489,
+      "snapshot": {
+        "x": -94,
+        "z": -27.077930705009507,
+        "driving": false,
+        "started": true,
+        "ended": false,
+        "introActive": false,
+        "inputForward": 0,
+        "inputYaw": 0.3141592653589793,
+        "inputLocked": false,
+        "carSpeed": 0,
+        "blockers": 0,
+        "musicPlaying": true,
+        "musicStarts": 1,
+        "musicTime": 40.232,
+        "audioState": "running",
+        "musicLevel": 0.65,
+        "effectsLevel": 0.7,
+        "musicGain": 0.22750000655651093,
+        "effectsGain": 0.26600000262260437,
+        "bodyReady": true,
+        "bodyVariant": "longsleeve",
+        "costumeIndex": 0,
+        "disguised": false,
+        "assetsReady": true,
+        "assetsReadyAt": 15831,
+        "assetsRemaining": 0,
+        "assetFailures": [],
+        "shaderPreparation": "complete",
+        "clowns": 7,
+        "heroCarReady": true,
+        "carnivalClownReady": true,
+        "carnivalClownState": "hidden",
+        "preset": "Medium",
+        "attraction": null
+      }
+    },
+    {
+      "t": 62542.39999997616,
+      "profile": {
+        "samples": 2404,
+        "intervalP50": 16.799999952316284,
+        "intervalP95": 32.5,
+        "updateP95": 1,
+        "renderP95": 9.899999976158142,
+        "drawCalls": 16,
+        "triangles": 10130
+      },
+      "heap": 27169768,
+      "snapshot": {
+        "x": -94,
+        "z": -49.97937161739715,
+        "driving": false,
+        "started": true,
+        "ended": false,
+        "introActive": false,
+        "inputForward": 1,
+        "inputYaw": 0.3141592653589793,
+        "inputLocked": false,
+        "carSpeed": 0,
+        "blockers": 0,
+        "musicPlaying": true,
+        "musicStarts": 1,
+        "musicTime": 45.25066666666667,
+        "audioState": "running",
+        "musicLevel": 0.65,
+        "effectsLevel": 0.7,
+        "musicGain": 0.22750000655651093,
+        "effectsGain": 0.26600000262260437,
+        "bodyReady": true,
+        "bodyVariant": "longsleeve",
+        "costumeIndex": 0,
+        "disguised": false,
+        "assetsReady": true,
+        "assetsReadyAt": 15831,
+        "assetsRemaining": 0,
+        "assetFailures": [],
+        "shaderPreparation": "complete",
+        "clowns": 7,
+        "heroCarReady": true,
+        "carnivalClownReady": true,
+        "carnivalClownState": "hidden",
+        "preset": "Medium",
+        "attraction": null
+      }
+    },
+    {
+      "t": 67571.5,
+      "profile": {
+        "samples": 2700,
+        "intervalP50": 16.700000047683716,
+        "intervalP95": 31.399999976158142,
+        "updateP95": 1,
+        "renderP95": 9.399999976158142,
+        "drawCalls": 29,
+        "triangles": 13476
+      },
+      "heap": 27653416,
+      "snapshot": {
+        "x": -94,
+        "z": -42.61240647149927,
+        "driving": false,
+        "started": true,
+        "ended": false,
+        "introActive": false,
+        "inputForward": 0,
+        "inputYaw": 0.3141592653589793,
+        "inputLocked": false,
+        "carSpeed": 0,
+        "blockers": 0,
+        "musicPlaying": true,
+        "musicStarts": 1,
+        "musicTime": 50.28,
+        "audioState": "running",
+        "musicLevel": 0.65,
+        "effectsLevel": 0.7,
+        "musicGain": 0.22750000655651093,
+        "effectsGain": 0.26600000262260437,
+        "bodyReady": true,
+        "bodyVariant": "longsleeve",
+        "costumeIndex": 0,
+        "disguised": false,
+        "assetsReady": true,
+        "assetsReadyAt": 15831,
+        "assetsRemaining": 0,
+        "assetFailures": [],
+        "shaderPreparation": "complete",
+        "clowns": 7,
+        "heroCarReady": true,
+        "carnivalClownReady": true,
+        "carnivalClownState": "hidden",
+        "preset": "Medium",
+        "attraction": null
+      }
+    },
+    {
+      "t": 72610.5,
+      "profile": {
+        "samples": 3002,
+        "intervalP50": 16.700000047683716,
+        "intervalP95": 30.09999990463257,
+        "updateP95": 1,
+        "renderP95": 8.800000071525574,
+        "drawCalls": 16,
+        "triangles": 10130
+      },
+      "heap": 27156852,
+      "snapshot": {
+        "x": -94,
+        "z": -65.56521054564053,
+        "driving": false,
+        "started": true,
+        "ended": false,
+        "introActive": false,
+        "inputForward": 1,
+        "inputYaw": 0.3141592653589793,
+        "inputLocked": false,
+        "carSpeed": 0,
+        "blockers": 0,
+        "musicPlaying": true,
+        "musicStarts": 1,
+        "musicTime": 55.32,
+        "audioState": "running",
+        "musicLevel": 0.65,
+        "effectsLevel": 0.7,
+        "musicGain": 0.22750000655651093,
+        "effectsGain": 0.26600000262260437,
+        "bodyReady": true,
+        "bodyVariant": "longsleeve",
+        "costumeIndex": 0,
+        "disguised": false,
+        "assetsReady": true,
+        "assetsReadyAt": 15831,
+        "assetsRemaining": 0,
+        "assetFailures": [],
+        "shaderPreparation": "complete",
+        "clowns": 7,
+        "heroCarReady": true,
+        "carnivalClownReady": true,
+        "carnivalClownState": "hidden",
+        "preset": "Medium",
+        "attraction": null
+      }
+    },
+    {
+      "t": 77646.19999992847,
+      "profile": {
+        "samples": 3304,
+        "intervalP50": 16.700000047683716,
+        "intervalP95": 29.200000047683716,
+        "updateP95": 1,
+        "renderP95": 8.400000095367432,
+        "drawCalls": 30,
+        "triangles": 13748
+      },
+      "heap": 26404456,
+      "snapshot": {
+        "x": -94,
+        "z": -58.12408132109222,
+        "driving": false,
+        "started": true,
+        "ended": false,
+        "introActive": false,
+        "inputForward": 0,
+        "inputYaw": 0.3141592653589793,
+        "inputLocked": false,
+        "carSpeed": 0,
+        "blockers": 0,
+        "musicPlaying": true,
+        "musicStarts": 1,
+        "musicTime": 60.352,
+        "audioState": "running",
+        "musicLevel": 0.65,
+        "effectsLevel": 0.7,
+        "musicGain": 0.22750000655651093,
+        "effectsGain": 0.26600000262260437,
+        "bodyReady": true,
+        "bodyVariant": "longsleeve",
+        "costumeIndex": 0,
+        "disguised": false,
+        "assetsReady": true,
+        "assetsReadyAt": 15831,
+        "assetsRemaining": 0,
+        "assetFailures": [],
+        "shaderPreparation": "complete",
+        "clowns": 7,
+        "heroCarReady": true,
+        "carnivalClownReady": true,
+        "carnivalClownState": "hidden",
+        "preset": "Medium",
+        "attraction": null
+      }
+    }
+  ],
+  "resources": [
+    {
+      "name": "after-dark-muscle-car.glb",
+      "startMs": 3805.399999976158,
+      "durationMs": 140.29999995231628,
+      "transferSize": 68378
+    },
+    {
+      "name": "chase.glb",
+      "startMs": 3912.1999999284744,
+      "durationMs": 190.30000007152557,
+      "transferSize": 333564
+    },
+    {
+      "name": "evil-clown.glb",
+      "startMs": 3948.1999999284744,
+      "durationMs": 196.70000004768372,
+      "transferSize": 240219
+    },
+    {
+      "name": "after-dark-carnival-clown.glb",
+      "startMs": 3948.899999976158,
+      "durationMs": 191.39999997615814,
+      "transferSize": 58542
+    },
+    {
+      "name": "glbfactory-scorpion.glb",
+      "startMs": 9614.299999952316,
+      "durationMs": 111,
+      "transferSize": 58772
+    },
+    {
+      "name": "glbfactory-monster.glb",
+      "startMs": 9614.899999976158,
+      "durationMs": 92.19999992847443,
+      "transferSize": 68731
+    },
+    {
+      "name": "glbfactory-gator.glb",
+      "startMs": 9615.399999976158,
+      "durationMs": 105.60000002384186,
+      "transferSize": 72483
+    },
+    {
+      "name": "glbfactory-lionfish.glb",
+      "startMs": 9615.899999976158,
+      "durationMs": 117.39999997615814,
+      "transferSize": 74514
+    },
+    {
+      "name": "body-man-longsleeve.glb",
+      "startMs": 9630.099999904633,
+      "durationMs": 197,
+      "transferSize": 171906
+    },
+    {
+      "name": "body-man.glb",
+      "startMs": 9630.699999928474,
+      "durationMs": 213.70000004768372,
+      "transferSize": 169708
+    }
+  ],
+  "snapshot": {
+    "x": -94,
+    "z": -58.09935996154223,
+    "driving": false,
+    "started": true,
+    "ended": true,
+    "introActive": false,
+    "inputForward": 0,
+    "inputYaw": 0.3141592653589793,
+    "inputLocked": false,
+    "carSpeed": 0,
+    "blockers": 0,
+    "musicPlaying": true,
+    "musicStarts": 1,
+    "musicTime": 72.45066666666666,
+    "audioState": "running",
+    "musicLevel": 0.65,
+    "effectsLevel": 0.7,
+    "musicGain": 0.22750000655651093,
+    "effectsGain": 0.26600000262260437,
+    "bodyReady": true,
+    "bodyVariant": "longsleeve",
+    "costumeIndex": 0,
+    "disguised": false,
+    "assetsReady": true,
+    "assetsReadyAt": 15831,
+    "assetsRemaining": 0,
+    "assetFailures": [],
+    "shaderPreparation": "complete",
+    "clowns": 7,
+    "heroCarReady": true,
+    "carnivalClownReady": true,
+    "carnivalClownState": "hidden",
+    "preset": "Medium",
+    "attraction": null
+  },
+  "traceTopTotal": [
+    [
+      "RunTask",
+      {
+        "count": 8009,
+        "totalMs": 103533.56799999993,
+        "maxMs": 264.613
+      }
+    ],
+    [
+      "Scheduler::RunTask",
+      {
+        "count": 3237,
+        "totalMs": 33531.714000000036,
+        "maxMs": 126.849
+      }
+    ],
+    [
+      "GpuChannel::ExecuteDeferredRequest",
+      {
+        "count": 3225,
+        "totalMs": 33298.729000000014,
+        "maxMs": 126.844
+      }
+    ],
+    [
+      "GPUTask",
+      {
+        "count": 3225,
+        "totalMs": 33264.44100000003,
+        "maxMs": 126.837
+      }
+    ],
+    [
+      "CommandBuffer::Flush",
+      {
+        "count": 3225,
+        "totalMs": 33162.62299999995,
+        "maxMs": 126.818
+      }
+    ],
+    [
+      "WebGL",
+      {
+        "count": 3224,
+        "totalMs": 33160.259999999966,
+        "maxMs": 126.819
+      }
+    ],
+    [
+      "CommandBufferStub::OnAsyncFlush",
+      {
+        "count": 3225,
+        "totalMs": 33157.81699999995,
+        "maxMs": 126.817
+      }
+    ],
+    [
+      "CommandBufferService:PutChanged",
+      {
+        "count": 3225,
+        "totalMs": 33095.51999999993,
+        "maxMs": 126.811
+      }
+    ],
+    [
+      "FireAnimationFrame",
+      {
+        "count": 594,
+        "totalMs": 4672.012000000001,
+        "maxMs": 39.133
+      }
+    ],
+    [
+      "v8.callFunction",
+      {
+        "count": 587,
+        "totalMs": 4620.168999999999,
+        "maxMs": 39.107
+      }
+    ],
+    [
+      "FunctionCall",
+      {
+        "count": 576,
+        "totalMs": 4534.285000000005,
+        "maxMs": 39.053
+      }
+    ],
+    [
+      "V8.GC_MC_BACKGROUND_MARKING",
+      {
+        "count": 269,
+        "totalMs": 502.977,
+        "maxMs": 28.559
+      }
+    ],
+    [
+      "CpuProfiler::StartProfiling",
+      {
+        "count": 1,
+        "totalMs": 263.597,
+        "maxMs": 263.597
+      }
+    ],
+    [
+      "V8.GC_MC_BACKGROUND_SWEEPING",
+      {
+        "count": 78,
+        "totalMs": 96.38999999999997,
+        "maxMs": 7.787
+      }
+    ],
+    [
+      "DXGISwapChainImageBacking::Present",
+      {
+        "count": 6,
+        "totalMs": 88.04200000000002,
+        "maxMs": 39.036
+      }
+    ],
+    [
+      "MajorGC",
+      {
+        "count": 9,
+        "totalMs": 85.13499999999999,
+        "maxMs": 33.633
+      }
+    ],
+    [
+      "V8.GC_MARK_COMPACTOR",
+      {
+        "count": 9,
+        "totalMs": 82.562,
+        "maxMs": 31.838
+      }
+    ],
+    [
+      "V8.GCIncrementalMarking",
+      {
+        "count": 487,
+        "totalMs": 57.27300000000002,
+        "maxMs": 1.891
+      }
+    ],
+    [
+      "V8.GC_MC_INCREMENTAL",
+      {
+        "count": 487,
+        "totalMs": 56.27900000000003,
+        "maxMs": 1.885
+      }
+    ],
+    [
+      "MinorGC",
+      {
+        "count": 92,
+        "totalMs": 51.914,
+        "maxMs": 4.633
+      }
+    ],
+    [
+      "V8.GCFinalizeMC",
+      {
+        "count": 8,
+        "totalMs": 50.909,
+        "maxMs": 13.512
+      }
+    ],
+    [
+      "V8.GCScavenger",
+      {
+        "count": 92,
+        "totalMs": 45.82600000000002,
+        "maxMs": 4.56
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER",
+      {
+        "count": 92,
+        "totalMs": 42.05699999999997,
+        "maxMs": 4.54
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER_SCAVENGE",
+      {
+        "count": 92,
+        "totalMs": 40.536,
+        "maxMs": 4.521
+      }
+    ],
+    [
+      "V8.GC_MC_BACKGROUND_EVACUATE_COPY",
+      {
+        "count": 7,
+        "totalMs": 36.933,
+        "maxMs": 8.148
+      }
+    ],
+    [
+      "V8.GC_MC_EVACUATE",
+      {
+        "count": 18,
+        "totalMs": 34.338,
+        "maxMs": 15.627
+      }
+    ],
+    [
+      "V8.GC_BACKGROUND_UNPARK",
+      {
+        "count": 3,
+        "totalMs": 33.111,
+        "maxMs": 29.874
+      }
+    ],
+    [
+      "V8.GCFinalizeMCReduceMemory",
+      {
+        "count": 1,
+        "totalMs": 31.86,
+        "maxMs": 31.86
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE",
+      {
+        "count": 92,
+        "totalMs": 26.377999999999982,
+        "maxMs": 4.404
+      }
+    ],
+    [
+      "WinVSyncProvider::GetVSyncIntervalIfAvailable",
+      {
+        "count": 3,
+        "totalMs": 26.285,
+        "maxMs": 11.762
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL",
+      {
+        "count": 213,
+        "totalMs": 21.14899999999999,
+        "maxMs": 2.731
+      }
+    ],
+    [
+      "V8.GC_MC_EVACUATE_UPDATE_POINTERS",
+      {
+        "count": 9,
+        "totalMs": 19.997,
+        "maxMs": 6.339
+      }
+    ],
+    [
+      "V8.GC_MC_INCREMENTAL_EMBEDDER_TRACING",
+      {
+        "count": 486,
+        "totalMs": 18.996000000000002,
+        "maxMs": 1.143
+      }
+    ],
+    [
+      "V8.GC_MC_MARK",
+      {
+        "count": 9,
+        "totalMs": 16.741999999999997,
+        "maxMs": 3.383
+      }
+    ],
+    [
+      "V8.GC_MC_MARK_FULL_CLOSURE_PARALLEL",
+      {
+        "count": 9,
+        "totalMs": 13.791999999999998,
+        "maxMs": 2.998
+      }
+    ],
+    [
+      "V8.GC_MC_EVACUATE_COPY",
+      {
+        "count": 9,
+        "totalMs": 13.033,
+        "maxMs": 8.493
+      }
+    ],
+    [
+      "V8.GC_BACKGROUND_SAFEPOINT",
+      {
+        "count": 2,
+        "totalMs": 12.681999999999999,
+        "maxMs": 10.235
+      }
+    ],
+    [
+      "Layout",
+      {
+        "count": 2,
+        "totalMs": 11.423,
+        "maxMs": 6.375
+      }
+    ],
+    [
+      "V8.GC_MC_BACKGROUND_EVACUATE_UPDATE_POINTERS",
+      {
+        "count": 26,
+        "totalMs": 10.85,
+        "maxMs": 3.889
+      }
+    ],
+    [
+      "V8.GC_MC_CLEAR",
+      {
+        "count": 9,
+        "totalMs": 10.431999999999999,
+        "maxMs": 2.154
+      }
+    ]
+  ],
+  "traceTopMax": [
+    [
+      "RunTask",
+      {
+        "count": 8009,
+        "totalMs": 103533.56799999993,
+        "maxMs": 264.613
+      }
+    ],
+    [
+      "CpuProfiler::StartProfiling",
+      {
+        "count": 1,
+        "totalMs": 263.597,
+        "maxMs": 263.597
+      }
+    ],
+    [
+      "Scheduler::RunTask",
+      {
+        "count": 3237,
+        "totalMs": 33531.714000000036,
+        "maxMs": 126.849
+      }
+    ],
+    [
+      "GpuChannel::ExecuteDeferredRequest",
+      {
+        "count": 3225,
+        "totalMs": 33298.729000000014,
+        "maxMs": 126.844
+      }
+    ],
+    [
+      "GPUTask",
+      {
+        "count": 3225,
+        "totalMs": 33264.44100000003,
+        "maxMs": 126.837
+      }
+    ],
+    [
+      "WebGL",
+      {
+        "count": 3224,
+        "totalMs": 33160.259999999966,
+        "maxMs": 126.819
+      }
+    ],
+    [
+      "CommandBuffer::Flush",
+      {
+        "count": 3225,
+        "totalMs": 33162.62299999995,
+        "maxMs": 126.818
+      }
+    ],
+    [
+      "CommandBufferStub::OnAsyncFlush",
+      {
+        "count": 3225,
+        "totalMs": 33157.81699999995,
+        "maxMs": 126.817
+      }
+    ],
+    [
+      "CommandBufferService:PutChanged",
+      {
+        "count": 3225,
+        "totalMs": 33095.51999999993,
+        "maxMs": 126.811
+      }
+    ],
+    [
+      "FireAnimationFrame",
+      {
+        "count": 594,
+        "totalMs": 4672.012000000001,
+        "maxMs": 39.133
+      }
+    ],
+    [
+      "v8.callFunction",
+      {
+        "count": 587,
+        "totalMs": 4620.168999999999,
+        "maxMs": 39.107
+      }
+    ],
+    [
+      "FunctionCall",
+      {
+        "count": 576,
+        "totalMs": 4534.285000000005,
+        "maxMs": 39.053
+      }
+    ],
+    [
+      "DXGISwapChainImageBacking::Present",
+      {
+        "count": 6,
+        "totalMs": 88.04200000000002,
+        "maxMs": 39.036
+      }
+    ],
+    [
+      "MajorGC",
+      {
+        "count": 9,
+        "totalMs": 85.13499999999999,
+        "maxMs": 33.633
+      }
+    ],
+    [
+      "V8.GCFinalizeMCReduceMemory",
+      {
+        "count": 1,
+        "totalMs": 31.86,
+        "maxMs": 31.86
+      }
+    ],
+    [
+      "V8.GC_MARK_COMPACTOR",
+      {
+        "count": 9,
+        "totalMs": 82.562,
+        "maxMs": 31.838
+      }
+    ],
+    [
+      "V8.GC_BACKGROUND_UNPARK",
+      {
+        "count": 3,
+        "totalMs": 33.111,
+        "maxMs": 29.874
+      }
+    ],
+    [
+      "V8.GC_MC_BACKGROUND_MARKING",
+      {
+        "count": 269,
+        "totalMs": 502.977,
+        "maxMs": 28.559
+      }
+    ],
+    [
+      "V8.GC_MC_EVACUATE",
+      {
+        "count": 18,
+        "totalMs": 34.338,
+        "maxMs": 15.627
+      }
+    ],
+    [
+      "V8.GCFinalizeMC",
+      {
+        "count": 8,
+        "totalMs": 50.909,
+        "maxMs": 13.512
+      }
+    ],
+    [
+      "WinVSyncProvider::GetVSyncIntervalIfAvailable",
+      {
+        "count": 3,
+        "totalMs": 26.285,
+        "maxMs": 11.762
+      }
+    ],
+    [
+      "V8.GC_BACKGROUND_SAFEPOINT",
+      {
+        "count": 2,
+        "totalMs": 12.681999999999999,
+        "maxMs": 10.235
+      }
+    ],
+    [
+      "V8.GC_HEAP_EPILOGUE_SAFEPOINT",
+      {
+        "count": 101,
+        "totalMs": 9.126000000000026,
+        "maxMs": 8.778
+      }
+    ],
+    [
+      "RendererRasterWorker",
+      {
+        "count": 1,
+        "totalMs": 8.52,
+        "maxMs": 8.52
+      }
+    ],
+    [
+      "V8.GC_MC_EVACUATE_COPY",
+      {
+        "count": 9,
+        "totalMs": 13.033,
+        "maxMs": 8.493
+      }
+    ],
+    [
+      "V8.GC_MC_BACKGROUND_EVACUATE_COPY",
+      {
+        "count": 7,
+        "totalMs": 36.933,
+        "maxMs": 8.148
+      }
+    ],
+    [
+      "V8.GC_MC_BACKGROUND_SWEEPING",
+      {
+        "count": 78,
+        "totalMs": 96.38999999999997,
+        "maxMs": 7.787
+      }
+    ],
+    [
+      "UpdateLayoutTree",
+      {
+        "count": 1,
+        "totalMs": 7.358,
+        "maxMs": 7.358
+      }
+    ],
+    [
+      "V8.GC_MC_EVACUATE_COPY_PARALLEL",
+      {
+        "count": 9,
+        "totalMs": 9.684000000000003,
+        "maxMs": 7.095
+      }
+    ],
+    [
+      "GpuPersistentCache::DiskCache::DoDelayedStoreToDisk",
+      {
+        "count": 1,
+        "totalMs": 6.86,
+        "maxMs": 6.86
+      }
+    ]
+  ],
+  "gcEvents": [
+    {
+      "name": "MajorGC",
+      "cat": "devtools.timeline,v8",
+      "ts": 571363884227,
+      "dur": 33633,
+      "pid": 24336,
+      "tid": 17624
+    },
+    {
+      "name": "V8.GCFinalizeMCReduceMemory",
+      "cat": "v8",
+      "ts": 571363885895,
+      "dur": 31860,
+      "pid": 24336,
+      "tid": 17624
+    },
+    {
+      "name": "V8.GC_MARK_COMPACTOR",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571363885914,
+      "dur": 31838,
+      "pid": 24336,
+      "tid": 17624
+    },
+    {
+      "name": "V8.GC_BACKGROUND_UNPARK",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571351413891,
+      "dur": 29874,
+      "pid": 24336,
+      "tid": 37280
+    },
+    {
+      "name": "V8.GC_MC_BACKGROUND_MARKING",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571351356460,
+      "dur": 28559,
+      "pid": 24336,
+      "tid": 7988
+    },
+    {
+      "name": "V8.GC_MC_BACKGROUND_MARKING",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571363843734,
+      "dur": 21411,
+      "pid": 24336,
+      "tid": 2992
+    },
+    {
+      "name": "V8.GC_MC_BACKGROUND_MARKING",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571351363562,
+      "dur": 21085,
+      "pid": 24336,
+      "tid": 29268
+    },
+    {
+      "name": "V8.GC_MC_BACKGROUND_MARKING",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571363843487,
+      "dur": 20819,
+      "pid": 24336,
+      "tid": 7988
+    },
+    {
+      "name": "V8.GC_MC_BACKGROUND_MARKING",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571351365150,
+      "dur": 20281,
+      "pid": 24336,
+      "tid": 7392
+    },
+    {
+      "name": "V8.GC_MC_BACKGROUND_MARKING",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571363844078,
+      "dur": 20246,
+      "pid": 24336,
+      "tid": 36028
+    },
+    {
+      "name": "V8.GC_MC_BACKGROUND_MARKING",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571363843914,
+      "dur": 19732,
+      "pid": 24336,
+      "tid": 19144
+    },
+    {
+      "name": "V8.GC_MC_BACKGROUND_MARKING",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571351365970,
+      "dur": 19113,
+      "pid": 24336,
+      "tid": 19144
+    },
+    {
+      "name": "V8.GC_MC_BACKGROUND_MARKING",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571351366348,
+      "dur": 18846,
+      "pid": 24336,
+      "tid": 17556
+    },
+    {
+      "name": "V8.GC_MC_BACKGROUND_MARKING",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571363846868,
+      "dur": 16779,
+      "pid": 24336,
+      "tid": 31936
+    },
+    {
+      "name": "V8.GC_MC_EVACUATE",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571363891105,
+      "dur": 15627,
+      "pid": 24336,
+      "tid": 17624
+    },
+    {
+      "name": "MajorGC",
+      "cat": "devtools.timeline,v8",
+      "ts": 571351413654,
+      "dur": 13585,
+      "pid": 24336,
+      "tid": 17624
+    },
+    {
+      "name": "V8.GCFinalizeMC",
+      "cat": "v8",
+      "ts": 571351413662,
+      "dur": 13512,
+      "pid": 24336,
+      "tid": 17624
+    },
+    {
+      "name": "V8.GC_MARK_COMPACTOR",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571351413673,
+      "dur": 13466,
+      "pid": 24336,
+      "tid": 17624
+    },
+    {
+      "name": "MajorGC",
+      "cat": "devtools.timeline,v8",
+      "ts": 571369934527,
+      "dur": 10273,
+      "pid": 24336,
+      "tid": 17624
+    },
+    {
+      "name": "V8.GC_BACKGROUND_SAFEPOINT",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571351355542,
+      "dur": 10235,
+      "pid": 24336,
+      "tid": 37280
+    },
+    {
+      "name": "V8.GCFinalizeMC",
+      "cat": "v8",
+      "ts": 571369934535,
+      "dur": 10215,
+      "pid": 24336,
+      "tid": 17624
+    },
+    {
+      "name": "V8.GC_MARK_COMPACTOR",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571369934546,
+      "dur": 10192,
+      "pid": 24336,
+      "tid": 17624
+    },
+    {
+      "name": "V8.GC_HEAP_EPILOGUE_SAFEPOINT",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571363908957,
+      "dur": 8778,
+      "pid": 24336,
+      "tid": 17624
+    },
+    {
+      "name": "V8.GC_MC_EVACUATE_COPY",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571363891214,
+      "dur": 8493,
+      "pid": 24336,
+      "tid": 17624
+    },
+    {
+      "name": "V8.GC_MC_BACKGROUND_EVACUATE_COPY",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571363891355,
+      "dur": 8148,
+      "pid": 24336,
+      "tid": 7988
+    },
+    {
+      "name": "V8.GC_MC_BACKGROUND_SWEEPING",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571351428437,
+      "dur": 7787,
+      "pid": 24336,
+      "tid": 36028
+    },
+    {
+      "name": "V8.GC_MC_BACKGROUND_EVACUATE_COPY",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571363891398,
+      "dur": 7352,
+      "pid": 24336,
+      "tid": 2992
+    },
+    {
+      "name": "V8.GC_MC_BACKGROUND_SWEEPING",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571363891409,
+      "dur": 7321,
+      "pid": 24336,
+      "tid": 2992
+    },
+    {
+      "name": "V8.GC_MC_EVACUATE_COPY_PARALLEL",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571363891318,
+      "dur": 7095,
+      "pid": 24336,
+      "tid": 17624
+    },
+    {
+      "name": "V8.GC_MC_BACKGROUND_EVACUATE_COPY",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571363891980,
+      "dur": 6418,
+      "pid": 24336,
+      "tid": 37280
+    }
+  ],
+  "cpuTopSelfMs": [
+    [
+      "(idle) @ :0",
+      43555.703999999925
+    ],
+    [
+      "(program) @ :0",
+      6451.367999999904
+    ],
+    [
+      "updateMatrixWorld @ three.module.js:7720",
+      2101.4349999999995
+    ],
+    [
+      "projectObject @ three.module.js:29679",
+      2087.6239999999975
+    ],
+    [
+      "multiplyMatrices @ three.module.js:6224",
+      664.1659999999991
+    ],
+    [
+      "uniform3f @ :0",
+      492.57900000000024
+    ],
+    [
+      "setValue @ three.module.js:19190",
+      477.7469999999996
+    ],
+    [
+      "setValueV3f @ three.module.js:18400",
+      389.6279999999998
+    ],
+    [
+      "WebGLRenderer.renderBufferDirect @ three.module.js:29173",
+      231.0999999999999
+    ],
+    [
+      "(garbage collector) @ :0",
+      201.47699999999992
+    ],
+    [
+      "setProgram @ three.module.js:30131",
+      179.73899999999992
+    ],
+    [
+      "bindVertexArray @ :0",
+      166.277
+    ],
+    [
+      "setValueV1f @ three.module.js:18359",
+      142.55800000000002
+    ],
+    [
+      "upload @ three.module.js:19316",
+      138.97000000000003
+    ],
+    [
+      "update @ three.module.js:18062",
+      126.32100000000004
+    ],
+    [
+      "bufferSubData @ :0",
+      124.09199999999994
+    ],
+    [
+      "setValue @ three.module.js:19300",
+      103.68799999999995
+    ],
+    [
+      "uniformMatrix4fv @ :0",
+      100.252
+    ],
+    [
+      "refreshFogUniforms @ three.module.js:27520",
+      100.03300000000002
+    ],
+    [
+      "renderObjects @ three.module.js:29931",
+      93.96500000000002
+    ],
+    [
+      "copyArray @ three.module.js:18319",
+      88.35899999999997
+    ],
+    [
+      "tick @ ?qa=1&intro=1:6336",
+      85.29500000000002
+    ],
+    [
+      "markUniformsLightsNeedsUpdate @ three.module.js:30506",
+      84.59700000000001
+    ],
+    [
+      "drawElements @ :0",
+      82.69200000000004
+    ],
+    [
+      "clear @ :0",
+      82.63700000000004
+    ],
+    [
+      "needsUpdate @ three.module.js:15223",
+      82.25900000000003
+    ],
+    [
+      "refreshUniformsCommon @ three.module.js:27617",
+      78.651
+    ],
+    [
+      "setup @ three.module.js:21687",
+      75.30600000000003
+    ],
+    [
+      "renderObject @ three.module.js:29954",
+      71.26800000000003
+    ],
+    [
+      "setValueM4 @ three.module.js:18525",
+      60.91000000000001
+    ],
+    [
+      "bindBuffer @ :0",
+      58.538999999999994
+    ],
+    [
+      "setMaterial @ three.module.js:23426",
+      56.605
+    ],
+    [
+      "texSubImage2D @ :0",
+      54.706
+    ],
+    [
+      "arraysEqual @ three.module.js:18305",
+      54.44299999999999
+    ],
+    [
+      "uniform1f @ :0",
+      52.35800000000001
+    ]
+  ]
+}

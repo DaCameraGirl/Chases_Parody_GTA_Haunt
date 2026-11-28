@@ -1111,6 +1111,7 @@
         <li><code>E</code> use shop, safehouse, or get in/out of a car</li>
         <li><code>W/S</code> gas/reverse, <code>A/D</code> steer while driving</li>
         <li><code>H</code> toggle haunt mode</li>
+        <li><code>J</code> open Rook's job board</li>
         <li><code>R</code> restart after win or loss</li>
       </ul>
     </div>
@@ -1189,6 +1190,7 @@
 <script type="module">
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { RECOVERED_JOBS, createRecoveredJobs } from './recovered-jobs.mjs';
 import { createAfterDark } from "./after-dark.js";
 
 const canvas = document.getElementById("scene");
@@ -1264,7 +1266,7 @@ const ui = {
   dialogueChoices: document.getElementById("dialogueChoices")
 };
 
-const essentialAssets = new Set(['hero-car', 'chase', 'longsleeve', 'man', 'evil-clown', 'carnival-clown', 'scorpion', 'monster', 'gator', 'lionfish']);
+const essentialAssets = new Set(['hero-car', 'recovered-sports-car', 'chase', 'longsleeve', 'man', 'evil-clown', 'carnival-clown', 'scorpion', 'monster', 'gator', 'lionfish']);
 const essentialAssetCount = essentialAssets.size;
 const assetFailures = [];
 let assetsReady = false;
@@ -1272,6 +1274,8 @@ let shaderPreparation = 'waiting';
 let assetsReadyAt = null;
 const loadingStatus = document.getElementById('loadingStatus');
 const assetProgress = document.getElementById('assetProgress');
+assetProgress.max = essentialAssetCount;
+loadingStatus.textContent = `Preparing 0 of ${essentialAssetCount} game models`;
 function finishEssentialAsset(name, error = null) {
   if (!essentialAssets.delete(name)) return;
   if (error) assetFailures.push(name);
@@ -1313,7 +1317,7 @@ function finishEssentialAsset(name, error = null) {
     catch (error) { console.warn('Audio warm-up failed; retrying on Start.', error); }
     assetsReady = true;
     assetsReadyAt = performance.now();
-    loadingStatus.textContent = assetFailures.length ? `Ready · ${assetFailures.length} model fallback${assetFailures.length > 1 ? 's' : ''}` : 'Ready · all 10 models prepared';
+    loadingStatus.textContent = assetFailures.length ? `Ready · ${assetFailures.length} model fallback${assetFailures.length > 1 ? 's' : ''}` : `Ready · all ${essentialAssetCount} models prepared`;
     ui.startButton.disabled = false;
     ui.startButton.textContent = 'Start the Night';
   }, 0));
@@ -2032,6 +2036,21 @@ if (!baselineModelVisuals) new GLTFLoader().load('./assets/after-dark-muscle-car
   finishEssentialAsset('hero-car');
 }, undefined, error => { console.warn('Hero car GLB failed; retaining original car.', error); finishEssentialAsset('hero-car', error); });
 else finishEssentialAsset('hero-car');
+
+// Recovered Kenney visual from the Godot project. Driving and collision stay on the same car object.
+const recoveredSportsCar = world.cars[1];
+const recoveredSportsFallback = recoveredSportsCar.group.children.slice();
+new GLTFLoader().load('./assets/recovered/kenney/sedan-sports.glb', gltf => {
+  for (const child of recoveredSportsFallback) recoveredSportsCar.group.remove(child);
+  gltf.scene.rotation.y = Math.PI / 2;
+  gltf.scene.scale.setScalar(1.2);
+  gltf.scene.traverse(child => {
+    if (child.isMesh) { child.castShadow = true; child.receiveShadow = true; }
+  });
+  recoveredSportsCar.group.add(gltf.scene);
+  recoveredSportsCar.group.userData.recoveredModel = true;
+  finishEssentialAsset('recovered-sports-car');
+}, undefined, error => { console.warn('Recovered sports sedan failed; retaining original car.', error); finishEssentialAsset('recovered-sports-car', error); });
 
 function createGrave(x, z, height = 1.2) {
   const head = new THREE.Mesh(
@@ -3517,7 +3536,7 @@ scene.add(noFace);
 const CLOWN_GLB_URL = "./assets/evil-clown.glb";
 const CLOWN_TARGET_HEIGHT = 2.45;
 const DRAIN_CREATURE_ASSETS = [
-  { key: "scorpion", url: "./assets/glbfactory-scorpion.glb", height: 2.3 },
+  { key: "scorpion", url: './assets/glbfactory-scorpion.glb', height: 2.3 },
   { key: "monster", url: "./assets/glbfactory-monster.glb", height: 2.45 },
   { key: "gator", url: "./assets/glbfactory-gator.glb", height: 2.25 },
   { key: "lionfish", url: "./assets/glbfactory-lionfish.glb", height: 2.35 }
@@ -3871,11 +3890,22 @@ function currentMissionZone() {
 }
 
 function currentObjectiveTarget() {
+  const jobState = recoveredJobs?.snapshot();
+  if (jobState?.status === 'active') {
+    const step = RECOVERED_JOBS.find(job => job.id === jobState.activeId)?.steps[jobState.step];
+    if (step?.x !== undefined) return step;
+  }
   const zone = currentMissionZone();
   return zone ? zone.ring.position : safehouseZone.ring.position;
 }
 
 function updateObjectiveText() {
+  const jobState = recoveredJobs?.snapshot();
+  if (jobState?.status === 'active') {
+    ui.objectiveText.textContent = `${jobState.title}: ${jobState.objective}`;
+    ui.objectiveHint.textContent = `${jobState.remaining}s left · Press J for job details.`;
+    return;
+  }
   if (state.win) {
     ui.objectiveText.textContent = "Night complete. Chase made it home with the haul.";
     ui.objectiveHint.textContent = "Press R to run the route again or reload the page to share it.";
@@ -3885,6 +3915,12 @@ function updateObjectiveText() {
   if (state.ended) {
     ui.objectiveText.textContent = "No-Face caught up.";
     ui.objectiveHint.textContent = "Press R to restart the mission with the same city layout.";
+    return;
+  }
+
+  if (state.mission === 'free-roam') {
+    ui.objectiveText.textContent = 'Free roam: explore, take jobs and survive the night.';
+    ui.objectiveHint.textContent = 'Press J to open Rook’s job board. Finished jobs and earned cash are saved.';
     return;
   }
 
@@ -4064,9 +4100,18 @@ function interactWithZone(zone) {
         ${scoreLineHtml(score, isNewBest, best)}
         <div class="button-row">
           <button id="restartWin">Run It Again</button>
+          <button id="continueFreeRoam">Continue Free Roam</button>
         </div>
       `;
       bindPress(document.getElementById("restartWin"), restartGame);
+      bindPress(document.getElementById("continueFreeRoam"), () => {
+        state.win = false;
+        state.ended = false;
+        state.mission = 'free-roam';
+        ui.centerCard.classList.add('hidden');
+        updateObjectiveText();
+        setRadio('The route is clear. Rook has more work on the job board. Press J.');
+      });
       updateObjectiveText();
       return;
     }
@@ -5291,6 +5336,7 @@ function startGame() {
     return;
   }
   state.started = true;
+  state.cash += recoveredJobs.snapshot().earnedCash;
   afterDark.beginIntro();
   runStartTime = clock.elapsedTime;
   ui.centerCard.classList.add("hidden");
@@ -5364,6 +5410,11 @@ window.addEventListener("keydown", (event) => {
   if (!state.started && (event.code === "Enter" || event.code === "Space")) {
     event.preventDefault();
     startGame();
+    return;
+  }
+  if (event.code === 'KeyJ' && state.started && !event.repeat) {
+    event.preventDefault();
+    toggleRecoveredJobs();
     return;
   }
   if (event.code === "KeyW" || event.code === "ArrowUp") input.forward = 1;
@@ -6245,6 +6296,52 @@ function runQueuedActions() {
 }
 
 const afterDark = createAfterDark({ scene, renderer, camera, world, chase, state, input, showToast, ensureAudio, listener, rain, rainCount });
+const recoveredJobs = createRecoveredJobs({
+  storage: window.localStorage,
+  onReward: ({ job, reward }) => {
+    state.cash += reward;
+    soundUpgrade();
+    showToast(`${job.title} complete · +$${reward}`);
+    setRadio(`Rook: clean work. $${reward} is yours.`);
+  },
+  onChange: () => renderRecoveredJobs()
+});
+let recoveredJobsOpen = false;
+const recoveredJobsPanel = document.createElement('section');
+recoveredJobsPanel.id = 'recoveredJobsPanel';
+recoveredJobsPanel.setAttribute('aria-label', 'Rook job board');
+recoveredJobsPanel.style.cssText = 'position:fixed;z-index:80;left:50%;top:50%;transform:translate(-50%,-50%);width:min(470px,calc(100vw - 24px));max-height:70vh;overflow:auto;background:#080c1eee;border:1px solid #ff79cc;border-radius:16px;padding:20px;color:#f6ede6;box-shadow:0 20px 70px #000c;display:none;font:15px/1.45 sans-serif';
+document.body.appendChild(recoveredJobsPanel);
+function renderRecoveredJobs() {
+  if (!recoveredJobsOpen) return;
+  const progress = recoveredJobs.snapshot();
+  const cards = RECOVERED_JOBS.map(job => {
+    const completed = progress.completed.includes(job.id);
+    const action = progress.status === 'active' ? '' : `<button data-job="${job.id}" style="margin-top:6px">${completed ? 'Replay' : 'Accept job'}</button>`;
+    return `<article style="border-top:1px solid #ffffff30;padding:12px 0"><strong>${job.title}${completed ? ' ✓' : ''}</strong><p style="margin:5px 0;color:#bfd0e0">${job.story}</p><small>${job.seconds}s · $${job.reward} first completion</small><br>${action}</article>`;
+  }).join('');
+  recoveredJobsPanel.innerHTML = `<header style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;color:#ff79cc">ROOK'S JOB BOARD</h2><button id="jobsClose" aria-label="Close job board">×</button></header><p>Late night contracts. Completed: ${progress.completed.length}/${RECOVERED_JOBS.length}. Saved earnings: $${progress.earnedCash}.</p>${progress.status === 'active' ? `<p><b>${progress.title}</b>: ${progress.objective}<br>${progress.remaining}s left</p>` : ''}${progress.status === 'failed' ? `<p style="color:#ff8a9e">${progress.title} failed (${progress.lastFailure}). <button id="jobsRetry">Retry</button></p>` : ''}${cards}`;
+  recoveredJobsPanel.querySelector('#jobsClose').addEventListener('click', toggleRecoveredJobs);
+  recoveredJobsPanel.querySelector('#jobsRetry')?.addEventListener('click', () => { recoveredJobs.retry(); toggleRecoveredJobs(); });
+  recoveredJobsPanel.querySelectorAll('[data-job]').forEach(button => button.addEventListener('click', () => {
+    if (recoveredJobs.start(button.dataset.job)) { toggleRecoveredJobs(); showToast(`${recoveredJobs.snapshot().title} started.`); }
+  }));
+}
+function toggleRecoveredJobs() {
+  if (!state.started || state.ended || state.win) return;
+  recoveredJobsOpen = !recoveredJobsOpen;
+  recoveredJobsPanel.style.display = recoveredJobsOpen ? 'block' : 'none';
+  input.locked = recoveredJobsOpen;
+  input.forward = 0;
+  input.strafe = 0;
+  renderRecoveredJobs();
+}
+const recoveredJobsButton = document.createElement('button');
+recoveredJobsButton.type = 'button';
+recoveredJobsButton.textContent = 'JOBS  J';
+recoveredJobsButton.setAttribute('aria-label', 'Open Rook job board');
+document.getElementById('afterDarkControls').appendChild(recoveredJobsButton);
+recoveredJobsButton.addEventListener('click', toggleRecoveredJobs);
 const qaFrameSamples = [];
 let lastQaFrameStarted = 0;
 if (new URLSearchParams(location.search).has('qa')) {
@@ -6288,6 +6385,8 @@ if (new URLSearchParams(location.search).has('qa')) {
     },
     clearProfile() { qaFrameSamples.length = 0; lastQaFrameStarted = 0; },
     profileTimeline() { return [...qaFrameSamples].sort((a, b) => b.interval - a.interval).slice(0, 25); },
+    gpuTiming() { return afterDark.gpuTiming(); },
+    recoveredJobs() { return recoveredJobs.snapshot(); },
     cameraPose() { return { position: camera.position.toArray(), quaternion: camera.quaternion.toArray() }; },
     inspectChaseHead() {
       return Object.fromEntries(Object.entries(bodyVariants).map(([key, variant]) => {
@@ -6326,7 +6425,7 @@ if (new URLSearchParams(location.search).has('qa')) {
       const p = activeCar?.group.position || chase.position;
       const blockers = world.solids.filter(s => Math.hypot(p.x - clamp(p.x, s.minX, s.maxX), p.z - clamp(p.z, s.minZ, s.maxZ)) < 1.55).length;
       const carnivalClown = world.drainClowns.find(c => c.x === 82 && c.z === 48);
-      return { x: chase.position.x, z: chase.position.z, driving: state.driving, started: state.started, ended: state.ended, introActive: afterDark.introActive, inputForward: input.forward, inputYaw: input.yaw, inputLocked: input.locked, carSpeed: activeCar?.speed || 0, blockers, musicPlaying: !!listener.musicSource, musicStarts: listener.musicStarts, musicTime: listener.ctx?.currentTime || 0, audioState: listener.ctx?.state || null, musicLevel: listener.musicLevel, effectsLevel: listener.effectsLevel, musicGain: listener.musicGain?.gain.value ?? null, effectsGain: listener.gain?.gain.value ?? null, bodyReady: !!activeBodyKey, bodyVariant: activeBodyKey, costumeIndex: state.costumeIndex, disguised: state.story.disguise, assetsReady, assetsReadyAt, assetsRemaining: essentialAssets.size, assetFailures: assetFailures.slice(), shaderPreparation, clowns: world.drainClowns.length, heroCarReady: !!world.cars[0].group.userData.upgradedModel, carnivalClownReady: !!carnivalClown?.group.userData.upgradedModel, carnivalClownState: carnivalClown?.state || null, preset: afterDark.preset, attraction: afterDark.nearestAttraction()?.label || null };
+      return { x: chase.position.x, z: chase.position.z, driving: state.driving, started: state.started, ended: state.ended, introActive: afterDark.introActive, inputForward: input.forward, inputYaw: input.yaw, inputLocked: input.locked, carSpeed: activeCar?.speed || 0, blockers, musicPlaying: !!listener.musicSource, musicStarts: listener.musicStarts, musicTime: listener.ctx?.currentTime || 0, audioState: listener.ctx?.state || null, musicLevel: listener.musicLevel, effectsLevel: listener.effectsLevel, musicGain: listener.musicGain?.gain.value ?? null, effectsGain: listener.gain?.gain.value ?? null, bodyReady: !!activeBodyKey, bodyVariant: activeBodyKey, costumeIndex: state.costumeIndex, disguised: state.story.disguise, assetsReady, assetsReadyAt, assetsRemaining: essentialAssets.size, assetsReadyAt, assetFailures: assetFailures.slice(), shaderPreparation, clowns: world.drainClowns.length, heroCarReady: !!world.cars[0].group.userData.upgradedModel, recoveredSportsReady: !!world.cars[1].group.userData.recoveredModel, carnivalClownReady: !!carnivalClown?.group.userData.upgradedModel, carnivalClownState: carnivalClown?.state || null, preset: afterDark.preset, attraction: afterDark.nearestAttraction()?.label || null };
     }
   };
 }
@@ -6360,6 +6459,7 @@ function tick() {
     if (movementSteps === 4 && movementAccumulator >= 1 / 60) movementAccumulator = 0;
     updateCandies(dt);
     updateEnemy(dt);
+    recoveredJobs.update(dt, { started: state.started, ended: state.ended, health: state.health, fear: state.fear, driving: state.driving, x: chase.position.x, z: chase.position.z });
     updateProjectiles(dt);
     updateDrainClowns(dt);
     updateMissionEnemies(dt);

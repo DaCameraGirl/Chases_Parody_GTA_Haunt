@@ -1,0 +1,5621 @@
+{
+  "seconds": 10,
+  "browser": "chrome",
+  "baseUrl": "http://127.0.0.1:8000/",
+  "intro": false,
+  "renderer": {
+    "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001506) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "timerQuery": true
+  },
+  "controlsReadyMs": 10425,
+  "markNow": 11086,
+  "traceMarkFound": true,
+  "frameCount": 694,
+  "topFrames": [
+    {
+      "t": 11068.1,
+      "ms": 250.10000000000036,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 251.733,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "CpuProfiler::StartProfiling",
+          "ms": 251.201,
+          "category": "v8"
+        },
+        {
+          "name": "RunTask",
+          "ms": 47.755,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.782,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.725,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.721,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.702,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.672,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.664,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.66,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.657,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.65,
+          "category": "disabled-by-default-devtools.timeline"
+        }
+      ]
+    },
+    {
+      "t": 11451.6,
+      "ms": 50.20000000000073,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 39.962,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 39.954,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 39.951,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 39.939,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "WebGL",
+          "ms": 39.863,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "ms": 39.861,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "CommandBufferStub::OnAsyncFlush",
+          "ms": 39.86,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBufferService:PutChanged",
+          "ms": 39.854,
+          "category": "gpu"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.92,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.702,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.665,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.599,
+          "category": "disabled-by-default-devtools.timeline"
+        }
+      ]
+    },
+    {
+      "t": 11684.7,
+      "ms": 50,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 44.386,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 44.376,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 44.371,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 44.362,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "WebGL",
+          "ms": 43.72,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "ms": 43.716,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "CommandBufferStub::OnAsyncFlush",
+          "ms": 43.712,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBufferService:PutChanged",
+          "ms": 43.699,
+          "category": "gpu"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.71,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.676,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.664,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.636,
+          "category": "disabled-by-default-devtools.timeline"
+        }
+      ]
+    },
+    {
+      "t": 22468.9,
+      "ms": 50,
+      "events": []
+    },
+    {
+      "t": 16101.8,
+      "ms": 33.5,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 17.005,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 16.991,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 16.986,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 16.97,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "WebGL",
+          "ms": 16.901,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "ms": 16.898,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "CommandBufferStub::OnAsyncFlush",
+          "ms": 16.896,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBufferService:PutChanged",
+          "ms": 16.88,
+          "category": "gpu"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.772,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.669,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.649,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 11.886,
+          "category": "disabled-by-default-devtools.timeline"
+        }
+      ]
+    },
+    {
+      "t": 18052,
+      "ms": 33.5,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 16.793,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.705,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.68,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 15.862,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 15.853,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 15.844,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 15.833,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "WebGL",
+          "ms": 15.778,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "ms": 15.775,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "CommandBufferStub::OnAsyncFlush",
+          "ms": 15.772,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBufferService:PutChanged",
+          "ms": 15.758,
+          "category": "gpu"
+        },
+        {
+          "name": "RunTask",
+          "ms": 15.186,
+          "category": "disabled-by-default-devtools.timeline"
+        }
+      ]
+    },
+    {
+      "t": 13168.2,
+      "ms": 33.400000000001455,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 16.783,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 16.767,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 16.761,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 16.74,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "WebGL",
+          "ms": 16.683,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "ms": 16.681,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.678,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "CommandBufferStub::OnAsyncFlush",
+          "ms": 16.678,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBufferService:PutChanged",
+          "ms": 16.668,
+          "category": "gpu"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.667,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.62,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 14.819,
+          "category": "disabled-by-default-devtools.timeline"
+        }
+      ]
+    },
+    {
+      "t": 13268.2,
+      "ms": 33.400000000001455,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 16.775,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.669,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.557,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 15.432,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 15.421,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 15.411,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 15.4,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "WebGL",
+          "ms": 15.306,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "ms": 15.303,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "CommandBufferStub::OnAsyncFlush",
+          "ms": 15.3,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBufferService:PutChanged",
+          "ms": 15.281,
+          "category": "gpu"
+        },
+        {
+          "name": "RunTask",
+          "ms": 12.823,
+          "category": "disabled-by-default-devtools.timeline"
+        }
+      ]
+    },
+    {
+      "t": 13718.2,
+      "ms": 33.400000000001455,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 16.75,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.658,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.631,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 13.441,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 13.427,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 13.422,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 13.409,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "WebGL",
+          "ms": 13.337,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "ms": 13.314,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "CommandBufferStub::OnAsyncFlush",
+          "ms": 13.311,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBufferService:PutChanged",
+          "ms": 13.301,
+          "category": "gpu"
+        },
+        {
+          "name": "RunTask",
+          "ms": 12.79,
+          "category": "disabled-by-default-devtools.timeline"
+        }
+      ]
+    },
+    {
+      "t": 17385.2,
+      "ms": 33.400000000001455,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 16.732,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.674,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.627,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 14.105,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 14.095,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 14.09,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 14.081,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "WebGL",
+          "ms": 14,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "ms": 13.999,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "CommandBufferStub::OnAsyncFlush",
+          "ms": 13.998,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBufferService:PutChanged",
+          "ms": 13.992,
+          "category": "gpu"
+        },
+        {
+          "name": "RunTask",
+          "ms": 13.197,
+          "category": "disabled-by-default-devtools.timeline"
+        }
+      ]
+    },
+    {
+      "t": 17968.5,
+      "ms": 33.400000000001455,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 18.092,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 18.077,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 18.071,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 18.063,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "WebGL",
+          "ms": 18.012,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "ms": 18.011,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "CommandBufferStub::OnAsyncFlush",
+          "ms": 18.01,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBufferService:PutChanged",
+          "ms": 18.002,
+          "category": "gpu"
+        },
+        {
+          "name": "RunTask",
+          "ms": 17.267,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 17.256,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 17.234,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 17.218,
+          "category": "disabled-by-default-devtools.timeline"
+        }
+      ]
+    },
+    {
+      "t": 18135.2,
+      "ms": 33.400000000001455,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 20.423,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 20.412,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 20.402,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 20.391,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "WebGL",
+          "ms": 20.337,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "ms": 20.335,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "CommandBufferStub::OnAsyncFlush",
+          "ms": 20.334,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBufferService:PutChanged",
+          "ms": 20.319,
+          "category": "gpu"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.658,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.63,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.619,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 12.086,
+          "category": "disabled-by-default-devtools.timeline"
+        }
+      ]
+    },
+    {
+      "t": 18351.9,
+      "ms": 33.400000000001455,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 17.215,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.617,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.167,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 14.17,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 14.16,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 14.156,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 14.149,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "WebGL",
+          "ms": 14.116,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "ms": 14.116,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "CommandBufferStub::OnAsyncFlush",
+          "ms": 14.114,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBufferService:PutChanged",
+          "ms": 14.109,
+          "category": "gpu"
+        },
+        {
+          "name": "RunTask",
+          "ms": 13.742,
+          "category": "disabled-by-default-devtools.timeline"
+        }
+      ]
+    },
+    {
+      "t": 18451.9,
+      "ms": 33.400000000001455,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 18.366,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 18.355,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 18.35,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 18.33,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "WebGL",
+          "ms": 18.271,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "ms": 18.268,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "CommandBufferStub::OnAsyncFlush",
+          "ms": 18.266,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBufferService:PutChanged",
+          "ms": 18.253,
+          "category": "gpu"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.7,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.662,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.658,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 14.686,
+          "category": "disabled-by-default-devtools.timeline"
+        }
+      ]
+    },
+    {
+      "t": 20302,
+      "ms": 33.400000000001455,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 16.76,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 16.748,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 16.743,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 16.719,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.718,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "WebGL",
+          "ms": 16.66,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "ms": 16.656,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "CommandBufferStub::OnAsyncFlush",
+          "ms": 16.653,
+          "category": "gpu"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.64,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "CommandBufferService:PutChanged",
+          "ms": 16.638,
+          "category": "gpu"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.588,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 11.052,
+          "category": "disabled-by-default-devtools.timeline"
+        }
+      ]
+    },
+    {
+      "t": 22519,
+      "ms": 33.400000000001455,
+      "events": []
+    },
+    {
+      "t": 23518.9,
+      "ms": 33.400000000001455,
+      "events": []
+    },
+    {
+      "t": 11351.4,
+      "ms": 33.399999999999636,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 16.684,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.681,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.383,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 14.077,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 14.069,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 14.065,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 14.058,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "WebGL",
+          "ms": 13.984,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "ms": 13.984,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "CommandBufferStub::OnAsyncFlush",
+          "ms": 13.982,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBufferService:PutChanged",
+          "ms": 13.975,
+          "category": "gpu"
+        },
+        {
+          "name": "RunTask",
+          "ms": 12.765,
+          "category": "disabled-by-default-devtools.timeline"
+        }
+      ]
+    },
+    {
+      "t": 11984.8,
+      "ms": 33.399999999999636,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 16.66,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.644,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.612,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 15.094,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 15.085,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 15.081,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 15.072,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "WebGL",
+          "ms": 14.978,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "ms": 14.977,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "CommandBufferStub::OnAsyncFlush",
+          "ms": 14.976,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBufferService:PutChanged",
+          "ms": 14.965,
+          "category": "gpu"
+        },
+        {
+          "name": "RunTask",
+          "ms": 11.203,
+          "category": "disabled-by-default-devtools.timeline"
+        }
+      ]
+    },
+    {
+      "t": 12551.5,
+      "ms": 33.399999999999636,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 17.084,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.595,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.282,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 15.007,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 14.995,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 14.987,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 14.971,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "WebGL",
+          "ms": 14.908,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "ms": 14.905,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "CommandBufferStub::OnAsyncFlush",
+          "ms": 14.903,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBufferService:PutChanged",
+          "ms": 14.891,
+          "category": "gpu"
+        },
+        {
+          "name": "RunTask",
+          "ms": 13.105,
+          "category": "disabled-by-default-devtools.timeline"
+        }
+      ]
+    },
+    {
+      "t": 12634.8,
+      "ms": 33.399999999999636,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 16.696,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.659,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.623,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 15.564,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 15.552,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 15.546,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 15.529,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "WebGL",
+          "ms": 15.465,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "ms": 15.463,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "CommandBufferStub::OnAsyncFlush",
+          "ms": 15.46,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBufferService:PutChanged",
+          "ms": 15.433,
+          "category": "gpu"
+        },
+        {
+          "name": "RunTask",
+          "ms": 14.468,
+          "category": "disabled-by-default-devtools.timeline"
+        }
+      ]
+    },
+    {
+      "t": 12734.9,
+      "ms": 33.399999999999636,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 16.705,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.656,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.656,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.406,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 16.392,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 16.385,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 16.364,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "WebGL",
+          "ms": 16.281,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "ms": 16.279,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "CommandBufferStub::OnAsyncFlush",
+          "ms": 16.276,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBufferService:PutChanged",
+          "ms": 16.261,
+          "category": "gpu"
+        },
+        {
+          "name": "RunTask",
+          "ms": 13.209,
+          "category": "disabled-by-default-devtools.timeline"
+        }
+      ]
+    },
+    {
+      "t": 13084.9,
+      "ms": 33.399999999999636,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 16.665,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.662,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.609,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 15.071,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 15.06,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 15.057,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 15.038,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "WebGL",
+          "ms": 14.947,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "ms": 14.945,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "CommandBufferStub::OnAsyncFlush",
+          "ms": 14.942,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBufferService:PutChanged",
+          "ms": 14.927,
+          "category": "gpu"
+        },
+        {
+          "name": "RunTask",
+          "ms": 8.904,
+          "category": "disabled-by-default-devtools.timeline"
+        }
+      ]
+    },
+    {
+      "t": 13584.8,
+      "ms": 33.399999999999636,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 16.671,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.645,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.599,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 14.492,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 14.482,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 14.479,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 14.47,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "WebGL",
+          "ms": 14.415,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "ms": 14.414,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "CommandBufferStub::OnAsyncFlush",
+          "ms": 14.414,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBufferService:PutChanged",
+          "ms": 14.406,
+          "category": "gpu"
+        },
+        {
+          "name": "RunTask",
+          "ms": 12.344,
+          "category": "disabled-by-default-devtools.timeline"
+        }
+      ]
+    },
+    {
+      "t": 13901.6,
+      "ms": 33.399999999999636,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 16.701,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.698,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.587,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.171,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 16.155,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 16.152,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 16.132,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "WebGL",
+          "ms": 16.077,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "ms": 16.076,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "CommandBufferStub::OnAsyncFlush",
+          "ms": 16.073,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBufferService:PutChanged",
+          "ms": 16.06,
+          "category": "gpu"
+        },
+        {
+          "name": "RunTask",
+          "ms": 13.461,
+          "category": "disabled-by-default-devtools.timeline"
+        }
+      ]
+    }
+  ],
+  "preStartLongTasks": [
+    {
+      "t": 339.8000000715256,
+      "ms": 95
+    },
+    {
+      "t": 499.3000000715256,
+      "ms": 4342
+    },
+    {
+      "t": 5238.800000071526,
+      "ms": 881
+    },
+    {
+      "t": 6123.600000023842,
+      "ms": 431
+    },
+    {
+      "t": 6643.100000023842,
+      "ms": 921
+    },
+    {
+      "t": 7667.5,
+      "ms": 2194
+    }
+  ],
+  "longTasks": [],
+  "draws": [
+    {
+      "t": 16115.600000023842,
+      "profile": {
+        "samples": 311,
+        "intervalP50": 19.299999952316284,
+        "intervalP95": 44.5,
+        "updateP95": 1.399999976158142,
+        "renderP95": 11.799999952316284,
+        "drawCalls": 121,
+        "triangles": 18390
+      },
+      "heap": 47513620,
+      "snapshot": {
+        "x": -25.465850584098924,
+        "z": -4.977525433690881,
+        "driving": false,
+        "started": true,
+        "ended": false,
+        "introActive": false,
+        "inputForward": 1,
+        "inputYaw": 0.3141592653589793,
+        "inputLocked": false,
+        "carSpeed": 0,
+        "blockers": 0,
+        "musicPlaying": true,
+        "musicStarts": 1,
+        "musicTime": 5.0906666666666665,
+        "audioState": "running",
+        "musicLevel": 0.65,
+        "effectsLevel": 0.7,
+        "musicGain": 0.22750000655651093,
+        "effectsGain": 0.26600000262260437,
+        "bodyReady": true,
+        "bodyVariant": "longsleeve",
+        "costumeIndex": 0,
+        "disguised": false,
+        "assetsReady": true,
+        "assetsReadyAt": 9862.300000071526,
+        "assetsRemaining": 0,
+        "assetFailures": [],
+        "shaderPreparation": "complete",
+        "clowns": 7,
+        "heroCarReady": true,
+        "carnivalClownReady": true,
+        "carnivalClownState": "hidden",
+        "preset": "Medium",
+        "attraction": null
+      }
+    },
+    {
+      "t": 21157.600000023842,
+      "profile": {
+        "samples": 589,
+        "intervalP50": 18.5,
+        "intervalP95": 27,
+        "updateP95": 1.100000023841858,
+        "renderP95": 9.899999976158142,
+        "drawCalls": 36,
+        "triangles": 11402
+      },
+      "heap": 47232280,
+      "snapshot": {
+        "x": -48.39201285603656,
+        "z": 2.3875192695542453,
+        "driving": false,
+        "started": true,
+        "ended": false,
+        "introActive": false,
+        "inputForward": 0,
+        "inputYaw": 0.3141592653589793,
+        "inputLocked": false,
+        "carSpeed": 0,
+        "blockers": 0,
+        "musicPlaying": true,
+        "musicStarts": 1,
+        "musicTime": 10.130666666666666,
+        "audioState": "running",
+        "musicLevel": 0.65,
+        "effectsLevel": 0.7,
+        "musicGain": 0.22750000655651093,
+        "effectsGain": 0.26600000262260437,
+        "bodyReady": true,
+        "bodyVariant": "longsleeve",
+        "costumeIndex": 0,
+        "disguised": false,
+        "assetsReady": true,
+        "assetsReadyAt": 9862.300000071526,
+        "assetsRemaining": 0,
+        "assetFailures": [],
+        "shaderPreparation": "complete",
+        "clowns": 7,
+        "heroCarReady": true,
+        "carnivalClownReady": true,
+        "carnivalClownState": "hidden",
+        "preset": "Medium",
+        "attraction": null
+      }
+    }
+  ],
+  "resources": [
+    {
+      "name": "after-dark-muscle-car.glb",
+      "startMs": 1793.8999999761581,
+      "durationMs": 14,
+      "transferSize": 341580
+    },
+    {
+      "name": "chase.glb",
+      "startMs": 1844.8000000715256,
+      "durationMs": 15.299999952316284,
+      "transferSize": 834188
+    },
+    {
+      "name": "evil-clown.glb",
+      "startMs": 1863.3999999761581,
+      "durationMs": 20.700000047683716,
+      "transferSize": 852264
+    },
+    {
+      "name": "after-dark-carnival-clown.glb",
+      "startMs": 1863.7000000476837,
+      "durationMs": 10.799999952316284,
+      "transferSize": 261044
+    },
+    {
+      "name": "glbfactory-scorpion.glb",
+      "startMs": 5228.200000047684,
+      "durationMs": 33.89999997615814,
+      "transferSize": 349196
+    },
+    {
+      "name": "glbfactory-monster.glb",
+      "startMs": 5228.700000047684,
+      "durationMs": 31.600000023841858,
+      "transferSize": 311412
+    },
+    {
+      "name": "glbfactory-gator.glb",
+      "startMs": 5229.100000023842,
+      "durationMs": 37.10000002384186,
+      "transferSize": 334700
+    },
+    {
+      "name": "glbfactory-lionfish.glb",
+      "startMs": 5229.5,
+      "durationMs": 40.300000071525574,
+      "transferSize": 346364
+    },
+    {
+      "name": "body-man-longsleeve.glb",
+      "startMs": 5237.5,
+      "durationMs": 37.5,
+      "transferSize": 504288
+    },
+    {
+      "name": "body-man.glb",
+      "startMs": 5238.300000071526,
+      "durationMs": 37.39999997615814,
+      "transferSize": 493496
+    }
+  ],
+  "snapshot": {
+    "x": -48.544181898643785,
+    "z": 2.4369619886542373,
+    "driving": false,
+    "started": true,
+    "ended": false,
+    "introActive": false,
+    "inputForward": 0,
+    "inputYaw": 0.3141592653589793,
+    "inputLocked": false,
+    "carSpeed": 0,
+    "blockers": 0,
+    "musicPlaying": true,
+    "musicStarts": 1,
+    "musicTime": 12.861333333333333,
+    "audioState": "running",
+    "musicLevel": 0.65,
+    "effectsLevel": 0.7,
+    "musicGain": 0.22750000655651093,
+    "effectsGain": 0.26600000262260437,
+    "bodyReady": true,
+    "bodyVariant": "longsleeve",
+    "costumeIndex": 0,
+    "disguised": false,
+    "assetsReady": true,
+    "assetsReadyAt": 9862.300000071526,
+    "assetsRemaining": 0,
+    "assetFailures": [],
+    "shaderPreparation": "complete",
+    "clowns": 7,
+    "heroCarReady": true,
+    "carnivalClownReady": true,
+    "carnivalClownState": "hidden",
+    "preset": "Medium",
+    "attraction": null
+  },
+  "gpuTiming": {
+    "supported": true,
+    "samples": [
+      {
+        "t": 4808.600000023842,
+        "ms": 2795.80102
+      },
+      {
+        "t": 4856.399999976158,
+        "ms": 12.33183
+      },
+      {
+        "t": 5091.899999976158,
+        "ms": 93.57875
+      },
+      {
+        "t": 5127,
+        "ms": 10.01463
+      },
+      {
+        "t": 5183.600000023842,
+        "ms": 24.17707
+      },
+      {
+        "t": 5199.899999976158,
+        "ms": 8.21696
+      },
+      {
+        "t": 5215.200000047684,
+        "ms": 7.78224
+      },
+      {
+        "t": 6119.100000023842,
+        "ms": 842.96357
+      },
+      {
+        "t": 6552.100000023842,
+        "ms": 418.87784
+      },
+      {
+        "t": 6579.700000047684,
+        "ms": 12.49368
+      },
+      {
+        "t": 7562.100000023842,
+        "ms": 993.80699
+      },
+      {
+        "t": 7582.700000047684,
+        "ms": 7.68824
+      },
+      {
+        "t": 7595.899999976158,
+        "ms": 7.5108
+      },
+      {
+        "t": 7664.399999976158,
+        "ms": 8.03929
+      },
+      {
+        "t": 9878,
+        "ms": 13.10973
+      },
+      {
+        "t": 9893.700000047684,
+        "ms": 12.57098
+      },
+      {
+        "t": 9916.399999976158,
+        "ms": 19.39059
+      },
+      {
+        "t": 9931.100000023842,
+        "ms": 28.3249
+      },
+      {
+        "t": 9947.100000023842,
+        "ms": 8.75908
+      },
+      {
+        "t": 9977,
+        "ms": 9.24478
+      },
+      {
+        "t": 10005.600000023842,
+        "ms": 8.60475
+      },
+      {
+        "t": 10024.100000023842,
+        "ms": 31.4052
+      },
+      {
+        "t": 10036.100000023842,
+        "ms": 12.23069
+      },
+      {
+        "t": 10060.300000071526,
+        "ms": 11.33844
+      },
+      {
+        "t": 10077.800000071526,
+        "ms": 12.01458
+      },
+      {
+        "t": 10123.600000023842,
+        "ms": 14.62787
+      },
+      {
+        "t": 10149.800000071526,
+        "ms": 12.04352
+      },
+      {
+        "t": 10174.399999976158,
+        "ms": 11.9674
+      },
+      {
+        "t": 10203.300000071526,
+        "ms": 13.30031
+      },
+      {
+        "t": 10234.100000023842,
+        "ms": 12.54717
+      },
+      {
+        "t": 10258.899999976158,
+        "ms": 11.76196
+      },
+      {
+        "t": 10281.800000071526,
+        "ms": 13.3884
+      },
+      {
+        "t": 10323.899999976158,
+        "ms": 11.58964
+      },
+      {
+        "t": 10341.899999976158,
+        "ms": 13.40412
+      },
+      {
+        "t": 10363.899999976158,
+        "ms": 11.79556
+      },
+      {
+        "t": 10388.600000023842,
+        "ms": 21.67176
+      },
+      {
+        "t": 10428.200000047684,
+        "ms": 12.55247
+      },
+      {
+        "t": 10472.700000047684,
+        "ms": 19.21972
+      },
+      {
+        "t": 10624.399999976158,
+        "ms": 25.9327
+      },
+      {
+        "t": 10652.899999976158,
+        "ms": 11.27488
+      },
+      {
+        "t": 10666.800000071526,
+        "ms": 11.446
+      },
+      {
+        "t": 10681.700000047684,
+        "ms": 11.13164
+      },
+      {
+        "t": 10699.5,
+        "ms": 13.30886
+      },
+      {
+        "t": 10713.899999976158,
+        "ms": 11.58036
+      },
+      {
+        "t": 10734.200000047684,
+        "ms": 12.48778
+      },
+      {
+        "t": 10751.100000023842,
+        "ms": 11.2298
+      },
+      {
+        "t": 10772.399999976158,
+        "ms": 12.87504
+      },
+      {
+        "t": 10795.200000047684,
+        "ms": 12.03554
+      },
+      {
+        "t": 10815.300000071526,
+        "ms": 12.39167
+      },
+      {
+        "t": 11081.200000047684,
+        "ms": 13.27187
+      },
+      {
+        "t": 11096.800000071526,
+        "ms": 12.51364
+      },
+      {
+        "t": 11112.200000047684,
+        "ms": 12.58004
+      },
+      {
+        "t": 11129.399999976158,
+        "ms": 12.6624
+      },
+      {
+        "t": 11147.399999976158,
+        "ms": 13.01154
+      },
+      {
+        "t": 11165,
+        "ms": 12.46613
+      },
+      {
+        "t": 11180.899999976158,
+        "ms": 13.50512
+      },
+      {
+        "t": 11196,
+        "ms": 12.39037
+      },
+      {
+        "t": 11213.600000023842,
+        "ms": 12.61912
+      },
+      {
+        "t": 11228.200000047684,
+        "ms": 11.55564
+      },
+      {
+        "t": 11275.5,
+        "ms": 12.87761
+      },
+      {
+        "t": 11305.700000047684,
+        "ms": 11.40932
+      },
+      {
+        "t": 11324.399999976158,
+        "ms": 11.48072
+      },
+      {
+        "t": 11343.100000023842,
+        "ms": 11.54908
+      },
+      {
+        "t": 11367.300000071526,
+        "ms": 38.04676
+      },
+      {
+        "t": 11380.700000047684,
+        "ms": 11.05828
+      },
+      {
+        "t": 11399.200000047684,
+        "ms": 11.62917
+      },
+      {
+        "t": 11416.100000023842,
+        "ms": 11.47782
+      },
+      {
+        "t": 11473.5,
+        "ms": 12.07219
+      },
+      {
+        "t": 11497.899999976158,
+        "ms": 12.76608
+      },
+      {
+        "t": 11511.300000071526,
+        "ms": 15.00454
+      },
+      {
+        "t": 11531,
+        "ms": 12.38162
+      },
+      {
+        "t": 11559,
+        "ms": 13.93389
+      },
+      {
+        "t": 11581,
+        "ms": 11.63076
+      },
+      {
+        "t": 11604.200000047684,
+        "ms": 12.4258
+      },
+      {
+        "t": 11627.600000023842,
+        "ms": 11.40104
+      },
+      {
+        "t": 11644.5,
+        "ms": 12.65024
+      },
+      {
+        "t": 11698,
+        "ms": 14.68825
+      },
+      {
+        "t": 11725.700000047684,
+        "ms": 12.71032
+      },
+      {
+        "t": 11745.399999976158,
+        "ms": 12.49773
+      },
+      {
+        "t": 11763.100000023842,
+        "ms": 12.37632
+      },
+      {
+        "t": 11788.899999976158,
+        "ms": 12.62424
+      },
+      {
+        "t": 11812.200000047684,
+        "ms": 13.38852
+      },
+      {
+        "t": 11827.300000071526,
+        "ms": 11.9816
+      },
+      {
+        "t": 11847.5,
+        "ms": 15.4385
+      },
+      {
+        "t": 11868.300000071526,
+        "ms": 11.96924
+      },
+      {
+        "t": 11888.800000071526,
+        "ms": 12.73767
+      },
+      {
+        "t": 11908,
+        "ms": 12.28228
+      },
+      {
+        "t": 11926.200000047684,
+        "ms": 12.31276
+      },
+      {
+        "t": 11955.200000047684,
+        "ms": 13.37507
+      },
+      {
+        "t": 11974,
+        "ms": 12.85616
+      },
+      {
+        "t": 11991.899999976158,
+        "ms": 13.36632
+      },
+      {
+        "t": 12015.700000047684,
+        "ms": 13.78213
+      },
+      {
+        "t": 12033,
+        "ms": 12.8879
+      },
+      {
+        "t": 12051,
+        "ms": 12.58712
+      },
+      {
+        "t": 12074,
+        "ms": 12.56124
+      },
+      {
+        "t": 12096.399999976158,
+        "ms": 12.54728
+      },
+      {
+        "t": 12116.700000047684,
+        "ms": 13.15684
+      },
+      {
+        "t": 12137.300000071526,
+        "ms": 14.41947
+      },
+      {
+        "t": 12157.899999976158,
+        "ms": 12.80668
+      },
+      {
+        "t": 12178.200000047684,
+        "ms": 13.51292
+      },
+      {
+        "t": 12197.399999976158,
+        "ms": 11.33076
+      },
+      {
+        "t": 12218.200000047684,
+        "ms": 13.0198
+      },
+      {
+        "t": 12240.899999976158,
+        "ms": 14.15177
+      },
+      {
+        "t": 12255.800000071526,
+        "ms": 12.98781
+      },
+      {
+        "t": 12277.300000071526,
+        "ms": 14.55924
+      },
+      {
+        "t": 12297,
+        "ms": 12.97652
+      },
+      {
+        "t": 12315.600000023842,
+        "ms": 13.35041
+      },
+      {
+        "t": 12337.100000023842,
+        "ms": 13.41416
+      },
+      {
+        "t": 12358.5,
+        "ms": 14.00752
+      },
+      {
+        "t": 12376.899999976158,
+        "ms": 13.09248
+      },
+      {
+        "t": 12396.200000047684,
+        "ms": 13.37686
+      },
+      {
+        "t": 12415.800000071526,
+        "ms": 15.25588
+      },
+      {
+        "t": 12439.899999976158,
+        "ms": 13.17696
+      },
+      {
+        "t": 12461.700000047684,
+        "ms": 14.406
+      },
+      {
+        "t": 12481.800000071526,
+        "ms": 13.22233
+      },
+      {
+        "t": 12500.300000071526,
+        "ms": 13.08616
+      },
+      {
+        "t": 12520.800000071526,
+        "ms": 11.95656
+      },
+      {
+        "t": 12540.300000071526,
+        "ms": 13.42912
+      },
+      {
+        "t": 12562.399999976158,
+        "ms": 14.18868
+      },
+      {
+        "t": 12579.399999976158,
+        "ms": 13.0174
+      },
+      {
+        "t": 12598.800000071526,
+        "ms": 12.7366
+      },
+      {
+        "t": 12622,
+        "ms": 13.06848
+      },
+      {
+        "t": 12642.5,
+        "ms": 13.51588
+      },
+      {
+        "t": 12664.700000047684,
+        "ms": 13.26876
+      },
+      {
+        "t": 12680.899999976158,
+        "ms": 12.83988
+      },
+      {
+        "t": 12701.600000023842,
+        "ms": 12.64528
+      },
+      {
+        "t": 12722.700000047684,
+        "ms": 13.31604
+      },
+      {
+        "t": 12744.800000071526,
+        "ms": 12.9968
+      },
+      {
+        "t": 12764.899999976158,
+        "ms": 12.27783
+      },
+      {
+        "t": 12784,
+        "ms": 13.28728
+      },
+      {
+        "t": 12805.5,
+        "ms": 13.50148
+      },
+      {
+        "t": 12823,
+        "ms": 12.64388
+      },
+      {
+        "t": 12841,
+        "ms": 15.12564
+      },
+      {
+        "t": 12863.100000023842,
+        "ms": 12.503
+      },
+      {
+        "t": 12882.399999976158,
+        "ms": 12.8886
+      },
+      {
+        "t": 12900.200000047684,
+        "ms": 12.28648
+      },
+      {
+        "t": 12923,
+        "ms": 11.89436
+      },
+      {
+        "t": 12943.5,
+        "ms": 10.82656
+      },
+      {
+        "t": 12962.399999976158,
+        "ms": 10.71772
+      },
+      {
+        "t": 12979.899999976158,
+        "ms": 13.88621
+      },
+      {
+        "t": 12997.399999976158,
+        "ms": 10.05832
+      },
+      {
+        "t": 13014.899999976158,
+        "ms": 13.35343
+      },
+      {
+        "t": 13033.899999976158,
+        "ms": 13.17396
+      },
+      {
+        "t": 13054.5,
+        "ms": 13.39908
+      },
+      {
+        "t": 13070.399999976158,
+        "ms": 13.07512
+      },
+      {
+        "t": 13092.700000047684,
+        "ms": 13.425
+      },
+      {
+        "t": 13111.600000023842,
+        "ms": 13.5942
+      },
+      {
+        "t": 13133,
+        "ms": 12.82732
+      },
+      {
+        "t": 13152.5,
+        "ms": 13.16436
+      },
+      {
+        "t": 13179,
+        "ms": 11.92145
+      },
+      {
+        "t": 13196.700000047684,
+        "ms": 13.26736
+      },
+      {
+        "t": 13215.300000071526,
+        "ms": 13.14312
+      },
+      {
+        "t": 13238.5,
+        "ms": 12.80256
+      },
+      {
+        "t": 13257.300000071526,
+        "ms": 14.41029
+      },
+      {
+        "t": 13280.600000023842,
+        "ms": 12.42816
+      },
+      {
+        "t": 13299.200000047684,
+        "ms": 11.61616
+      },
+      {
+        "t": 13318.600000023842,
+        "ms": 12.67236
+      },
+      {
+        "t": 13338.300000071526,
+        "ms": 10.38616
+      },
+      {
+        "t": 13359.899999976158,
+        "ms": 13.86519
+      },
+      {
+        "t": 13376.5,
+        "ms": 13.72726
+      },
+      {
+        "t": 13395.200000047684,
+        "ms": 12.32364
+      },
+      {
+        "t": 13414.700000047684,
+        "ms": 11.0915
+      },
+      {
+        "t": 13434.899999976158,
+        "ms": 14.628
+      },
+      {
+        "t": 13456.5,
+        "ms": 10.79228
+      },
+      {
+        "t": 13475.300000071526,
+        "ms": 13.86048
+      },
+      {
+        "t": 13492.100000023842,
+        "ms": 12.59984
+      },
+      {
+        "t": 13512.200000047684,
+        "ms": 13.69286
+      },
+      {
+        "t": 13529.399999976158,
+        "ms": 13.01332
+      },
+      {
+        "t": 13550.300000071526,
+        "ms": 12.25232
+      },
+      {
+        "t": 13571,
+        "ms": 14.88491
+      },
+      {
+        "t": 13592.300000071526,
+        "ms": 13.77708
+      },
+      {
+        "t": 13607.399999976158,
+        "ms": 12.77029
+      },
+      {
+        "t": 13625.899999976158,
+        "ms": 11.69839
+      },
+      {
+        "t": 13646.899999976158,
+        "ms": 13.4835
+      },
+      {
+        "t": 13669.800000071526,
+        "ms": 12.49344
+      },
+      {
+        "t": 13686.399999976158,
+        "ms": 14.82612
+      },
+      {
+        "t": 13705.700000047684,
+        "ms": 14.2194
+      },
+      {
+        "t": 13728.700000047684,
+        "ms": 13.0856
+      },
+      {
+        "t": 13749,
+        "ms": 13.15968
+      },
+      {
+        "t": 13773.100000023842,
+        "ms": 12.37514
+      },
+      {
+        "t": 13791.700000047684,
+        "ms": 11.94084
+      },
+      {
+        "t": 13810.800000071526,
+        "ms": 13.92807
+      },
+      {
+        "t": 13833.100000023842,
+        "ms": 12.80968
+      },
+      {
+        "t": 13848.600000023842,
+        "ms": 11.60462
+      },
+      {
+        "t": 13868.600000023842,
+        "ms": 11.35192
+      },
+      {
+        "t": 13887.200000047684,
+        "ms": 11.93624
+      },
+      {
+        "t": 13909.5,
+        "ms": 12.78304
+      },
+      {
+        "t": 13928.200000047684,
+        "ms": 14.52944
+      },
+      {
+        "t": 13944.399999976158,
+        "ms": 12.4196
+      },
+      {
+        "t": 13966.5,
+        "ms": 11.64948
+      },
+      {
+        "t": 13985.100000023842,
+        "ms": 11.02428
+      },
+      {
+        "t": 14005.899999976158,
+        "ms": 11.82224
+      },
+      {
+        "t": 14023.800000071526,
+        "ms": 9.60448
+      },
+      {
+        "t": 14042.399999976158,
+        "ms": 11.4834
+      },
+      {
+        "t": 14060.899999976158,
+        "ms": 12.2442
+      },
+      {
+        "t": 14077.700000047684,
+        "ms": 8.44332
+      },
+      {
+        "t": 14096.5,
+        "ms": 12.41984
+      },
+      {
+        "t": 14113.100000023842,
+        "ms": 9.28096
+      },
+      {
+        "t": 14130.5,
+        "ms": 14.44237
+      },
+      {
+        "t": 14148.399999976158,
+        "ms": 12.89902
+      },
+      {
+        "t": 14164.700000047684,
+        "ms": 10.79116
+      },
+      {
+        "t": 14184.5,
+        "ms": 12.8278
+      },
+      {
+        "t": 14206.399999976158,
+        "ms": 9.06088
+      },
+      {
+        "t": 14224.5,
+        "ms": 11.4255
+      },
+      {
+        "t": 14243.399999976158,
+        "ms": 12.73556
+      },
+      {
+        "t": 14259.700000047684,
+        "ms": 8.58992
+      },
+      {
+        "t": 14274.300000071526,
+        "ms": 10.7186
+      },
+      {
+        "t": 14292.700000047684,
+        "ms": 9.97132
+      },
+      {
+        "t": 14311.200000047684,
+        "ms": 9.93716
+      },
+      {
+        "t": 14328.700000047684,
+        "ms": 9.5242
+      },
+      {
+        "t": 14344.300000071526,
+        "ms": 9.57044
+      },
+      {
+        "t": 14360.100000023842,
+        "ms": 8.6574
+      },
+      {
+        "t": 14375.5,
+        "ms": 14.25608
+      },
+      {
+        "t": 14391.800000071526,
+        "ms": 11.08672
+      },
+      {
+        "t": 14407.600000023842,
+        "ms": 10.24948
+      },
+      {
+        "t": 14424.899999976158,
+        "ms": 12.5688
+      },
+      {
+        "t": 14441.899999976158,
+        "ms": 9.40348
+      },
+      {
+        "t": 14459.700000047684,
+        "ms": 9.75472
+      },
+      {
+        "t": 14476.100000023842,
+        "ms": 9.63664
+      },
+      {
+        "t": 14491.899999976158,
+        "ms": 8.60228
+      },
+      {
+        "t": 14508.100000023842,
+        "ms": 11.67277
+      },
+      {
+        "t": 14526.300000071526,
+        "ms": 10.30696
+      },
+      {
+        "t": 14539.899999976158,
+        "ms": 9.49372
+      },
+      {
+        "t": 14557.5,
+        "ms": 12.15253
+      },
+      {
+        "t": 14572.600000023842,
+        "ms": 9.67936
+      },
+      {
+        "t": 14589.100000023842,
+        "ms": 10.13449
+      },
+      {
+        "t": 14607.600000023842,
+        "ms": 10.58516
+      },
+      {
+        "t": 14622.700000047684,
+        "ms": 10.44381
+      },
+      {
+        "t": 14639.5,
+        "ms": 9.09528
+      },
+      {
+        "t": 14658.100000023842,
+        "ms": 9.25464
+      },
+      {
+        "t": 14673.600000023842,
+        "ms": 8.21164
+      },
+      {
+        "t": 14690.399999976158,
+        "ms": 8.51604
+      },
+      {
+        "t": 14710,
+        "ms": 8.76528
+      },
+      {
+        "t": 14726.600000023842,
+        "ms": 9.21324
+      },
+      {
+        "t": 14741.899999976158,
+        "ms": 8.7686
+      },
+      {
+        "t": 14759.100000023842,
+        "ms": 17.71632
+      },
+      {
+        "t": 14773.5,
+        "ms": 19.66343
+      },
+      {
+        "t": 14790.899999976158,
+        "ms": 17.04508
+      },
+      {
+        "t": 14814.300000071526,
+        "ms": 9.54964
+      },
+      {
+        "t": 14830.200000047684,
+        "ms": 8.13984
+      },
+      {
+        "t": 14839.100000023842,
+        "ms": 8.51772
+      },
+      {
+        "t": 14858.700000047684,
+        "ms": 10.37603
+      },
+      {
+        "t": 14875.5,
+        "ms": 9.2907
+      },
+      {
+        "t": 14892.700000047684,
+        "ms": 10.46046
+      },
+      {
+        "t": 14907.800000071526,
+        "ms": 17.42809
+      },
+      {
+        "t": 14925.5,
+        "ms": 9.0924
+      },
+      {
+        "t": 14942.899999976158,
+        "ms": 9.7952
+      },
+      {
+        "t": 14959.100000023842,
+        "ms": 11.73376
+      },
+      {
+        "t": 14974.700000047684,
+        "ms": 15.5312
+      },
+      {
+        "t": 14992.899999976158,
+        "ms": 9.64136
+      },
+      {
+        "t": 15008.899999976158,
+        "ms": 12.26571
+      },
+      {
+        "t": 15024.899999976158,
+        "ms": 9.80596
+      },
+      {
+        "t": 15042.300000071526,
+        "ms": 9.11636
+      },
+      {
+        "t": 15058.899999976158,
+        "ms": 9.17376
+      },
+      {
+        "t": 15074.399999976158,
+        "ms": 16.63437
+      },
+      {
+        "t": 15091,
+        "ms": 15.57555
+      },
+      {
+        "t": 15107.700000047684,
+        "ms": 8.9062
+      },
+      {
+        "t": 15125.399999976158,
+        "ms": 8.8752
+      },
+      {
+        "t": 15144.399999976158,
+        "ms": 8.69556
+      },
+      {
+        "t": 15158.899999976158,
+        "ms": 11.31023
+      },
+      {
+        "t": 15175.200000047684,
+        "ms": 8.88348
+      },
+      {
+        "t": 15194.600000023842,
+        "ms": 8.77796
+      },
+      {
+        "t": 15209.399999976158,
+        "ms": 9.82408
+      },
+      {
+        "t": 15225.700000047684,
+        "ms": 8.49544
+      },
+      {
+        "t": 15242.399999976158,
+        "ms": 10.36644
+      },
+      {
+        "t": 15257.600000023842,
+        "ms": 17.39215
+      },
+      {
+        "t": 15274.600000023842,
+        "ms": 14.69057
+      },
+      {
+        "t": 15293.100000023842,
+        "ms": 11.73876
+      },
+      {
+        "t": 15309.300000071526,
+        "ms": 10.21006
+      },
+      {
+        "t": 15326.600000023842,
+        "ms": 8.63316
+      },
+      {
+        "t": 15345,
+        "ms": 8.43644
+      },
+      {
+        "t": 15359.800000071526,
+        "ms": 9.771
+      },
+      {
+        "t": 15375.300000071526,
+        "ms": 8.07504
+      },
+      {
+        "t": 15393,
+        "ms": 18.21812
+      },
+      {
+        "t": 15406.800000071526,
+        "ms": 19.57813
+      },
+      {
+        "t": 15423.5,
+        "ms": 11.72704
+      },
+      {
+        "t": 15445.200000047684,
+        "ms": 11.73636
+      },
+      {
+        "t": 15458.800000071526,
+        "ms": 11.818
+      },
+      {
+        "t": 15475.600000023842,
+        "ms": 12.33584
+      },
+      {
+        "t": 15494.300000071526,
+        "ms": 11.85436
+      },
+      {
+        "t": 15511.399999976158,
+        "ms": 11.75168
+      },
+      {
+        "t": 15524.800000071526,
+        "ms": 12.23696
+      },
+      {
+        "t": 15549.200000047684,
+        "ms": 13.8996
+      },
+      {
+        "t": 15566.600000023842,
+        "ms": 10.64444
+      },
+      {
+        "t": 15584.300000071526,
+        "ms": 16.94006
+      },
+      {
+        "t": 15608,
+        "ms": 16.16688
+      },
+      {
+        "t": 15625.399999976158,
+        "ms": 10.65228
+      },
+      {
+        "t": 15649.700000047684,
+        "ms": 11.31164
+      },
+      {
+        "t": 15675.200000047684,
+        "ms": 10.79959
+      },
+      {
+        "t": 15703,
+        "ms": 9.9394
+      },
+      {
+        "t": 15725.600000023842,
+        "ms": 11.73502
+      },
+      {
+        "t": 15742.800000071526,
+        "ms": 9.88816
+      },
+      {
+        "t": 15760.800000071526,
+        "ms": 11.56908
+      },
+      {
+        "t": 15778.899999976158,
+        "ms": 11.66588
+      },
+      {
+        "t": 15798.399999976158,
+        "ms": 11.50108
+      },
+      {
+        "t": 15813.399999976158,
+        "ms": 14.16512
+      },
+      {
+        "t": 15835.100000023842,
+        "ms": 10.8022
+      },
+      {
+        "t": 15854.100000023842,
+        "ms": 11.31493
+      },
+      {
+        "t": 15874.800000071526,
+        "ms": 12.2532
+      },
+      {
+        "t": 15891.399999976158,
+        "ms": 14.96698
+      },
+      {
+        "t": 15910.200000047684,
+        "ms": 12.02176
+      },
+      {
+        "t": 15932.5,
+        "ms": 12.44992
+      },
+      {
+        "t": 15955.600000023842,
+        "ms": 11.02672
+      },
+      {
+        "t": 15975.600000023842,
+        "ms": 13.91973
+      },
+      {
+        "t": 15993.100000023842,
+        "ms": 11.8094
+      },
+      {
+        "t": 16010.700000047684,
+        "ms": 11.58676
+      },
+      {
+        "t": 16032,
+        "ms": 10.63156
+      },
+      {
+        "t": 16050.5,
+        "ms": 12.72364
+      },
+      {
+        "t": 16070.800000071526,
+        "ms": 12.32436
+      },
+      {
+        "t": 16089.200000047684,
+        "ms": 11.06284
+      },
+      {
+        "t": 16113,
+        "ms": 12.63691
+      },
+      {
+        "t": 16132.399999976158,
+        "ms": 10.71804
+      },
+      {
+        "t": 16149.899999976158,
+        "ms": 11.3568
+      },
+      {
+        "t": 16170.800000071526,
+        "ms": 10.4662
+      },
+      {
+        "t": 16188.899999976158,
+        "ms": 11.08392
+      },
+      {
+        "t": 16208.600000023842,
+        "ms": 11.62498
+      },
+      {
+        "t": 16226,
+        "ms": 9.90464
+      },
+      {
+        "t": 16243.600000023842,
+        "ms": 13.08384
+      },
+      {
+        "t": 16263,
+        "ms": 11.26984
+      },
+      {
+        "t": 16280.399999976158,
+        "ms": 10.47728
+      },
+      {
+        "t": 16301.300000071526,
+        "ms": 10.08664
+      },
+      {
+        "t": 16319.200000047684,
+        "ms": 11.09724
+      },
+      {
+        "t": 16337.300000071526,
+        "ms": 13.33628
+      },
+      {
+        "t": 16357,
+        "ms": 12.06024
+      },
+      {
+        "t": 16375.800000071526,
+        "ms": 13.04632
+      },
+      {
+        "t": 16393.100000023842,
+        "ms": 11.93612
+      },
+      {
+        "t": 16414.200000047684,
+        "ms": 11.01004
+      },
+      {
+        "t": 16435.5,
+        "ms": 12.65189
+      },
+      {
+        "t": 16461,
+        "ms": 11.05252
+      },
+      {
+        "t": 16476.700000047684,
+        "ms": 12.59896
+      },
+      {
+        "t": 16493.600000023842,
+        "ms": 12.04616
+      },
+      {
+        "t": 16513.899999976158,
+        "ms": 9.81112
+      },
+      {
+        "t": 16532.800000071526,
+        "ms": 11.63073
+      },
+      {
+        "t": 16553.800000071526,
+        "ms": 12.50424
+      },
+      {
+        "t": 16572,
+        "ms": 12.5284
+      },
+      {
+        "t": 16588.800000071526,
+        "ms": 11.50368
+      },
+      {
+        "t": 16609.100000023842,
+        "ms": 8.917
+      },
+      {
+        "t": 16625.700000047684,
+        "ms": 10.83696
+      },
+      {
+        "t": 16647.399999976158,
+        "ms": 11.4442
+      },
+      {
+        "t": 16666,
+        "ms": 11.80784
+      },
+      {
+        "t": 16682.800000071526,
+        "ms": 11.95796
+      },
+      {
+        "t": 16701.700000047684,
+        "ms": 9.00156
+      },
+      {
+        "t": 16719.899999976158,
+        "ms": 11.25222
+      },
+      {
+        "t": 16743.399999976158,
+        "ms": 9.07016
+      },
+      {
+        "t": 16761.200000047684,
+        "ms": 9.93428
+      },
+      {
+        "t": 16777.399999976158,
+        "ms": 9.1208
+      },
+      {
+        "t": 16796.100000023842,
+        "ms": 9.66424
+      },
+      {
+        "t": 16812.100000023842,
+        "ms": 12.08212
+      },
+      {
+        "t": 16828.600000023842,
+        "ms": 12.84162
+      },
+      {
+        "t": 16844.800000071526,
+        "ms": 10.55344
+      },
+      {
+        "t": 16861.899999976158,
+        "ms": 11.85192
+      },
+      {
+        "t": 16879.399999976158,
+        "ms": 10.9384
+      },
+      {
+        "t": 16897.100000023842,
+        "ms": 9.65904
+      },
+      {
+        "t": 16916.300000071526,
+        "ms": 11.35156
+      },
+      {
+        "t": 16936.600000023842,
+        "ms": 11.01893
+      },
+      {
+        "t": 16953.200000047684,
+        "ms": 11.43392
+      },
+      {
+        "t": 16968.100000023842,
+        "ms": 10.83312
+      },
+      {
+        "t": 16986.300000071526,
+        "ms": 12.6528
+      },
+      {
+        "t": 17005.100000023842,
+        "ms": 12.89132
+      },
+      {
+        "t": 17024.700000047684,
+        "ms": 12.1496
+      },
+      {
+        "t": 17039.700000047684,
+        "ms": 12.0008
+      },
+      {
+        "t": 17060,
+        "ms": 12.26668
+      },
+      {
+        "t": 17077.5,
+        "ms": 13.54614
+      },
+      {
+        "t": 17097.300000071526,
+        "ms": 11.89368
+      },
+      {
+        "t": 17117.899999976158,
+        "ms": 11.7792
+      },
+      {
+        "t": 17142.300000071526,
+        "ms": 14.09922
+      },
+      {
+        "t": 17160.600000023842,
+        "ms": 9.07896
+      },
+      {
+        "t": 17178.300000071526,
+        "ms": 7.91588
+      },
+      {
+        "t": 17198.399999976158,
+        "ms": 8.21408
+      },
+      {
+        "t": 17217.700000047684,
+        "ms": 7.88356
+      },
+      {
+        "t": 17232.800000071526,
+        "ms": 10.44928
+      },
+      {
+        "t": 17247.800000071526,
+        "ms": 11.02436
+      },
+      {
+        "t": 17260.800000071526,
+        "ms": 11.30804
+      },
+      {
+        "t": 17275.399999976158,
+        "ms": 10.1726
+      },
+      {
+        "t": 17295.899999976158,
+        "ms": 11.99144
+      },
+      {
+        "t": 17315.300000071526,
+        "ms": 11.67832
+      },
+      {
+        "t": 17333.100000023842,
+        "ms": 12.52988
+      },
+      {
+        "t": 17349.5,
+        "ms": 11.99068
+      },
+      {
+        "t": 17369.300000071526,
+        "ms": 9.9014
+      },
+      {
+        "t": 17393,
+        "ms": 11.61268
+      },
+      {
+        "t": 17410.200000047684,
+        "ms": 8.99564
+      },
+      {
+        "t": 17428.300000071526,
+        "ms": 11.026
+      },
+      {
+        "t": 17446.399999976158,
+        "ms": 9.82916
+      },
+      {
+        "t": 17463.300000071526,
+        "ms": 9.0738
+      },
+      {
+        "t": 17480.800000071526,
+        "ms": 10.55748
+      },
+      {
+        "t": 17500.300000071526,
+        "ms": 10.38396
+      },
+      {
+        "t": 17515.600000023842,
+        "ms": 11.04388
+      },
+      {
+        "t": 17531.899999976158,
+        "ms": 10.9908
+      },
+      {
+        "t": 17547.5,
+        "ms": 15.02847
+      },
+      {
+        "t": 17565.100000023842,
+        "ms": 13.01936
+      },
+      {
+        "t": 17583,
+        "ms": 11.18016
+      },
+      {
+        "t": 17600.100000023842,
+        "ms": 11.8344
+      },
+      {
+        "t": 17624.399999976158,
+        "ms": 11.78612
+      },
+      {
+        "t": 17644.200000047684,
+        "ms": 11.61356
+      },
+      {
+        "t": 17668.200000047684,
+        "ms": 12.50024
+      },
+      {
+        "t": 17686,
+        "ms": 11.64556
+      },
+      {
+        "t": 17711.200000047684,
+        "ms": 15.07005
+      },
+      {
+        "t": 17727.399999976158,
+        "ms": 12.41512
+      },
+      {
+        "t": 17744.700000047684,
+        "ms": 14.80308
+      },
+      {
+        "t": 17766.200000047684,
+        "ms": 11.70384
+      },
+      {
+        "t": 17784.700000047684,
+        "ms": 13.43384
+      },
+      {
+        "t": 17805.100000023842,
+        "ms": 11.28784
+      },
+      {
+        "t": 17829.800000071526,
+        "ms": 11.64096
+      },
+      {
+        "t": 17846,
+        "ms": 12.95596
+      },
+      {
+        "t": 17869.899999976158,
+        "ms": 13.31296
+      },
+      {
+        "t": 17893.800000071526,
+        "ms": 12.90448
+      },
+      {
+        "t": 17911.100000023842,
+        "ms": 10.38592
+      },
+      {
+        "t": 17930,
+        "ms": 13.36541
+      },
+      {
+        "t": 17953.200000047684,
+        "ms": 12.48876
+      },
+      {
+        "t": 17978.100000023842,
+        "ms": 11.80052
+      },
+      {
+        "t": 17994,
+        "ms": 11.6144
+      },
+      {
+        "t": 18015.899999976158,
+        "ms": 12.1883
+      },
+      {
+        "t": 18035.700000047684,
+        "ms": 12.15372
+      },
+      {
+        "t": 18057.200000047684,
+        "ms": 12.86484
+      },
+      {
+        "t": 18078.800000071526,
+        "ms": 11.69068
+      },
+      {
+        "t": 18096.5,
+        "ms": 12.60448
+      },
+      {
+        "t": 18123.399999976158,
+        "ms": 11.70316
+      },
+      {
+        "t": 18144.899999976158,
+        "ms": 13.68888
+      },
+      {
+        "t": 18166.300000071526,
+        "ms": 11.81172
+      },
+      {
+        "t": 18185.800000071526,
+        "ms": 10.44164
+      },
+      {
+        "t": 18205.5,
+        "ms": 11.09668
+      },
+      {
+        "t": 18226.300000071526,
+        "ms": 9.55916
+      },
+      {
+        "t": 18243.899999976158,
+        "ms": 11.14568
+      },
+      {
+        "t": 18263.700000047684,
+        "ms": 12.74764
+      },
+      {
+        "t": 18279.200000047684,
+        "ms": 9.8432
+      },
+      {
+        "t": 18301.399999976158,
+        "ms": 11.71228
+      },
+      {
+        "t": 18319.200000047684,
+        "ms": 12.03664
+      },
+      {
+        "t": 18337.899999976158,
+        "ms": 10.99264
+      },
+      {
+        "t": 18359.700000047684,
+        "ms": 11.95048
+      },
+      {
+        "t": 18376.800000071526,
+        "ms": 11.79884
+      },
+      {
+        "t": 18396.700000047684,
+        "ms": 12.14776
+      },
+      {
+        "t": 18414.600000023842,
+        "ms": 11.72648
+      },
+      {
+        "t": 18433.899999976158,
+        "ms": 12.33775
+      },
+      {
+        "t": 18458,
+        "ms": 13.06324
+      },
+      {
+        "t": 18476.5,
+        "ms": 11.65512
+      },
+      {
+        "t": 18498.100000023842,
+        "ms": 13.29339
+      },
+      {
+        "t": 18517.5,
+        "ms": 11.08236
+      },
+      {
+        "t": 18537.899999976158,
+        "ms": 11.59664
+      },
+      {
+        "t": 18555.399999976158,
+        "ms": 11.9911
+      },
+      {
+        "t": 18572.800000071526,
+        "ms": 11.96324
+      },
+      {
+        "t": 18593.300000071526,
+        "ms": 11.85056
+      },
+      {
+        "t": 18609.700000047684,
+        "ms": 9.969
+      },
+      {
+        "t": 18627.899999976158,
+        "ms": 12.09147
+      },
+      {
+        "t": 18647.5,
+        "ms": 11.27692
+      },
+      {
+        "t": 18669,
+        "ms": 10.97568
+      },
+      {
+        "t": 18685.399999976158,
+        "ms": 11.50596
+      },
+      {
+        "t": 18710.600000023842,
+        "ms": 11.4546
+      },
+      {
+        "t": 18724.100000023842,
+        "ms": 10.66268
+      },
+      {
+        "t": 18741.700000047684,
+        "ms": 8.32584
+      },
+      {
+        "t": 18762.5,
+        "ms": 8.60936
+      },
+      {
+        "t": 18776.399999976158,
+        "ms": 10.86116
+      },
+      {
+        "t": 18792.200000047684,
+        "ms": 10.44504
+      },
+      {
+        "t": 18810.800000071526,
+        "ms": 9.84096
+      },
+      {
+        "t": 18826.200000047684,
+        "ms": 12.23204
+      },
+      {
+        "t": 18843.399999976158,
+        "ms": 10.46088
+      },
+      {
+        "t": 18859.200000047684,
+        "ms": 11.02724
+      },
+      {
+        "t": 18876.800000071526,
+        "ms": 11.32436
+      },
+      {
+        "t": 18895.200000047684,
+        "ms": 10.24284
+      },
+      {
+        "t": 18909.899999976158,
+        "ms": 8.76364
+      },
+      {
+        "t": 18929.800000071526,
+        "ms": 11.27148
+      },
+      {
+        "t": 18946.5,
+        "ms": 11.5248
+      },
+      {
+        "t": 18962.899999976158,
+        "ms": 12.14827
+      },
+      {
+        "t": 18980.800000071526,
+        "ms": 11.09764
+      },
+      {
+        "t": 18998.700000047684,
+        "ms": 10.38808
+      },
+      {
+        "t": 19017.5,
+        "ms": 13.57886
+      },
+      {
+        "t": 19035,
+        "ms": 10.85644
+      },
+      {
+        "t": 19054.600000023842,
+        "ms": 10.49344
+      },
+      {
+        "t": 19075.700000047684,
+        "ms": 11.40436
+      },
+      {
+        "t": 19091.899999976158,
+        "ms": 9.48212
+      },
+      {
+        "t": 19109.700000047684,
+        "ms": 10.19204
+      },
+      {
+        "t": 19128.5,
+        "ms": 11.26944
+      },
+      {
+        "t": 19145,
+        "ms": 11.4714
+      },
+      {
+        "t": 19165.600000023842,
+        "ms": 8.65196
+      },
+      {
+        "t": 19180.5,
+        "ms": 9.5898
+      },
+      {
+        "t": 19201.5,
+        "ms": 11.80443
+      },
+      {
+        "t": 19217,
+        "ms": 11.00892
+      },
+      {
+        "t": 19233.600000023842,
+        "ms": 10.63592
+      },
+      {
+        "t": 19254.300000071526,
+        "ms": 12.20768
+      },
+      {
+        "t": 19270.100000023842,
+        "ms": 11.21628
+      },
+      {
+        "t": 19287.700000047684,
+        "ms": 11.01568
+      },
+      {
+        "t": 19306.399999976158,
+        "ms": 10.90104
+      },
+      {
+        "t": 19324.200000047684,
+        "ms": 9.31124
+      },
+      {
+        "t": 19341.5,
+        "ms": 10.21868
+      },
+      {
+        "t": 19360.200000047684,
+        "ms": 9.96528
+      },
+      {
+        "t": 19376.100000023842,
+        "ms": 11.63228
+      },
+      {
+        "t": 19393.899999976158,
+        "ms": 12.51938
+      },
+      {
+        "t": 19411.700000047684,
+        "ms": 11.49872
+      },
+      {
+        "t": 19430.600000023842,
+        "ms": 11.16756
+      },
+      {
+        "t": 19450.300000071526,
+        "ms": 10.16505
+      },
+      {
+        "t": 19474.700000047684,
+        "ms": 10.5126
+      },
+      {
+        "t": 19490.700000047684,
+        "ms": 9.74376
+      },
+      {
+        "t": 19508.800000071526,
+        "ms": 10.20932
+      },
+      {
+        "t": 19526.100000023842,
+        "ms": 9.97324
+      },
+      {
+        "t": 19543.200000047684,
+        "ms": 10.93764
+      },
+      {
+        "t": 19560.300000071526,
+        "ms": 10.47256
+      },
+      {
+        "t": 19577.600000023842,
+        "ms": 10.1458
+      },
+      {
+        "t": 19598.800000071526,
+        "ms": 9.85144
+      },
+      {
+        "t": 19614.800000071526,
+        "ms": 9.52844
+      },
+      {
+        "t": 19633.700000047684,
+        "ms": 9.08928
+      },
+      {
+        "t": 19650.399999976158,
+        "ms": 10.92624
+      },
+      {
+        "t": 19670.399999976158,
+        "ms": 10.80536
+      },
+      {
+        "t": 19687.399999976158,
+        "ms": 10.28804
+      },
+      {
+        "t": 19703.899999976158,
+        "ms": 12.09941
+      },
+      {
+        "t": 19721.700000047684,
+        "ms": 9.94956
+      },
+      {
+        "t": 19743.5,
+        "ms": 9.95648
+      },
+      {
+        "t": 19761,
+        "ms": 12.19635
+      },
+      {
+        "t": 19778.5,
+        "ms": 9.89124
+      },
+      {
+        "t": 19794.200000047684,
+        "ms": 7.81404
+      },
+      {
+        "t": 19814.200000047684,
+        "ms": 7.88124
+      },
+      {
+        "t": 19829,
+        "ms": 8.75136
+      },
+      {
+        "t": 19846.600000023842,
+        "ms": 10.35496
+      },
+      {
+        "t": 19866,
+        "ms": 10.39132
+      },
+      {
+        "t": 19880.899999976158,
+        "ms": 9.00564
+      },
+      {
+        "t": 19896.899999976158,
+        "ms": 10.09848
+      },
+      {
+        "t": 19914.399999976158,
+        "ms": 9.074
+      },
+      {
+        "t": 19930.100000023842,
+        "ms": 8.60056
+      },
+      {
+        "t": 19947.700000047684,
+        "ms": 10.3588
+      },
+      {
+        "t": 19963.300000071526,
+        "ms": 10.82132
+      },
+      {
+        "t": 19978.899999976158,
+        "ms": 8.71132
+      },
+      {
+        "t": 19996.100000023842,
+        "ms": 10.93292
+      },
+      {
+        "t": 20014.600000023842,
+        "ms": 10.06416
+      },
+      {
+        "t": 20032.700000047684,
+        "ms": 10.82908
+      },
+      {
+        "t": 20052,
+        "ms": 9.45072
+      },
+      {
+        "t": 20066.800000071526,
+        "ms": 10.16344
+      },
+      {
+        "t": 20084.300000071526,
+        "ms": 14.45062
+      },
+      {
+        "t": 20101.800000071526,
+        "ms": 9.17556
+      },
+      {
+        "t": 20118.100000023842,
+        "ms": 8.47052
+      },
+      {
+        "t": 20132.800000071526,
+        "ms": 10.88525
+      },
+      {
+        "t": 20155.5,
+        "ms": 9.55772
+      },
+      {
+        "t": 20171,
+        "ms": 12.27342
+      },
+      {
+        "t": 20186.300000071526,
+        "ms": 9.4502
+      },
+      {
+        "t": 20204.100000023842,
+        "ms": 9.79472
+      },
+      {
+        "t": 20217.899999976158,
+        "ms": 8.64044
+      },
+      {
+        "t": 20237.600000023842,
+        "ms": 16.38357
+      },
+      {
+        "t": 20254,
+        "ms": 9.97268
+      },
+      {
+        "t": 20270.899999976158,
+        "ms": 9.66004
+      },
+      {
+        "t": 20287.899999976158,
+        "ms": 7.34136
+      },
+      {
+        "t": 20309.100000023842,
+        "ms": 7.89656
+      },
+      {
+        "t": 20327.899999976158,
+        "ms": 11.11894
+      },
+      {
+        "t": 20342.5,
+        "ms": 9.42968
+      },
+      {
+        "t": 20356.800000071526,
+        "ms": 8.72996
+      },
+      {
+        "t": 20374.300000071526,
+        "ms": 8.25688
+      },
+      {
+        "t": 20390.700000047684,
+        "ms": 9.48712
+      },
+      {
+        "t": 20407.200000047684,
+        "ms": 9.3098
+      },
+      {
+        "t": 20424.300000071526,
+        "ms": 11.69093
+      },
+      {
+        "t": 20441.600000023842,
+        "ms": 9.85612
+      },
+      {
+        "t": 20457.200000047684,
+        "ms": 9.29516
+      },
+      {
+        "t": 20478.5,
+        "ms": 9.4302
+      },
+      {
+        "t": 20493.200000047684,
+        "ms": 9.32856
+      },
+      {
+        "t": 20509.700000047684,
+        "ms": 10.1836
+      },
+      {
+        "t": 20529.200000047684,
+        "ms": 9.51576
+      },
+      {
+        "t": 20544.200000047684,
+        "ms": 9.16448
+      },
+      {
+        "t": 20565.300000071526,
+        "ms": 9.35952
+      },
+      {
+        "t": 20580.899999976158,
+        "ms": 10.57256
+      },
+      {
+        "t": 20597.300000071526,
+        "ms": 9.23928
+      },
+      {
+        "t": 20616.100000023842,
+        "ms": 9.99148
+      },
+      {
+        "t": 20635.200000047684,
+        "ms": 7.10172
+      },
+      {
+        "t": 20654.200000047684,
+        "ms": 8.86516
+      },
+      {
+        "t": 20668.800000071526,
+        "ms": 7.64516
+      },
+      {
+        "t": 20684.700000047684,
+        "ms": 7.51124
+      },
+      {
+        "t": 20701.100000023842,
+        "ms": 8.33368
+      },
+      {
+        "t": 20717.399999976158,
+        "ms": 8.08816
+      },
+      {
+        "t": 20730.600000023842,
+        "ms": 9.21816
+      },
+      {
+        "t": 20746.600000023842,
+        "ms": 7.188
+      },
+      {
+        "t": 20759.600000023842,
+        "ms": 6.13768
+      },
+      {
+        "t": 20775.5,
+        "ms": 8.81112
+      },
+      {
+        "t": 20789.700000047684,
+        "ms": 8.80272
+      },
+      {
+        "t": 20807.800000071526,
+        "ms": 7.43124
+      },
+      {
+        "t": 20826.300000071526,
+        "ms": 8.44128
+      },
+      {
+        "t": 20841.300000071526,
+        "ms": 18.61614
+      },
+      {
+        "t": 20859.5,
+        "ms": 15.31606
+      },
+      {
+        "t": 20874.5,
+        "ms": 17.5326
+      },
+      {
+        "t": 20893.200000047684,
+        "ms": 9.4898
+      },
+      {
+        "t": 20909,
+        "ms": 9.4522
+      },
+      {
+        "t": 20926.200000047684,
+        "ms": 8.44637
+      },
+      {
+        "t": 20941.300000071526,
+        "ms": 6.35924
+      },
+      {
+        "t": 20958.5,
+        "ms": 16.61925
+      },
+      {
+        "t": 20974.100000023842,
+        "ms": 21.53097
+      },
+      {
+        "t": 20991.5,
+        "ms": 18.49046
+      },
+      {
+        "t": 21012.100000023842,
+        "ms": 8.22772
+      },
+      {
+        "t": 21033.399999976158,
+        "ms": 8.28764
+      },
+      {
+        "t": 21040.5,
+        "ms": 9.82824
+      },
+      {
+        "t": 21057.800000071526,
+        "ms": 9.25448
+      },
+      {
+        "t": 21073.600000023842,
+        "ms": 9.59248
+      },
+      {
+        "t": 21089.800000071526,
+        "ms": 8.6064
+      },
+      {
+        "t": 21107,
+        "ms": 7.95996
+      },
+      {
+        "t": 21124.5,
+        "ms": 10.07188
+      },
+      {
+        "t": 21139.600000023842,
+        "ms": 9.08704
+      },
+      {
+        "t": 21156.700000047684,
+        "ms": 9.03728
+      },
+      {
+        "t": 21177.300000071526,
+        "ms": 9.12616
+      },
+      {
+        "t": 21189.200000047684,
+        "ms": 7.83924
+      },
+      {
+        "t": 21207.600000023842,
+        "ms": 9.01468
+      },
+      {
+        "t": 21223.600000023842,
+        "ms": 7.9472
+      },
+      {
+        "t": 21240.200000047684,
+        "ms": 7.8348
+      },
+      {
+        "t": 21258.5,
+        "ms": 8.26667
+      },
+      {
+        "t": 21275.100000023842,
+        "ms": 17.66648
+      },
+      {
+        "t": 21289.700000047684,
+        "ms": 17.68519
+      },
+      {
+        "t": 21308.800000071526,
+        "ms": 9.68984
+      },
+      {
+        "t": 21325.600000023842,
+        "ms": 7.92448
+      },
+      {
+        "t": 21342.300000071526,
+        "ms": 9.35521
+      },
+      {
+        "t": 21359.800000071526,
+        "ms": 8.06708
+      },
+      {
+        "t": 21375.800000071526,
+        "ms": 17.93197
+      },
+      {
+        "t": 21391.300000071526,
+        "ms": 17.13594
+      },
+      {
+        "t": 21408.700000047684,
+        "ms": 8.70984
+      },
+      {
+        "t": 21427.399999976158,
+        "ms": 9.0068
+      },
+      {
+        "t": 21444.100000023842,
+        "ms": 9.0782
+      },
+      {
+        "t": 21459.600000023842,
+        "ms": 9.412
+      },
+      {
+        "t": 21476.899999976158,
+        "ms": 8.75396
+      },
+      {
+        "t": 21491.200000047684,
+        "ms": 8.93724
+      },
+      {
+        "t": 21510.100000023842,
+        "ms": 8.91324
+      },
+      {
+        "t": 21528.899999976158,
+        "ms": 9.76608
+      },
+      {
+        "t": 21540.600000023842,
+        "ms": 8.78064
+      },
+      {
+        "t": 21580.200000047684,
+        "ms": 8.84436
+      },
+      {
+        "t": 21603.899999976158,
+        "ms": 7.91176
+      },
+      {
+        "t": 21612.600000023842,
+        "ms": 9.00924
+      },
+      {
+        "t": 21627.800000071526,
+        "ms": 6.37708
+      },
+      {
+        "t": 21643.100000023842,
+        "ms": 7.25152
+      },
+      {
+        "t": 21659.899999976158,
+        "ms": 8.08616
+      },
+      {
+        "t": 21673.100000023842,
+        "ms": 7.39756
+      },
+      {
+        "t": 21690.5,
+        "ms": 8.06316
+      },
+      {
+        "t": 21714.600000023842,
+        "ms": 7.953
+      },
+      {
+        "t": 21725.700000047684,
+        "ms": 8.64491
+      },
+      {
+        "t": 21742.600000023842,
+        "ms": 23.90909
+      },
+      {
+        "t": 21758.100000023842,
+        "ms": 8.70856
+      },
+      {
+        "t": 21774.5,
+        "ms": 9.26
+      },
+      {
+        "t": 21790.700000047684,
+        "ms": 9.56416
+      },
+      {
+        "t": 21809.200000047684,
+        "ms": 7.9532
+      },
+      {
+        "t": 21825.600000023842,
+        "ms": 10.14277
+      },
+      {
+        "t": 21844.100000023842,
+        "ms": 7.75532
+      },
+      {
+        "t": 21858.700000047684,
+        "ms": 8.55579
+      },
+      {
+        "t": 21873.600000023842,
+        "ms": 7.64848
+      },
+      {
+        "t": 21890.100000023842,
+        "ms": 7.28724
+      },
+      {
+        "t": 21907.700000047684,
+        "ms": 5.94064
+      },
+      {
+        "t": 21923.600000023842,
+        "ms": 8.2232
+      },
+      {
+        "t": 21940.100000023842,
+        "ms": 11.06066
+      },
+      {
+        "t": 21964.300000071526,
+        "ms": 8.18936
+      },
+      {
+        "t": 21975.899999976158,
+        "ms": 33.0623
+      },
+      {
+        "t": 21992.600000023842,
+        "ms": 8.5382
+      },
+      {
+        "t": 22010.700000047684,
+        "ms": 8.10984
+      },
+      {
+        "t": 22024.5,
+        "ms": 8.44816
+      },
+      {
+        "t": 22055.200000047684,
+        "ms": 8.1374
+      },
+      {
+        "t": 22071.800000071526,
+        "ms": 8.06476
+      },
+      {
+        "t": 22089.399999976158,
+        "ms": 7.93788
+      },
+      {
+        "t": 22103.399999976158,
+        "ms": 10.17309
+      },
+      {
+        "t": 22119.300000071526,
+        "ms": 6.86844
+      },
+      {
+        "t": 22134.399999976158,
+        "ms": 8.0942
+      },
+      {
+        "t": 22147,
+        "ms": 7.68396
+      },
+      {
+        "t": 22162.399999976158,
+        "ms": 8.34004
+      },
+      {
+        "t": 22181.200000047684,
+        "ms": 8.0434
+      },
+      {
+        "t": 22192.100000023842,
+        "ms": 7.9808
+      },
+      {
+        "t": 22207.300000071526,
+        "ms": 8.4798
+      },
+      {
+        "t": 22254,
+        "ms": 8.22256
+      },
+      {
+        "t": 22269.800000071526,
+        "ms": 8.32448
+      },
+      {
+        "t": 22284.899999976158,
+        "ms": 8.00132
+      },
+      {
+        "t": 22298.399999976158,
+        "ms": 8.46072
+      },
+      {
+        "t": 22314.700000047684,
+        "ms": 8.88264
+      },
+      {
+        "t": 22341.100000023842,
+        "ms": 9.12616
+      },
+      {
+        "t": 22352.5,
+        "ms": 9.42972
+      },
+      {
+        "t": 22363.399999976158,
+        "ms": 9.5294
+      },
+      {
+        "t": 22381.600000023842,
+        "ms": 10.11824
+      },
+      {
+        "t": 22399,
+        "ms": 9.73864
+      },
+      {
+        "t": 22417.100000023842,
+        "ms": 9.9506
+      },
+      {
+        "t": 22433.399999976158,
+        "ms": 10.39968
+      },
+      {
+        "t": 22489.200000047684,
+        "ms": 6.4534
+      },
+      {
+        "t": 22506.700000047684,
+        "ms": 6.49056
+      },
+      {
+        "t": 22532.399999976158,
+        "ms": 6.76284
+      },
+      {
+        "t": 22549.399999976158,
+        "ms": 6.9286
+      },
+      {
+        "t": 22565.600000023842,
+        "ms": 6.77004
+      },
+      {
+        "t": 22577.399999976158,
+        "ms": 6.53584
+      },
+      {
+        "t": 22591.5,
+        "ms": 6.49372
+      },
+      {
+        "t": 22608.399999976158,
+        "ms": 6.94444
+      },
+      {
+        "t": 22624.200000047684,
+        "ms": 6.55344
+      },
+      {
+        "t": 22643.600000023842,
+        "ms": 6.64
+      },
+      {
+        "t": 22661,
+        "ms": 16.0342
+      },
+      {
+        "t": 22675.800000071526,
+        "ms": 6.62552
+      },
+      {
+        "t": 22697.100000023842,
+        "ms": 16.77723
+      },
+      {
+        "t": 22708.800000071526,
+        "ms": 7.32052
+      },
+      {
+        "t": 22726.300000071526,
+        "ms": 15.15512
+      },
+      {
+        "t": 22742,
+        "ms": 16.19504
+      },
+      {
+        "t": 22758.5,
+        "ms": 18.11076
+      },
+      {
+        "t": 22775.100000023842,
+        "ms": 7.19584
+      },
+      {
+        "t": 22793,
+        "ms": 7.05524
+      },
+      {
+        "t": 22808.399999976158,
+        "ms": 7.00388
+      },
+      {
+        "t": 22825.300000071526,
+        "ms": 7.61508
+      },
+      {
+        "t": 22843.100000023842,
+        "ms": 17.60088
+      },
+      {
+        "t": 22857.300000071526,
+        "ms": 17.35176
+      },
+      {
+        "t": 22875.700000047684,
+        "ms": 7.00532
+      },
+      {
+        "t": 22892.5,
+        "ms": 9.23484
+      },
+      {
+        "t": 22910.399999976158,
+        "ms": 18.35388
+      },
+      {
+        "t": 22925,
+        "ms": 7.08816
+      },
+      {
+        "t": 22942.200000047684,
+        "ms": 7.24828
+      },
+      {
+        "t": 22958.200000047684,
+        "ms": 13.35039
+      },
+      {
+        "t": 22974.5,
+        "ms": 6.97084
+      },
+      {
+        "t": 22993.600000023842,
+        "ms": 16.15746
+      },
+      {
+        "t": 23008.399999976158,
+        "ms": 17.95676
+      },
+      {
+        "t": 23024.899999976158,
+        "ms": 7.081
+      },
+      {
+        "t": 23042.5,
+        "ms": 7.11432
+      },
+      {
+        "t": 23059.5,
+        "ms": 17.72465
+      },
+      {
+        "t": 23075.5,
+        "ms": 17.21856
+      },
+      {
+        "t": 23090.899999976158,
+        "ms": 7.399
+      },
+      {
+        "t": 23113.600000023842,
+        "ms": 7.77836
+      },
+      {
+        "t": 23125.100000023842,
+        "ms": 7.55804
+      },
+      {
+        "t": 23142.5,
+        "ms": 7.26788
+      },
+      {
+        "t": 23157.600000023842,
+        "ms": 6.9492
+      },
+      {
+        "t": 23178.200000047684,
+        "ms": 6.94104
+      },
+      {
+        "t": 23190.800000071526,
+        "ms": 7.6558
+      },
+      {
+        "t": 23208.700000047684,
+        "ms": 6.98268
+      },
+      {
+        "t": 23228.100000023842,
+        "ms": 7.01528
+      },
+      {
+        "t": 23247.800000071526,
+        "ms": 7.1092
+      },
+      {
+        "t": 23261.200000047684,
+        "ms": 18.38584
+      },
+      {
+        "t": 23276.5,
+        "ms": 7.49392
+      },
+      {
+        "t": 23295.100000023842,
+        "ms": 13.14201
+      },
+      {
+        "t": 23308.399999976158,
+        "ms": 7.69036
+      },
+      {
+        "t": 23324.600000023842,
+        "ms": 7.40689
+      },
+      {
+        "t": 23341.300000071526,
+        "ms": 7.62628
+      },
+      {
+        "t": 23358.300000071526,
+        "ms": 8.11484
+      },
+      {
+        "t": 23374.300000071526,
+        "ms": 7.5104
+      },
+      {
+        "t": 23390.800000071526,
+        "ms": 7.77372
+      },
+      {
+        "t": 23410.399999976158,
+        "ms": 7.44204
+      },
+      {
+        "t": 23429.200000047684,
+        "ms": 9.35381
+      },
+      {
+        "t": 23444.200000047684,
+        "ms": 8.47804
+      },
+      {
+        "t": 23459.600000023842,
+        "ms": 8.3858
+      },
+      {
+        "t": 23484.899999976158,
+        "ms": 12.2532
+      },
+      {
+        "t": 23499.300000071526,
+        "ms": 8.4554
+      },
+      {
+        "t": 23526,
+        "ms": 8.52724
+      },
+      {
+        "t": 23552.700000047684,
+        "ms": 7.6988
+      },
+      {
+        "t": 23572.800000071526,
+        "ms": 7.40988
+      },
+      {
+        "t": 23591.700000047684,
+        "ms": 7.22944
+      },
+      {
+        "t": 23616.5,
+        "ms": 7.45896
+      },
+      {
+        "t": 23642.600000023842,
+        "ms": 7.1892
+      },
+      {
+        "t": 23660,
+        "ms": 7.51616
+      },
+      {
+        "t": 23674.800000071526,
+        "ms": 7.0256
+      },
+      {
+        "t": 23690.600000023842,
+        "ms": 7.04904
+      },
+      {
+        "t": 23708.100000023842,
+        "ms": 7.5262
+      },
+      {
+        "t": 23725.300000071526,
+        "ms": 6.82996
+      },
+      {
+        "t": 23743.5,
+        "ms": 8.15936
+      },
+      {
+        "t": 23761.200000047684,
+        "ms": 7.28648
+      },
+      {
+        "t": 23776.200000047684,
+        "ms": 6.99804
+      },
+      {
+        "t": 23791.5,
+        "ms": 6.80368
+      },
+      {
+        "t": 23812.100000023842,
+        "ms": 10.71496
+      }
+    ]
+  },
+  "traceTopTotal": [
+    [
+      "RunTask",
+      {
+        "count": 1604,
+        "totalMs": 20659.745000000014,
+        "maxMs": 251.733
+      }
+    ],
+    [
+      "Scheduler::RunTask",
+      {
+        "count": 548,
+        "totalMs": 6714.944000000006,
+        "maxMs": 44.376
+      }
+    ],
+    [
+      "GpuChannel::ExecuteDeferredRequest",
+      {
+        "count": 548,
+        "totalMs": 6711.537999999996,
+        "maxMs": 44.371
+      }
+    ],
+    [
+      "GPUTask",
+      {
+        "count": 548,
+        "totalMs": 6702.707999999999,
+        "maxMs": 44.362
+      }
+    ],
+    [
+      "WebGL",
+      {
+        "count": 547,
+        "totalMs": 6646.099000000002,
+        "maxMs": 43.72
+      }
+    ],
+    [
+      "CommandBuffer::Flush",
+      {
+        "count": 547,
+        "totalMs": 6644.7170000000015,
+        "maxMs": 43.716
+      }
+    ],
+    [
+      "CommandBufferStub::OnAsyncFlush",
+      {
+        "count": 547,
+        "totalMs": 6643.4010000000035,
+        "maxMs": 43.712
+      }
+    ],
+    [
+      "CommandBufferService:PutChanged",
+      {
+        "count": 547,
+        "totalMs": 6634.162000000003,
+        "maxMs": 43.699
+      }
+    ],
+    [
+      "FireAnimationFrame",
+      {
+        "count": 267,
+        "totalMs": 1769.3800000000015,
+        "maxMs": 13.387
+      }
+    ],
+    [
+      "v8.callFunction",
+      {
+        "count": 265,
+        "totalMs": 1754.2549999999985,
+        "maxMs": 13.356
+      }
+    ],
+    [
+      "FunctionCall",
+      {
+        "count": 258,
+        "totalMs": 1711.2679999999998,
+        "maxMs": 13.284
+      }
+    ],
+    [
+      "CpuProfiler::StartProfiling",
+      {
+        "count": 1,
+        "totalMs": 251.201,
+        "maxMs": 251.201
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL",
+      {
+        "count": 34,
+        "totalMs": 8.497,
+        "maxMs": 1.89
+      }
+    ],
+    [
+      "MinorGC",
+      {
+        "count": 5,
+        "totalMs": 6.427,
+        "maxMs": 3.074
+      }
+    ],
+    [
+      "V8.GCScavenger",
+      {
+        "count": 5,
+        "totalMs": 6.114000000000001,
+        "maxMs": 2.992
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER",
+      {
+        "count": 5,
+        "totalMs": 6.003,
+        "maxMs": 2.966
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER_SCAVENGE",
+      {
+        "count": 5,
+        "totalMs": 5.9079999999999995,
+        "maxMs": 2.945
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE",
+      {
+        "count": 5,
+        "totalMs": 3.286,
+        "maxMs": 2.122
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER_SCAVENGE_PARALLEL",
+      {
+        "count": 11,
+        "totalMs": 1.8090000000000004,
+        "maxMs": 0.559
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER_SCAVENGE_WEAK_GLOBAL_HANDLES_IDENTIFY",
+      {
+        "count": 5,
+        "totalMs": 0.527,
+        "maxMs": 0.132
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER_SCAVENGE_WEAK_GLOBAL_HANDLES_PROCESS",
+      {
+        "count": 5,
+        "totalMs": 0.499,
+        "maxMs": 0.221
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER_SCAVENGE_FINALIZE",
+      {
+        "count": 5,
+        "totalMs": 0.41800000000000004,
+        "maxMs": 0.114
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER_TRACED_HANDLES_COMPUTE_WEAKNESS_PARALLEL",
+      {
+        "count": 5,
+        "totalMs": 0.313,
+        "maxMs": 0.092
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER_TRACED_HANDLES_RESET_PARALLEL",
+      {
+        "count": 5,
+        "totalMs": 0.29500000000000004,
+        "maxMs": 0.137
+      }
+    ],
+    [
+      "V8.GC_HEAP_ENSURE_SWEEPING_COMPLETED",
+      {
+        "count": 16,
+        "totalMs": 0.22500000000000003,
+        "maxMs": 0.036
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER_FREE_REMEMBERED_SET",
+      {
+        "count": 5,
+        "totalMs": 0.194,
+        "maxMs": 0.097
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER_SCAVENGE_ROOTS",
+      {
+        "count": 5,
+        "totalMs": 0.176,
+        "maxMs": 0.059
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER_SCAVENGE_COLLECT_OLD_TO_NEW_PAGES",
+      {
+        "count": 5,
+        "totalMs": 0.122,
+        "maxMs": 0.027
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER_BACKGROUND_TRACED_HANDLES_COMPUTE_WEAKNESS_PARALLEL",
+      {
+        "count": 3,
+        "totalMs": 0.10200000000000001,
+        "maxMs": 0.04
+      }
+    ],
+    [
+      "V8.GC_TIME_TO_SAFEPOINT",
+      {
+        "count": 9,
+        "totalMs": 0.08,
+        "maxMs": 0.043
+      }
+    ],
+    [
+      "V8.GC_HEAP_EXTERNAL_EPILOGUE",
+      {
+        "count": 5,
+        "totalMs": 0.079,
+        "maxMs": 0.025
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER_SCAVENGE_RESTORE_AND_QUARANTINE_PINNED",
+      {
+        "count": 5,
+        "totalMs": 0.07400000000000001,
+        "maxMs": 0.02
+      }
+    ],
+    [
+      "V8.GC_HEAP_EXTERNAL_PROLOGUE",
+      {
+        "count": 5,
+        "totalMs": 0.047,
+        "maxMs": 0.023
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER_BACKGROUND_TRACED_HANDLES_RESET_PARALLEL",
+      {
+        "count": 2,
+        "totalMs": 0.043,
+        "maxMs": 0.027
+      }
+    ],
+    [
+      "V8.GC_HEAP_EPILOGUE",
+      {
+        "count": 5,
+        "totalMs": 0.03,
+        "maxMs": 0.007
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER_SWEEP_ARRAY_BUFFERS",
+      {
+        "count": 2,
+        "totalMs": 0.023,
+        "maxMs": 0.014
+      }
+    ],
+    [
+      "V8.GC_HEAP_EPILOGUE_SAFEPOINT",
+      {
+        "count": 5,
+        "totalMs": 0.023,
+        "maxMs": 0.007
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER_COMPLETE_SWEEP_ARRAY_BUFFERS",
+      {
+        "count": 2,
+        "totalMs": 0.022,
+        "maxMs": 0.011
+      }
+    ],
+    [
+      "V8.GC_MINOR_MS_BACKGROUND_SWEEPING",
+      {
+        "count": 2,
+        "totalMs": 0.015,
+        "maxMs": 0.009
+      }
+    ],
+    [
+      "V8.GC_BACKGROUND_YOUNG_ARRAY_BUFFER_SWEEP",
+      {
+        "count": 2,
+        "totalMs": 0.011,
+        "maxMs": 0.006
+      }
+    ]
+  ],
+  "traceTopMax": [
+    [
+      "RunTask",
+      {
+        "count": 1604,
+        "totalMs": 20659.745000000014,
+        "maxMs": 251.733
+      }
+    ],
+    [
+      "CpuProfiler::StartProfiling",
+      {
+        "count": 1,
+        "totalMs": 251.201,
+        "maxMs": 251.201
+      }
+    ],
+    [
+      "Scheduler::RunTask",
+      {
+        "count": 548,
+        "totalMs": 6714.944000000006,
+        "maxMs": 44.376
+      }
+    ],
+    [
+      "GpuChannel::ExecuteDeferredRequest",
+      {
+        "count": 548,
+        "totalMs": 6711.537999999996,
+        "maxMs": 44.371
+      }
+    ],
+    [
+      "GPUTask",
+      {
+        "count": 548,
+        "totalMs": 6702.707999999999,
+        "maxMs": 44.362
+      }
+    ],
+    [
+      "WebGL",
+      {
+        "count": 547,
+        "totalMs": 6646.099000000002,
+        "maxMs": 43.72
+      }
+    ],
+    [
+      "CommandBuffer::Flush",
+      {
+        "count": 547,
+        "totalMs": 6644.7170000000015,
+        "maxMs": 43.716
+      }
+    ],
+    [
+      "CommandBufferStub::OnAsyncFlush",
+      {
+        "count": 547,
+        "totalMs": 6643.4010000000035,
+        "maxMs": 43.712
+      }
+    ],
+    [
+      "CommandBufferService:PutChanged",
+      {
+        "count": 547,
+        "totalMs": 6634.162000000003,
+        "maxMs": 43.699
+      }
+    ],
+    [
+      "FireAnimationFrame",
+      {
+        "count": 267,
+        "totalMs": 1769.3800000000015,
+        "maxMs": 13.387
+      }
+    ],
+    [
+      "v8.callFunction",
+      {
+        "count": 265,
+        "totalMs": 1754.2549999999985,
+        "maxMs": 13.356
+      }
+    ],
+    [
+      "FunctionCall",
+      {
+        "count": 258,
+        "totalMs": 1711.2679999999998,
+        "maxMs": 13.284
+      }
+    ],
+    [
+      "MinorGC",
+      {
+        "count": 5,
+        "totalMs": 6.427,
+        "maxMs": 3.074
+      }
+    ],
+    [
+      "V8.GCScavenger",
+      {
+        "count": 5,
+        "totalMs": 6.114000000000001,
+        "maxMs": 2.992
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER",
+      {
+        "count": 5,
+        "totalMs": 6.003,
+        "maxMs": 2.966
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER_SCAVENGE",
+      {
+        "count": 5,
+        "totalMs": 5.9079999999999995,
+        "maxMs": 2.945
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE",
+      {
+        "count": 5,
+        "totalMs": 3.286,
+        "maxMs": 2.122
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL",
+      {
+        "count": 34,
+        "totalMs": 8.497,
+        "maxMs": 1.89
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER_SCAVENGE_PARALLEL",
+      {
+        "count": 11,
+        "totalMs": 1.8090000000000004,
+        "maxMs": 0.559
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER_SCAVENGE_WEAK_GLOBAL_HANDLES_PROCESS",
+      {
+        "count": 5,
+        "totalMs": 0.499,
+        "maxMs": 0.221
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER_TRACED_HANDLES_RESET_PARALLEL",
+      {
+        "count": 5,
+        "totalMs": 0.29500000000000004,
+        "maxMs": 0.137
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER_SCAVENGE_WEAK_GLOBAL_HANDLES_IDENTIFY",
+      {
+        "count": 5,
+        "totalMs": 0.527,
+        "maxMs": 0.132
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER_SCAVENGE_FINALIZE",
+      {
+        "count": 5,
+        "totalMs": 0.41800000000000004,
+        "maxMs": 0.114
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER_FREE_REMEMBERED_SET",
+      {
+        "count": 5,
+        "totalMs": 0.194,
+        "maxMs": 0.097
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER_TRACED_HANDLES_COMPUTE_WEAKNESS_PARALLEL",
+      {
+        "count": 5,
+        "totalMs": 0.313,
+        "maxMs": 0.092
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER_SCAVENGE_ROOTS",
+      {
+        "count": 5,
+        "totalMs": 0.176,
+        "maxMs": 0.059
+      }
+    ],
+    [
+      "V8.GC_TIME_TO_SAFEPOINT",
+      {
+        "count": 9,
+        "totalMs": 0.08,
+        "maxMs": 0.043
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER_BACKGROUND_TRACED_HANDLES_COMPUTE_WEAKNESS_PARALLEL",
+      {
+        "count": 3,
+        "totalMs": 0.10200000000000001,
+        "maxMs": 0.04
+      }
+    ],
+    [
+      "V8.GC_HEAP_ENSURE_SWEEPING_COMPLETED",
+      {
+        "count": 16,
+        "totalMs": 0.22500000000000003,
+        "maxMs": 0.036
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER_SCAVENGE_COLLECT_OLD_TO_NEW_PAGES",
+      {
+        "count": 5,
+        "totalMs": 0.122,
+        "maxMs": 0.027
+      }
+    ]
+  ],
+  "gcEvents": [
+    {
+      "name": "MinorGC",
+      "cat": "devtools.timeline,v8",
+      "ts": 571588842321,
+      "dur": 3074,
+      "pid": 30924,
+      "tid": 35932
+    },
+    {
+      "name": "V8.GCScavenger",
+      "cat": "v8",
+      "ts": 571588842331,
+      "dur": 2992,
+      "pid": 30924,
+      "tid": 35932
+    },
+    {
+      "name": "V8.GC_SCAVENGER",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571588842353,
+      "dur": 2966,
+      "pid": 30924,
+      "tid": 35932
+    },
+    {
+      "name": "V8.GC_SCAVENGER_SCAVENGE",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571588842361,
+      "dur": 2945,
+      "pid": 30924,
+      "tid": 35932
+    },
+    {
+      "name": "V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571588842674,
+      "dur": 2122,
+      "pid": 30924,
+      "tid": 35932
+    },
+    {
+      "name": "V8.GC_SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571588842765,
+      "dur": 1890,
+      "pid": 30924,
+      "tid": 24624
+    },
+    {
+      "name": "V8.GC_SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571588842779,
+      "dur": 1681,
+      "pid": 30924,
+      "tid": 37096
+    },
+    {
+      "name": "MinorGC",
+      "cat": "devtools.timeline,v8",
+      "ts": 571592260617,
+      "dur": 975,
+      "pid": 30924,
+      "tid": 35932
+    },
+    {
+      "name": "V8.GCScavenger",
+      "cat": "v8",
+      "ts": 571592260627,
+      "dur": 916,
+      "pid": 30924,
+      "tid": 35932
+    },
+    {
+      "name": "V8.GC_SCAVENGER",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571592260659,
+      "dur": 881,
+      "pid": 30924,
+      "tid": 35932
+    },
+    {
+      "name": "V8.GC_SCAVENGER_SCAVENGE",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571592260668,
+      "dur": 860,
+      "pid": 30924,
+      "tid": 35932
+    },
+    {
+      "name": "MinorGC",
+      "cat": "devtools.timeline,v8",
+      "ts": 571590496237,
+      "dur": 839,
+      "pid": 30924,
+      "tid": 35932
+    },
+    {
+      "name": "MinorGC",
+      "cat": "devtools.timeline,v8",
+      "ts": 571596841481,
+      "dur": 805,
+      "pid": 30924,
+      "tid": 35932
+    },
+    {
+      "name": "V8.GCScavenger",
+      "cat": "v8",
+      "ts": 571590496244,
+      "dur": 777,
+      "pid": 30924,
+      "tid": 35932
+    },
+    {
+      "name": "V8.GC_SCAVENGER",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571590496265,
+      "dur": 753,
+      "pid": 30924,
+      "tid": 35932
+    },
+    {
+      "name": "V8.GCScavenger",
+      "cat": "v8",
+      "ts": 571596841488,
+      "dur": 748,
+      "pid": 30924,
+      "tid": 35932
+    },
+    {
+      "name": "V8.GC_SCAVENGER_SCAVENGE",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571590496271,
+      "dur": 734,
+      "pid": 30924,
+      "tid": 35932
+    },
+    {
+      "name": "MinorGC",
+      "cat": "devtools.timeline,v8",
+      "ts": 571594311325,
+      "dur": 734,
+      "pid": 30924,
+      "tid": 35932
+    },
+    {
+      "name": "V8.GC_SCAVENGER",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571596841499,
+      "dur": 734,
+      "pid": 30924,
+      "tid": 35932
+    },
+    {
+      "name": "V8.GC_SCAVENGER_SCAVENGE",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571596841510,
+      "dur": 714,
+      "pid": 30924,
+      "tid": 35932
+    },
+    {
+      "name": "V8.GCScavenger",
+      "cat": "v8",
+      "ts": 571594311331,
+      "dur": 681,
+      "pid": 30924,
+      "tid": 35932
+    },
+    {
+      "name": "V8.GC_SCAVENGER",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571594311339,
+      "dur": 669,
+      "pid": 30924,
+      "tid": 35932
+    },
+    {
+      "name": "V8.GC_SCAVENGER_SCAVENGE",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571594311345,
+      "dur": 655,
+      "pid": 30924,
+      "tid": 35932
+    },
+    {
+      "name": "V8.GC_SCAVENGER_SCAVENGE_PARALLEL",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571588842770,
+      "dur": 559,
+      "pid": 30924,
+      "tid": 35932
+    },
+    {
+      "name": "V8.GC_SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571588842827,
+      "dur": 502,
+      "pid": 30924,
+      "tid": 34852
+    },
+    {
+      "name": "V8.GC_SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571588842901,
+      "dur": 427,
+      "pid": 30924,
+      "tid": 33808
+    },
+    {
+      "name": "V8.GC_SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571588842782,
+      "dur": 408,
+      "pid": 30924,
+      "tid": 3248
+    },
+    {
+      "name": "V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571590496437,
+      "dur": 333,
+      "pid": 30924,
+      "tid": 35932
+    },
+    {
+      "name": "V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571592260957,
+      "dur": 325,
+      "pid": 30924,
+      "tid": 35932
+    },
+    {
+      "name": "V8.GC_SCAVENGER_SCAVENGE_PARALLEL",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571588844188,
+      "dur": 276,
+      "pid": 30924,
+      "tid": 35932
+    }
+  ],
+  "cpuTopSelfMs": [
+    [
+      "(idle) @ :0",
+      6554.101000000005
+    ],
+    [
+      "(program) @ :0",
+      1391.341000000001
+    ],
+    [
+      "updateMatrixWorld @ three.module.js:7720",
+      384.56100000000026
+    ],
+    [
+      "projectObject @ three.module.js:29679",
+      356.54999999999967
+    ],
+    [
+      "multiplyMatrices @ three.module.js:6224",
+      125.162
+    ],
+    [
+      "WebGLRenderer.renderBufferDirect @ three.module.js:29173",
+      109.68600000000004
+    ],
+    [
+      "bindVertexArray @ :0",
+      97.41199999999999
+    ],
+    [
+      "setValue @ three.module.js:19190",
+      90.483
+    ],
+    [
+      "setValueV3f @ three.module.js:18400",
+      78.768
+    ],
+    [
+      "setProgram @ three.module.js:30131",
+      76.77099999999999
+    ],
+    [
+      "uniform3f @ :0",
+      73.572
+    ],
+    [
+      "refreshFogUniforms @ three.module.js:27520",
+      46.02900000000001
+    ],
+    [
+      "update @ three.module.js:18062",
+      44.53
+    ],
+    [
+      "markUniformsLightsNeedsUpdate @ three.module.js:30506",
+      43.665
+    ],
+    [
+      "setValueV1f @ three.module.js:18359",
+      40.29500000000001
+    ],
+    [
+      "refreshUniformsCommon @ three.module.js:27617",
+      39.26500000000001
+    ],
+    [
+      "upload @ three.module.js:19316",
+      33.864999999999995
+    ],
+    [
+      "copyArray @ three.module.js:18319",
+      33.666
+    ],
+    [
+      "drawElements @ :0",
+      33.012
+    ],
+    [
+      "renderObjects @ three.module.js:29931",
+      27.150000000000002
+    ],
+    [
+      "render @ after-dark.js:618",
+      26.669999999999998
+    ],
+    [
+      "uniformMatrix4fv @ :0",
+      24.098
+    ],
+    [
+      "needsUpdate @ three.module.js:15223",
+      23.022000000000002
+    ],
+    [
+      "setValue @ three.module.js:19300",
+      20.461
+    ],
+    [
+      "getBindingState @ three.module.js:15156",
+      20.211000000000002
+    ],
+    [
+      "arraysEqual @ three.module.js:18305",
+      18.584
+    ],
+    [
+      "update @ three.module.js:13683",
+      18.339000000000002
+    ],
+    [
+      "setup @ three.module.js:15073",
+      18.199999999999996
+    ],
+    [
+      "getProgram @ three.module.js:29985",
+      17.738000000000003
+    ],
+    [
+      "bufferSubData @ :0",
+      16.016
+    ],
+    [
+      "uniformMatrix3fv @ :0",
+      15.725000000000001
+    ],
+    [
+      "setTexture2D @ three.module.js:24454",
+      14.968
+    ],
+    [
+      "getParameters @ three.module.js:20598",
+      14.764999999999999
+    ],
+    [
+      "LinearToSRGB @ three.module.js:1698",
+      14.469999999999999
+    ],
+    [
+      "setValueM4 @ three.module.js:18525",
+      14.149
+    ]
+  ]
+}

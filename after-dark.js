@@ -9,6 +9,10 @@ export function createAfterDark({ scene, renderer, camera, world, chase, state, 
   const startedAt = performance.now();
   const mobile = matchMedia('(pointer: coarse)').matches;
   const settingKey = 'chase-after-dark-graphics';
+  const gl = renderer.getContext();
+  const gpuTimer = new URLSearchParams(location.search).has('gpu-timing') ? gl.getExtension('EXT_disjoint_timer_query_webgl2') : null;
+  const pendingGpuQueries = [];
+  const gpuSamples = [];
   const presets = {
     Low: { pixel: 0.6, bloom: false, shadows: false, rain: 0.4, detail: 0, distance: 110 },
     Medium: { pixel: 0.65, bloom: false, shadows: false, rain: 0.65, detail: 1, distance: 150 },
@@ -612,7 +616,24 @@ export function createAfterDark({ scene, renderer, camera, world, chase, state, 
     }
   }
   function render() {
+    let query = null;
+    if (gpuTimer && pendingGpuQueries.length < 8) {
+      query = gl.createQuery();
+      gl.beginQuery(gpuTimer.TIME_ELAPSED_EXT, query);
+    }
     if (presets[preset].bloom && composer) composer.render(); else renderer.render(scene, camera);
+    if (query) {
+      gl.endQuery(gpuTimer.TIME_ELAPSED_EXT);
+      pendingGpuQueries.push({ query, t: performance.now() });
+    }
+    while (pendingGpuQueries.length && gl.getQueryParameter(pendingGpuQueries[0].query, gl.QUERY_RESULT_AVAILABLE)) {
+      const item = pendingGpuQueries.shift();
+      if (!gl.getParameter(gpuTimer.GPU_DISJOINT_EXT)) {
+        gpuSamples.push({ t: item.t, ms: gl.getQueryParameter(item.query, gl.QUERY_RESULT) / 1e6 });
+        if (gpuSamples.length > 3600) gpuSamples.shift();
+      }
+      gl.deleteQuery(item.query);
+    }
   }
   // Most of the added city and midway never move. Keep their world matrices
   // cached while leaving the rides and smoke free to animate normally.
@@ -625,5 +646,5 @@ export function createAfterDark({ scene, renderer, camera, world, chase, state, 
     object.matrixAutoUpdate = false;
     object.matrixWorldAutoUpdate = false;
   });
-  return { update, render, nearestAttraction, togglePhoto, setPhotoCamera, capture, beginIntro, get introActive() { return introTime > 0; }, get photoMode() { return photoMode; }, get preset() { return preset; } };
+  return { update, render, gpuTiming: () => ({ supported: !!gpuTimer, samples: gpuSamples.slice() }), nearestAttraction, togglePhoto, setPhotoCamera, capture, beginIntro, get introActive() { return introTime > 0; }, get photoMode() { return photoMode; }, get preset() { return preset; } };
 }

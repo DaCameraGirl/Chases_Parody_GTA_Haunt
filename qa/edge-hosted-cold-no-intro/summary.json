@@ -1,0 +1,2057 @@
+{
+  "seconds": 60,
+  "browser": "edge",
+  "baseUrl": "https://dacameragirl.github.io/Chases_Parody_GTA_Haunt_After_Dark_Preview/",
+  "intro": false,
+  "renderer": {
+    "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001506) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "timerQuery": true
+  },
+  "controlsReadyMs": 10167,
+  "markNow": 10910.299999952316,
+  "traceMarkFound": true,
+  "frameCount": 4095,
+  "topFrames": [
+    {
+      "t": 10897.5,
+      "ms": 233.39999999999964,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 212.332,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "CpuProfiler::StartProfiling",
+          "ms": 211.58,
+          "category": "v8"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.863,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.807,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.718,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.707,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.705,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.659,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.649,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.649,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.641,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.628,
+          "category": "disabled-by-default-devtools.timeline"
+        }
+      ]
+    },
+    {
+      "t": 84652.6,
+      "ms": 166.60000000000582,
+      "events": []
+    },
+    {
+      "t": 64868.6,
+      "ms": 134,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 131.311,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 131.3,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 131.295,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 131.267,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "WebGL",
+          "ms": 131.228,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "ms": 131.224,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "CommandBufferStub::OnAsyncFlush",
+          "ms": 131.223,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBufferService:PutChanged",
+          "ms": 131.206,
+          "category": "gpu"
+        },
+        {
+          "name": "RunTask",
+          "ms": 17.852,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 17.801,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.929,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.889,
+          "category": "disabled-by-default-devtools.timeline"
+        }
+      ]
+    },
+    {
+      "t": 77035.8,
+      "ms": 117,
+      "events": []
+    },
+    {
+      "t": 74685.9,
+      "ms": 115.89999999999418,
+      "events": []
+    },
+    {
+      "t": 76852.2,
+      "ms": 115.39999999999418,
+      "events": []
+    },
+    {
+      "t": 78019.3,
+      "ms": 100.40000000000873,
+      "events": []
+    },
+    {
+      "t": 90636.9,
+      "ms": 100.39999999999418,
+      "events": []
+    },
+    {
+      "t": 77135.5,
+      "ms": 99.69999999999709,
+      "events": []
+    },
+    {
+      "t": 80052.4,
+      "ms": 99.5,
+      "events": []
+    },
+    {
+      "t": 89820,
+      "ms": 83.60000000000582,
+      "events": []
+    },
+    {
+      "t": 89319.9,
+      "ms": 83.5,
+      "events": []
+    },
+    {
+      "t": 11014.1,
+      "ms": 83.39999999999964,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 94.444,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 94.43,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 94.426,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 94.401,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "WebGL",
+          "ms": 92.288,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "ms": 92.287,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "CommandBufferStub::OnAsyncFlush",
+          "ms": 92.285,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBufferService:PutChanged",
+          "ms": 92.272,
+          "category": "gpu"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.749,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.707,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.69,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "RunTask",
+          "ms": 16.607,
+          "category": "disabled-by-default-devtools.timeline"
+        }
+      ]
+    },
+    {
+      "t": 78919,
+      "ms": 83.39999999999418,
+      "events": []
+    },
+    {
+      "t": 77218.8,
+      "ms": 83.30000000000291,
+      "events": []
+    },
+    {
+      "t": 81685.8,
+      "ms": 83.30000000000291,
+      "events": []
+    },
+    {
+      "t": 90953.7,
+      "ms": 83.30000000000291,
+      "events": []
+    },
+    {
+      "t": 89586.4,
+      "ms": 83.29999999998836,
+      "events": []
+    },
+    {
+      "t": 90036.6,
+      "ms": 83.10000000000582,
+      "events": []
+    },
+    {
+      "t": 64936.3,
+      "ms": 67.70000000000437,
+      "events": [
+        {
+          "name": "RunTask",
+          "ms": 52.835,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 52.82,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 52.816,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 52.797,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "WebGL",
+          "ms": 52.766,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "ms": 52.763,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "CommandBufferStub::OnAsyncFlush",
+          "ms": 52.76,
+          "category": "gpu"
+        },
+        {
+          "name": "CommandBufferService:PutChanged",
+          "ms": 52.743,
+          "category": "gpu"
+        },
+        {
+          "name": "RunTask",
+          "ms": 23.663,
+          "category": "disabled-by-default-devtools.timeline"
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "ms": 23.643,
+          "category": "gpu,toplevel.flow"
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "ms": 23.638,
+          "category": "gpu"
+        },
+        {
+          "name": "GPUTask",
+          "ms": 23.61,
+          "category": "disabled-by-default-devtools.timeline"
+        }
+      ]
+    },
+    {
+      "t": 76452.7,
+      "ms": 67.39999999999418,
+      "events": []
+    },
+    {
+      "t": 88403.3,
+      "ms": 67.10000000000582,
+      "events": []
+    },
+    {
+      "t": 78485.8,
+      "ms": 66.90000000000873,
+      "events": []
+    },
+    {
+      "t": 74868.7,
+      "ms": 66.80000000000291,
+      "events": []
+    },
+    {
+      "t": 80569.1,
+      "ms": 66.70000000001164,
+      "events": []
+    }
+  ],
+  "preStartLongTasks": [
+    {
+      "t": 374.89999997615814,
+      "ms": 96
+    },
+    {
+      "t": 639.2000000476837,
+      "ms": 4161
+    },
+    {
+      "t": 4901.799999952316,
+      "ms": 56
+    },
+    {
+      "t": 5077.299999952316,
+      "ms": 926
+    },
+    {
+      "t": 6008.700000047684,
+      "ms": 346
+    },
+    {
+      "t": 6431.5,
+      "ms": 937
+    },
+    {
+      "t": 7448.200000047684,
+      "ms": 2313
+    }
+  ],
+  "longTasks": [
+    {
+      "t": 79726.89999997616,
+      "ms": 52
+    }
+  ],
+  "draws": [
+    {
+      "t": 15952.600000023842,
+      "profile": {
+        "samples": 297,
+        "intervalP50": 20,
+        "intervalP95": 42.200000047683716,
+        "updateP95": 1.3000000715255737,
+        "renderP95": 13.5,
+        "drawCalls": 121,
+        "triangles": 18390
+      },
+      "heap": 48212105,
+      "snapshot": {
+        "x": -25.41640786499893,
+        "z": -4.825356391083656,
+        "driving": false,
+        "started": true,
+        "ended": false,
+        "introActive": false,
+        "inputForward": 1,
+        "inputYaw": 0.3141592653589793,
+        "inputLocked": false,
+        "carSpeed": 0,
+        "blockers": 0,
+        "musicPlaying": true,
+        "musicStarts": 1,
+        "musicTime": 4.912,
+        "audioState": "running",
+        "musicLevel": 0.65,
+        "effectsLevel": 0.7,
+        "musicGain": 0.22750000655651093,
+        "effectsGain": 0.26600000262260437,
+        "bodyReady": true,
+        "bodyVariant": "longsleeve",
+        "costumeIndex": 0,
+        "disguised": false,
+        "assetsReady": true,
+        "assetsReadyAt": 9761.700000047684,
+        "assetsRemaining": 0,
+        "assetFailures": [],
+        "shaderPreparation": "complete",
+        "clowns": 7,
+        "heroCarReady": true,
+        "carnivalClownReady": true,
+        "carnivalClownState": "hidden",
+        "preset": "Medium",
+        "attraction": null
+      }
+    },
+    {
+      "t": 21053.700000047684,
+      "profile": {
+        "samples": 568,
+        "intervalP50": 19.09999990463257,
+        "intervalP95": 29.100000023841858,
+        "updateP95": 1.100000023841858,
+        "renderP95": 11.299999952316284,
+        "drawCalls": 34,
+        "triangles": 11378
+      },
+      "heap": 47081189,
+      "snapshot": {
+        "x": -48.44145557513655,
+        "z": 2.2353502269470176,
+        "driving": false,
+        "started": true,
+        "ended": false,
+        "introActive": false,
+        "inputForward": 0,
+        "inputYaw": 0.3141592653589793,
+        "inputLocked": false,
+        "carSpeed": 0,
+        "blockers": 0,
+        "musicPlaying": true,
+        "musicStarts": 1,
+        "musicTime": 10.010666666666667,
+        "audioState": "running",
+        "musicLevel": 0.65,
+        "effectsLevel": 0.7,
+        "musicGain": 0.22750000655651093,
+        "effectsGain": 0.26600000262260437,
+        "bodyReady": true,
+        "bodyVariant": "longsleeve",
+        "costumeIndex": 0,
+        "disguised": false,
+        "assetsReady": true,
+        "assetsReadyAt": 9761.700000047684,
+        "assetsRemaining": 0,
+        "assetFailures": [],
+        "shaderPreparation": "complete",
+        "clowns": 7,
+        "heroCarReady": true,
+        "carnivalClownReady": true,
+        "carnivalClownState": "hidden",
+        "preset": "Medium",
+        "attraction": null
+      }
+    },
+    {
+      "t": 26079,
+      "profile": {
+        "samples": 846,
+        "intervalP50": 18.399999976158142,
+        "intervalP95": 28.799999952316284,
+        "updateP95": 1.100000023841858,
+        "renderP95": 10.399999976158142,
+        "drawCalls": 19,
+        "triangles": 10920
+      },
+      "heap": 50212159,
+      "snapshot": {
+        "x": -55.9073061592344,
+        "z": -20.74217520674391,
+        "driving": false,
+        "started": true,
+        "ended": false,
+        "introActive": false,
+        "inputForward": 1,
+        "inputYaw": 0.3141592653589793,
+        "inputLocked": false,
+        "carSpeed": 0,
+        "blockers": 0,
+        "musicPlaying": true,
+        "musicStarts": 1,
+        "musicTime": 15.04,
+        "audioState": "running",
+        "musicLevel": 0.65,
+        "effectsLevel": 0.7,
+        "musicGain": 0.22750000655651093,
+        "effectsGain": 0.26600000262260437,
+        "bodyReady": true,
+        "bodyVariant": "longsleeve",
+        "costumeIndex": 0,
+        "disguised": false,
+        "assetsReady": true,
+        "assetsReadyAt": 9761.700000047684,
+        "assetsRemaining": 0,
+        "assetFailures": [],
+        "shaderPreparation": "complete",
+        "clowns": 7,
+        "heroCarReady": true,
+        "carnivalClownReady": true,
+        "carnivalClownState": "hidden",
+        "preset": "Medium",
+        "attraction": null
+      }
+    },
+    {
+      "t": 31121.299999952316,
+      "profile": {
+        "samples": 1146,
+        "intervalP50": 17.5,
+        "intervalP95": 26.799999952316284,
+        "updateP95": 1,
+        "renderP95": 9.700000047683716,
+        "drawCalls": 17,
+        "triangles": 10906
+      },
+      "heap": 39953895,
+      "snapshot": {
+        "x": -78.83346843117204,
+        "z": -13.377130503498595,
+        "driving": false,
+        "started": true,
+        "ended": false,
+        "introActive": false,
+        "inputForward": 0,
+        "inputYaw": 0.3141592653589793,
+        "inputLocked": false,
+        "carSpeed": 0,
+        "blockers": 0,
+        "musicPlaying": true,
+        "musicStarts": 1,
+        "musicTime": 20.08,
+        "audioState": "running",
+        "musicLevel": 0.65,
+        "effectsLevel": 0.7,
+        "musicGain": 0.22750000655651093,
+        "effectsGain": 0.26600000262260437,
+        "bodyReady": true,
+        "bodyVariant": "longsleeve",
+        "costumeIndex": 0,
+        "disguised": false,
+        "assetsReady": true,
+        "assetsReadyAt": 9761.700000047684,
+        "assetsRemaining": 0,
+        "assetFailures": [],
+        "shaderPreparation": "complete",
+        "clowns": 7,
+        "heroCarReady": true,
+        "carnivalClownReady": true,
+        "carnivalClownState": "hidden",
+        "preset": "Medium",
+        "attraction": null
+      }
+    },
+    {
+      "t": 36140.200000047684,
+      "profile": {
+        "samples": 1446,
+        "intervalP50": 17,
+        "intervalP95": 26,
+        "updateP95": 1,
+        "renderP95": 9.299999952316284,
+        "drawCalls": 17,
+        "triangles": 10906
+      },
+      "heap": 42906571,
+      "snapshot": {
+        "x": -86.27459765572203,
+        "z": -36.27857141588618,
+        "driving": false,
+        "started": true,
+        "ended": false,
+        "introActive": false,
+        "inputForward": 1,
+        "inputYaw": 0.3141592653589793,
+        "inputLocked": false,
+        "carSpeed": 0,
+        "blockers": 0,
+        "musicPlaying": true,
+        "musicStarts": 1,
+        "musicTime": 25.101333333333333,
+        "audioState": "running",
+        "musicLevel": 0.65,
+        "effectsLevel": 0.7,
+        "musicGain": 0.22750000655651093,
+        "effectsGain": 0.26600000262260437,
+        "bodyReady": true,
+        "bodyVariant": "longsleeve",
+        "costumeIndex": 0,
+        "disguised": false,
+        "assetsReady": true,
+        "assetsReadyAt": 9761.700000047684,
+        "assetsRemaining": 0,
+        "assetFailures": [],
+        "shaderPreparation": "complete",
+        "clowns": 7,
+        "heroCarReady": true,
+        "carnivalClownReady": true,
+        "carnivalClownState": "hidden",
+        "preset": "Medium",
+        "attraction": null
+      }
+    },
+    {
+      "t": 41163.700000047684,
+      "profile": {
+        "samples": 1738,
+        "intervalP50": 16.899999976158142,
+        "intervalP95": 25.600000023841858,
+        "updateP95": 1,
+        "renderP95": 9,
+        "drawCalls": 17,
+        "triangles": 10906
+      },
+      "heap": 45715143,
+      "snapshot": {
+        "x": -94,
+        "z": -28.837442191337864,
+        "driving": false,
+        "started": true,
+        "ended": false,
+        "introActive": false,
+        "inputForward": 0,
+        "inputYaw": 0.3141592653589793,
+        "inputLocked": false,
+        "carSpeed": 0,
+        "blockers": 0,
+        "musicPlaying": true,
+        "musicStarts": 1,
+        "musicTime": 30.12,
+        "audioState": "running",
+        "musicLevel": 0.65,
+        "effectsLevel": 0.7,
+        "musicGain": 0.22750000655651093,
+        "effectsGain": 0.26600000262260437,
+        "bodyReady": true,
+        "bodyVariant": "longsleeve",
+        "costumeIndex": 0,
+        "disguised": false,
+        "assetsReady": true,
+        "assetsReadyAt": 9761.700000047684,
+        "assetsRemaining": 0,
+        "assetFailures": [],
+        "shaderPreparation": "complete",
+        "clowns": 7,
+        "heroCarReady": true,
+        "carnivalClownReady": true,
+        "carnivalClownState": "hidden",
+        "preset": "Medium",
+        "attraction": null
+      }
+    },
+    {
+      "t": 46187.5,
+      "profile": {
+        "samples": 2028,
+        "intervalP50": 16.899999976158142,
+        "intervalP95": 25.299999952316284,
+        "updateP95": 1,
+        "renderP95": 8.600000023841858,
+        "drawCalls": 16,
+        "triangles": 10130
+      },
+      "heap": 46641513,
+      "snapshot": {
+        "x": -94,
+        "z": -51.738883103725506,
+        "driving": false,
+        "started": true,
+        "ended": false,
+        "introActive": false,
+        "inputForward": 1,
+        "inputYaw": 0.3141592653589793,
+        "inputLocked": false,
+        "carSpeed": 0,
+        "blockers": 0,
+        "musicPlaying": true,
+        "musicStarts": 1,
+        "musicTime": 35.152,
+        "audioState": "running",
+        "musicLevel": 0.65,
+        "effectsLevel": 0.7,
+        "musicGain": 0.22750000655651093,
+        "effectsGain": 0.26600000262260437,
+        "bodyReady": true,
+        "bodyVariant": "longsleeve",
+        "costumeIndex": 0,
+        "disguised": false,
+        "assetsReady": true,
+        "assetsReadyAt": 9761.700000047684,
+        "assetsRemaining": 0,
+        "assetFailures": [],
+        "shaderPreparation": "complete",
+        "clowns": 7,
+        "heroCarReady": true,
+        "carnivalClownReady": true,
+        "carnivalClownState": "hidden",
+        "preset": "Medium",
+        "attraction": null
+      }
+    },
+    {
+      "t": 51208.299999952316,
+      "profile": {
+        "samples": 2312,
+        "intervalP50": 16.899999976158142,
+        "intervalP95": 25.199999928474426,
+        "updateP95": 1,
+        "renderP95": 8.300000071525574,
+        "drawCalls": 16,
+        "triangles": 10130
+      },
+      "heap": 32026042,
+      "snapshot": {
+        "x": -94,
+        "z": -44.32247523872764,
+        "driving": false,
+        "started": true,
+        "ended": false,
+        "introActive": false,
+        "inputForward": 0,
+        "inputYaw": 0.3141592653589793,
+        "inputLocked": false,
+        "carSpeed": 0,
+        "blockers": 0,
+        "musicPlaying": true,
+        "musicStarts": 1,
+        "musicTime": 40.17066666666667,
+        "audioState": "running",
+        "musicLevel": 0.65,
+        "effectsLevel": 0.7,
+        "musicGain": 0.22750000655651093,
+        "effectsGain": 0.26600000262260437,
+        "bodyReady": true,
+        "bodyVariant": "longsleeve",
+        "costumeIndex": 0,
+        "disguised": false,
+        "assetsReady": true,
+        "assetsReadyAt": 9761.700000047684,
+        "assetsRemaining": 0,
+        "assetFailures": [],
+        "shaderPreparation": "complete",
+        "clowns": 7,
+        "heroCarReady": true,
+        "carnivalClownReady": true,
+        "carnivalClownState": "hidden",
+        "preset": "Medium",
+        "attraction": null
+      }
+    },
+    {
+      "t": 56249.89999997616,
+      "profile": {
+        "samples": 2604,
+        "intervalP50": 16.800000071525574,
+        "intervalP95": 24.600000023841858,
+        "updateP95": 1,
+        "renderP95": 8.100000023841858,
+        "drawCalls": 16,
+        "triangles": 10130
+      },
+      "heap": 33474106,
+      "snapshot": {
+        "x": -94,
+        "z": -67.22391615111528,
+        "driving": false,
+        "started": true,
+        "ended": false,
+        "introActive": false,
+        "inputForward": 1,
+        "inputYaw": 0.3141592653589793,
+        "inputLocked": false,
+        "carSpeed": 0,
+        "blockers": 0,
+        "musicPlaying": true,
+        "musicStarts": 1,
+        "musicTime": 45.21066666666667,
+        "audioState": "running",
+        "musicLevel": 0.65,
+        "effectsLevel": 0.7,
+        "musicGain": 0.22750000655651093,
+        "effectsGain": 0.26600000262260437,
+        "bodyReady": true,
+        "bodyVariant": "longsleeve",
+        "costumeIndex": 0,
+        "disguised": false,
+        "assetsReady": true,
+        "assetsReadyAt": 9761.700000047684,
+        "assetsRemaining": 0,
+        "assetFailures": [],
+        "shaderPreparation": "complete",
+        "clowns": 7,
+        "heroCarReady": true,
+        "carnivalClownReady": true,
+        "carnivalClownState": "hidden",
+        "preset": "Medium",
+        "attraction": null
+      }
+    },
+    {
+      "t": 61300.39999997616,
+      "profile": {
+        "samples": 2895,
+        "intervalP50": 16.800000071525574,
+        "intervalP95": 24.5,
+        "updateP95": 1,
+        "renderP95": 7.700000047683716,
+        "drawCalls": 16,
+        "triangles": 10130
+      },
+      "heap": 40339607,
+      "snapshot": {
+        "x": -94,
+        "z": -60.06048320957726,
+        "driving": false,
+        "started": true,
+        "ended": false,
+        "introActive": false,
+        "inputForward": 0,
+        "inputYaw": 0.3141592653589793,
+        "inputLocked": false,
+        "carSpeed": 0,
+        "blockers": 0,
+        "musicPlaying": true,
+        "musicStarts": 1,
+        "musicTime": 50.26133333333333,
+        "audioState": "running",
+        "musicLevel": 0.65,
+        "effectsLevel": 0.7,
+        "musicGain": 0.22750000655651093,
+        "effectsGain": 0.26600000262260437,
+        "bodyReady": true,
+        "bodyVariant": "longsleeve",
+        "costumeIndex": 0,
+        "disguised": false,
+        "assetsReady": true,
+        "assetsReadyAt": 9761.700000047684,
+        "assetsRemaining": 0,
+        "assetFailures": [],
+        "shaderPreparation": "complete",
+        "clowns": 7,
+        "heroCarReady": true,
+        "carnivalClownReady": true,
+        "carnivalClownState": "hidden",
+        "preset": "Medium",
+        "attraction": null
+      }
+    },
+    {
+      "t": 66339.79999995232,
+      "profile": {
+        "samples": 3158,
+        "intervalP50": 16.800000071525574,
+        "intervalP95": 25.200000047683716,
+        "updateP95": 1,
+        "renderP95": 7.5,
+        "drawCalls": 16,
+        "triangles": 10130
+      },
+      "heap": 33409005,
+      "snapshot": {
+        "x": -94,
+        "z": -82.45597427504323,
+        "driving": false,
+        "started": true,
+        "ended": false,
+        "introActive": false,
+        "inputForward": 1,
+        "inputYaw": 0.3141592653589793,
+        "inputLocked": false,
+        "carSpeed": 0,
+        "blockers": 0,
+        "musicPlaying": true,
+        "musicStarts": 1,
+        "musicTime": 55.30133333333333,
+        "audioState": "running",
+        "musicLevel": 0.65,
+        "effectsLevel": 0.7,
+        "musicGain": 0.22750000655651093,
+        "effectsGain": 0.26600000262260437,
+        "bodyReady": true,
+        "bodyVariant": "longsleeve",
+        "costumeIndex": 0,
+        "disguised": false,
+        "assetsReady": true,
+        "assetsReadyAt": 9761.700000047684,
+        "assetsRemaining": 0,
+        "assetFailures": [],
+        "shaderPreparation": "complete",
+        "clowns": 7,
+        "heroCarReady": true,
+        "carnivalClownReady": true,
+        "carnivalClownState": "hidden",
+        "preset": "Medium",
+        "attraction": null
+      }
+    },
+    {
+      "t": 71369.79999995232,
+      "profile": {
+        "samples": 3410,
+        "intervalP50": 16.899999976158142,
+        "intervalP95": 25.5,
+        "updateP95": 1,
+        "renderP95": 7.299999952316284,
+        "drawCalls": 30,
+        "triangles": 13748
+      },
+      "heap": 30841959,
+      "snapshot": {
+        "x": -94,
+        "z": -75.14037229089685,
+        "driving": false,
+        "started": true,
+        "ended": false,
+        "introActive": false,
+        "inputForward": 0,
+        "inputYaw": 0.3141592653589793,
+        "inputLocked": false,
+        "carSpeed": 0,
+        "blockers": 0,
+        "musicPlaying": true,
+        "musicStarts": 1,
+        "musicTime": 60.330666666666666,
+        "audioState": "running",
+        "musicLevel": 0.65,
+        "effectsLevel": 0.7,
+        "musicGain": 0.22750000655651093,
+        "effectsGain": 0.26600000262260437,
+        "bodyReady": true,
+        "bodyVariant": "longsleeve",
+        "costumeIndex": 0,
+        "disguised": false,
+        "assetsReady": true,
+        "assetsReadyAt": 9761.700000047684,
+        "assetsRemaining": 0,
+        "assetFailures": [],
+        "shaderPreparation": "complete",
+        "clowns": 7,
+        "heroCarReady": true,
+        "carnivalClownReady": true,
+        "carnivalClownState": "hidden",
+        "preset": "Medium",
+        "attraction": null
+      }
+    }
+  ],
+  "resources": [
+    {
+      "name": "after-dark-muscle-car.glb",
+      "startMs": 2328,
+      "durationMs": 122.79999995231628,
+      "transferSize": 68378
+    },
+    {
+      "name": "chase.glb",
+      "startMs": 2373.2000000476837,
+      "durationMs": 250,
+      "transferSize": 333564
+    },
+    {
+      "name": "evil-clown.glb",
+      "startMs": 2391.7999999523163,
+      "durationMs": 342.8000000715256,
+      "transferSize": 240219
+    },
+    {
+      "name": "after-dark-carnival-clown.glb",
+      "startMs": 2392.2999999523163,
+      "durationMs": 257.7000000476837,
+      "transferSize": 58542
+    },
+    {
+      "name": "glbfactory-scorpion.glb",
+      "startMs": 5067.200000047684,
+      "durationMs": 100.59999990463257,
+      "transferSize": 58772
+    },
+    {
+      "name": "glbfactory-monster.glb",
+      "startMs": 5067.600000023842,
+      "durationMs": 127.29999995231628,
+      "transferSize": 68731
+    },
+    {
+      "name": "glbfactory-gator.glb",
+      "startMs": 5067.799999952316,
+      "durationMs": 258.2000000476837,
+      "transferSize": 72483
+    },
+    {
+      "name": "glbfactory-lionfish.glb",
+      "startMs": 5068.100000023842,
+      "durationMs": 260.6999999284744,
+      "transferSize": 74514
+    },
+    {
+      "name": "body-man-longsleeve.glb",
+      "startMs": 5075.100000023842,
+      "durationMs": 209.5,
+      "transferSize": 171906
+    },
+    {
+      "name": "body-man.glb",
+      "startMs": 5075.5,
+      "durationMs": 296.2999999523163,
+      "transferSize": 169708
+    }
+  ],
+  "snapshot": {
+    "x": -94,
+    "z": -75.14037229089685,
+    "driving": false,
+    "started": true,
+    "ended": true,
+    "introActive": false,
+    "inputForward": 0,
+    "inputYaw": 0.3141592653589793,
+    "inputLocked": false,
+    "carSpeed": 0,
+    "blockers": 0,
+    "musicPlaying": true,
+    "musicStarts": 1,
+    "musicTime": 81.192,
+    "audioState": "running",
+    "musicLevel": 0.65,
+    "effectsLevel": 0.7,
+    "musicGain": 0.22750000655651093,
+    "effectsGain": 0.26600000262260437,
+    "bodyReady": true,
+    "bodyVariant": "longsleeve",
+    "costumeIndex": 0,
+    "disguised": false,
+    "assetsReady": true,
+    "assetsReadyAt": 9761.700000047684,
+    "assetsRemaining": 0,
+    "assetFailures": [],
+    "shaderPreparation": "complete",
+    "clowns": 7,
+    "heroCarReady": true,
+    "carnivalClownReady": true,
+    "carnivalClownState": "hidden",
+    "preset": "Medium",
+    "attraction": null
+  },
+  "traceTopTotal": [
+    [
+      "RunTask",
+      {
+        "count": 8941,
+        "totalMs": 113802.63900000004,
+        "maxMs": 212.332
+      }
+    ],
+    [
+      "Scheduler::RunTask",
+      {
+        "count": 3331,
+        "totalMs": 39544.30399999992,
+        "maxMs": 131.3
+      }
+    ],
+    [
+      "GpuChannel::ExecuteDeferredRequest",
+      {
+        "count": 3316,
+        "totalMs": 39338.38500000017,
+        "maxMs": 131.295
+      }
+    ],
+    [
+      "GPUTask",
+      {
+        "count": 3316,
+        "totalMs": 39292.077999999994,
+        "maxMs": 131.267
+      }
+    ],
+    [
+      "WebGL",
+      {
+        "count": 3314,
+        "totalMs": 39182.92800000003,
+        "maxMs": 131.228
+      }
+    ],
+    [
+      "CommandBuffer::Flush",
+      {
+        "count": 3314,
+        "totalMs": 39176.07499999996,
+        "maxMs": 131.224
+      }
+    ],
+    [
+      "CommandBufferStub::OnAsyncFlush",
+      {
+        "count": 3314,
+        "totalMs": 39170.607999999855,
+        "maxMs": 131.223
+      }
+    ],
+    [
+      "CommandBufferService:PutChanged",
+      {
+        "count": 3312,
+        "totalMs": 39103.302999999956,
+        "maxMs": 131.206
+      }
+    ],
+    [
+      "FireAnimationFrame",
+      {
+        "count": 794,
+        "totalMs": 5121.7080000000005,
+        "maxMs": 23.898
+      }
+    ],
+    [
+      "v8.callFunction",
+      {
+        "count": 778,
+        "totalMs": 5020.3760000000075,
+        "maxMs": 23.878
+      }
+    ],
+    [
+      "FunctionCall",
+      {
+        "count": 733,
+        "totalMs": 4757.485999999999,
+        "maxMs": 23.843
+      }
+    ],
+    [
+      "V8.GC_MC_BACKGROUND_MARKING",
+      {
+        "count": 126,
+        "totalMs": 322.6589999999998,
+        "maxMs": 19.856
+      }
+    ],
+    [
+      "CpuProfiler::StartProfiling",
+      {
+        "count": 1,
+        "totalMs": 211.58,
+        "maxMs": 211.58
+      }
+    ],
+    [
+      "V8.GC_MC_BACKGROUND_SWEEPING",
+      {
+        "count": 27,
+        "totalMs": 53.234,
+        "maxMs": 5.302
+      }
+    ],
+    [
+      "MajorGC",
+      {
+        "count": 5,
+        "totalMs": 48.411,
+        "maxMs": 17.919
+      }
+    ],
+    [
+      "V8.GCFinalizeMC",
+      {
+        "count": 5,
+        "totalMs": 47.99,
+        "maxMs": 17.829
+      }
+    ],
+    [
+      "V8.GC_MARK_COMPACTOR",
+      {
+        "count": 5,
+        "totalMs": 47.837,
+        "maxMs": 17.794
+      }
+    ],
+    [
+      "V8.GCIncrementalMarking",
+      {
+        "count": 284,
+        "totalMs": 39.39700000000002,
+        "maxMs": 1.616
+      }
+    ],
+    [
+      "V8.GC_MC_INCREMENTAL",
+      {
+        "count": 284,
+        "totalMs": 37.279999999999994,
+        "maxMs": 1.269
+      }
+    ],
+    [
+      "DXGISwapChainImageBacking::Present",
+      {
+        "count": 3,
+        "totalMs": 32.418,
+        "maxMs": 22.024
+      }
+    ],
+    [
+      "UpdateLayoutTree",
+      {
+        "count": 2,
+        "totalMs": 17.811,
+        "maxMs": 9.569
+      }
+    ],
+    [
+      "V8.GC_MC_EVACUATE",
+      {
+        "count": 10,
+        "totalMs": 15.767,
+        "maxMs": 3.818
+      }
+    ],
+    [
+      "V8.GC_MC_INCREMENTAL_EMBEDDER_TRACING",
+      {
+        "count": 283,
+        "totalMs": 14.365999999999957,
+        "maxMs": 1.255
+      }
+    ],
+    [
+      "Commit",
+      {
+        "count": 1,
+        "totalMs": 13.875,
+        "maxMs": 13.875
+      }
+    ],
+    [
+      "MinorGC",
+      {
+        "count": 13,
+        "totalMs": 12.917000000000003,
+        "maxMs": 1.874
+      }
+    ],
+    [
+      "Paint",
+      {
+        "count": 2,
+        "totalMs": 12.277000000000001,
+        "maxMs": 6.183
+      }
+    ],
+    [
+      "V8.GCScavenger",
+      {
+        "count": 13,
+        "totalMs": 12.054,
+        "maxMs": 1.786
+      }
+    ],
+    [
+      "V8.GC_MC_EVACUATE_UPDATE_POINTERS",
+      {
+        "count": 5,
+        "totalMs": 10.946,
+        "maxMs": 3.131
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER",
+      {
+        "count": 13,
+        "totalMs": 10.566999999999998,
+        "maxMs": 1.742
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER_SCAVENGE",
+      {
+        "count": 13,
+        "totalMs": 10.283999999999999,
+        "maxMs": 1.714
+      }
+    ],
+    [
+      "V8.GC_MC_MARK",
+      {
+        "count": 5,
+        "totalMs": 10.241000000000001,
+        "maxMs": 3.713
+      }
+    ],
+    [
+      "V8.GC_MC_CLEAR",
+      {
+        "count": 5,
+        "totalMs": 10.157,
+        "maxMs": 5.381
+      }
+    ],
+    [
+      "V8.GC_BACKGROUND_UNPARK",
+      {
+        "count": 2,
+        "totalMs": 9.499,
+        "maxMs": 9.4
+      }
+    ],
+    [
+      "V8.GC_MC_MARK_FULL_CLOSURE_PARALLEL",
+      {
+        "count": 5,
+        "totalMs": 8.501,
+        "maxMs": 3.471
+      }
+    ],
+    [
+      "V8.GC_MC_CLEAR_JOIN_JOB",
+      {
+        "count": 5,
+        "totalMs": 8.433,
+        "maxMs": 4.482
+      }
+    ],
+    [
+      "WinVSyncProvider::GetVSyncIntervalIfAvailable",
+      {
+        "count": 1,
+        "totalMs": 7.984,
+        "maxMs": 7.984
+      }
+    ],
+    [
+      "V8.GC_SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL",
+      {
+        "count": 67,
+        "totalMs": 7.626,
+        "maxMs": 0.568
+      }
+    ],
+    [
+      "V8.GC_MC_EVACUATE_UPDATE_POINTERS_TO_NEW_ROOTS",
+      {
+        "count": 5,
+        "totalMs": 7.093999999999999,
+        "maxMs": 2.437
+      }
+    ],
+    [
+      "V8.GC_MC_MARK_WEAK_CLOSURE_EPHEMERON_MARKING",
+      {
+        "count": 17,
+        "totalMs": 6.638999999999999,
+        "maxMs": 2.006
+      }
+    ],
+    [
+      "GpuPersistentCache::DiskCache::DoDelayedStoreToDisk",
+      {
+        "count": 1,
+        "totalMs": 5.943,
+        "maxMs": 5.943
+      }
+    ]
+  ],
+  "traceTopMax": [
+    [
+      "RunTask",
+      {
+        "count": 8941,
+        "totalMs": 113802.63900000004,
+        "maxMs": 212.332
+      }
+    ],
+    [
+      "CpuProfiler::StartProfiling",
+      {
+        "count": 1,
+        "totalMs": 211.58,
+        "maxMs": 211.58
+      }
+    ],
+    [
+      "Scheduler::RunTask",
+      {
+        "count": 3331,
+        "totalMs": 39544.30399999992,
+        "maxMs": 131.3
+      }
+    ],
+    [
+      "GpuChannel::ExecuteDeferredRequest",
+      {
+        "count": 3316,
+        "totalMs": 39338.38500000017,
+        "maxMs": 131.295
+      }
+    ],
+    [
+      "GPUTask",
+      {
+        "count": 3316,
+        "totalMs": 39292.077999999994,
+        "maxMs": 131.267
+      }
+    ],
+    [
+      "WebGL",
+      {
+        "count": 3314,
+        "totalMs": 39182.92800000003,
+        "maxMs": 131.228
+      }
+    ],
+    [
+      "CommandBuffer::Flush",
+      {
+        "count": 3314,
+        "totalMs": 39176.07499999996,
+        "maxMs": 131.224
+      }
+    ],
+    [
+      "CommandBufferStub::OnAsyncFlush",
+      {
+        "count": 3314,
+        "totalMs": 39170.607999999855,
+        "maxMs": 131.223
+      }
+    ],
+    [
+      "CommandBufferService:PutChanged",
+      {
+        "count": 3312,
+        "totalMs": 39103.302999999956,
+        "maxMs": 131.206
+      }
+    ],
+    [
+      "FireAnimationFrame",
+      {
+        "count": 794,
+        "totalMs": 5121.7080000000005,
+        "maxMs": 23.898
+      }
+    ],
+    [
+      "v8.callFunction",
+      {
+        "count": 778,
+        "totalMs": 5020.3760000000075,
+        "maxMs": 23.878
+      }
+    ],
+    [
+      "FunctionCall",
+      {
+        "count": 733,
+        "totalMs": 4757.485999999999,
+        "maxMs": 23.843
+      }
+    ],
+    [
+      "DXGISwapChainImageBacking::Present",
+      {
+        "count": 3,
+        "totalMs": 32.418,
+        "maxMs": 22.024
+      }
+    ],
+    [
+      "V8.GC_MC_BACKGROUND_MARKING",
+      {
+        "count": 126,
+        "totalMs": 322.6589999999998,
+        "maxMs": 19.856
+      }
+    ],
+    [
+      "MajorGC",
+      {
+        "count": 5,
+        "totalMs": 48.411,
+        "maxMs": 17.919
+      }
+    ],
+    [
+      "V8.GCFinalizeMC",
+      {
+        "count": 5,
+        "totalMs": 47.99,
+        "maxMs": 17.829
+      }
+    ],
+    [
+      "V8.GC_MARK_COMPACTOR",
+      {
+        "count": 5,
+        "totalMs": 47.837,
+        "maxMs": 17.794
+      }
+    ],
+    [
+      "Commit",
+      {
+        "count": 1,
+        "totalMs": 13.875,
+        "maxMs": 13.875
+      }
+    ],
+    [
+      "UpdateLayoutTree",
+      {
+        "count": 2,
+        "totalMs": 17.811,
+        "maxMs": 9.569
+      }
+    ],
+    [
+      "V8.GC_BACKGROUND_UNPARK",
+      {
+        "count": 2,
+        "totalMs": 9.499,
+        "maxMs": 9.4
+      }
+    ],
+    [
+      "WinVSyncProvider::GetVSyncIntervalIfAvailable",
+      {
+        "count": 1,
+        "totalMs": 7.984,
+        "maxMs": 7.984
+      }
+    ],
+    [
+      "Paint",
+      {
+        "count": 2,
+        "totalMs": 12.277000000000001,
+        "maxMs": 6.183
+      }
+    ],
+    [
+      "GpuPersistentCache::DiskCache::DoDelayedStoreToDisk",
+      {
+        "count": 1,
+        "totalMs": 5.943,
+        "maxMs": 5.943
+      }
+    ],
+    [
+      "GpuPersistentCache::DiskCache::DoStoreToDisk",
+      {
+        "count": 1,
+        "totalMs": 5.925,
+        "maxMs": 5.925
+      }
+    ],
+    [
+      "GpuPersistentCache::DiskCache::Cache::Insert",
+      {
+        "count": 1,
+        "totalMs": 5.915,
+        "maxMs": 5.915
+      }
+    ],
+    [
+      "Layout",
+      {
+        "count": 1,
+        "totalMs": 5.388,
+        "maxMs": 5.388
+      }
+    ],
+    [
+      "V8.GC_MC_CLEAR",
+      {
+        "count": 5,
+        "totalMs": 10.157,
+        "maxMs": 5.381
+      }
+    ],
+    [
+      "V8.GC_MC_BACKGROUND_SWEEPING",
+      {
+        "count": 27,
+        "totalMs": 53.234,
+        "maxMs": 5.302
+      }
+    ],
+    [
+      "V8.GC_MC_CLEAR_JOIN_JOB",
+      {
+        "count": 5,
+        "totalMs": 8.433,
+        "maxMs": 4.482
+      }
+    ],
+    [
+      "V8.GC_HEAP_EMBEDDER_TRACING_EPILOGUE",
+      {
+        "count": 5,
+        "totalMs": 5.348999999999999,
+        "maxMs": 3.905
+      }
+    ]
+  ],
+  "gcEvents": [
+    {
+      "name": "V8.GC_MC_BACKGROUND_MARKING",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571475435401,
+      "dur": 19856,
+      "pid": 14496,
+      "tid": 30616
+    },
+    {
+      "name": "V8.GC_MC_BACKGROUND_MARKING",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571475435381,
+      "dur": 19723,
+      "pid": 14496,
+      "tid": 33416
+    },
+    {
+      "name": "MajorGC",
+      "cat": "devtools.timeline,v8",
+      "ts": 571475456382,
+      "dur": 17919,
+      "pid": 14496,
+      "tid": 32584
+    },
+    {
+      "name": "V8.GCFinalizeMC",
+      "cat": "v8",
+      "ts": 571475456408,
+      "dur": 17829,
+      "pid": 14496,
+      "tid": 32584
+    },
+    {
+      "name": "V8.GC_MARK_COMPACTOR",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571475456424,
+      "dur": 17794,
+      "pid": 14496,
+      "tid": 32584
+    },
+    {
+      "name": "V8.GC_MC_BACKGROUND_MARKING",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571475442733,
+      "dur": 12466,
+      "pid": 14496,
+      "tid": 20768
+    },
+    {
+      "name": "V8.GC_MC_BACKGROUND_MARKING",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571475442260,
+      "dur": 10672,
+      "pid": 14496,
+      "tid": 7768
+    },
+    {
+      "name": "V8.GC_MC_BACKGROUND_MARKING",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571475445141,
+      "dur": 9993,
+      "pid": 14496,
+      "tid": 31648
+    },
+    {
+      "name": "V8.GC_MC_BACKGROUND_MARKING",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571475442653,
+      "dur": 9548,
+      "pid": 14496,
+      "tid": 4864
+    },
+    {
+      "name": "V8.GC_MC_BACKGROUND_MARKING",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571475435448,
+      "dur": 9465,
+      "pid": 14496,
+      "tid": 31648
+    },
+    {
+      "name": "V8.GC_BACKGROUND_UNPARK",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571503477910,
+      "dur": 9400,
+      "pid": 14496,
+      "tid": 33416
+    },
+    {
+      "name": "MajorGC",
+      "cat": "devtools.timeline,v8",
+      "ts": 571482425419,
+      "dur": 8529,
+      "pid": 14496,
+      "tid": 32584
+    },
+    {
+      "name": "V8.GCFinalizeMC",
+      "cat": "v8",
+      "ts": 571482425432,
+      "dur": 8451,
+      "pid": 14496,
+      "tid": 32584
+    },
+    {
+      "name": "V8.GC_MARK_COMPACTOR",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571482425440,
+      "dur": 8427,
+      "pid": 14496,
+      "tid": 32584
+    },
+    {
+      "name": "V8.GC_MC_BACKGROUND_MARKING",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571482417193,
+      "dur": 8373,
+      "pid": 14496,
+      "tid": 7768
+    },
+    {
+      "name": "V8.GC_MC_BACKGROUND_MARKING",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571482417182,
+      "dur": 8177,
+      "pid": 14496,
+      "tid": 20768
+    },
+    {
+      "name": "MajorGC",
+      "cat": "devtools.timeline,v8",
+      "ts": 571496925202,
+      "dur": 7711,
+      "pid": 14496,
+      "tid": 32584
+    },
+    {
+      "name": "V8.GCFinalizeMC",
+      "cat": "v8",
+      "ts": 571496925213,
+      "dur": 7610,
+      "pid": 14496,
+      "tid": 32584
+    },
+    {
+      "name": "V8.GC_MARK_COMPACTOR",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571496925223,
+      "dur": 7581,
+      "pid": 14496,
+      "tid": 32584
+    },
+    {
+      "name": "V8.GC_MC_BACKGROUND_MARKING",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571496917943,
+      "dur": 7191,
+      "pid": 14496,
+      "tid": 31648
+    },
+    {
+      "name": "MajorGC",
+      "cat": "devtools.timeline,v8",
+      "ts": 571489624067,
+      "dur": 7156,
+      "pid": 14496,
+      "tid": 32584
+    },
+    {
+      "name": "V8.GC_MC_BACKGROUND_MARKING",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571475435418,
+      "dur": 7139,
+      "pid": 14496,
+      "tid": 20768
+    },
+    {
+      "name": "MajorGC",
+      "cat": "devtools.timeline,v8",
+      "ts": 571503477044,
+      "dur": 7096,
+      "pid": 14496,
+      "tid": 32584
+    },
+    {
+      "name": "V8.GCFinalizeMC",
+      "cat": "v8",
+      "ts": 571489624079,
+      "dur": 7090,
+      "pid": 14496,
+      "tid": 32584
+    },
+    {
+      "name": "V8.GC_MARK_COMPACTOR",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571489624090,
+      "dur": 7067,
+      "pid": 14496,
+      "tid": 32584
+    },
+    {
+      "name": "V8.GCFinalizeMC",
+      "cat": "v8",
+      "ts": 571503477064,
+      "dur": 7010,
+      "pid": 14496,
+      "tid": 32584
+    },
+    {
+      "name": "V8.GC_MC_BACKGROUND_MARKING",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571489617442,
+      "dur": 6996,
+      "pid": 14496,
+      "tid": 33416
+    },
+    {
+      "name": "V8.GC_MARK_COMPACTOR",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571503477079,
+      "dur": 6968,
+      "pid": 14496,
+      "tid": 32584
+    },
+    {
+      "name": "V8.GC_MC_BACKGROUND_MARKING",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571496918064,
+      "dur": 6274,
+      "pid": 14496,
+      "tid": 4864
+    },
+    {
+      "name": "V8.GC_MC_BACKGROUND_MARKING",
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "ts": 571496917926,
+      "dur": 6095,
+      "pid": 14496,
+      "tid": 33416
+    }
+  ],
+  "cpuTopSelfMs": [
+    [
+      "(idle) @ :0",
+      41376.52599999992
+    ],
+    [
+      "(program) @ :0",
+      7530.063999999973
+    ],
+    [
+      "updateMatrixWorld @ three.module.js:7720",
+      2652.1699999999964
+    ],
+    [
+      "projectObject @ three.module.js:29679",
+      2516.451
+    ],
+    [
+      "multiplyMatrices @ three.module.js:6224",
+      716.5010000000005
+    ],
+    [
+      "uniform3f @ :0",
+      551.7209999999998
+    ],
+    [
+      "setValue @ three.module.js:19190",
+      493.059
+    ],
+    [
+      "setValueV3f @ three.module.js:18400",
+      380.541
+    ],
+    [
+      "bindVertexArray @ :0",
+      191.31300000000005
+    ],
+    [
+      "setValueV1f @ three.module.js:18359",
+      191.15299999999996
+    ],
+    [
+      "setProgram @ three.module.js:30131",
+      162.44000000000003
+    ],
+    [
+      "WebGLRenderer.renderBufferDirect @ three.module.js:29173",
+      161.77200000000002
+    ],
+    [
+      "texSubImage2D @ :0",
+      142.81900000000002
+    ],
+    [
+      "bufferSubData @ :0",
+      127.66900000000004
+    ],
+    [
+      "setValue @ three.module.js:19300",
+      125.30100000000003
+    ],
+    [
+      "(garbage collector) @ :0",
+      123.806
+    ],
+    [
+      "upload @ three.module.js:19316",
+      123.67200000000005
+    ],
+    [
+      "clear @ :0",
+      108.99900000000001
+    ],
+    [
+      "uniformMatrix4fv @ :0",
+      98.44900000000004
+    ],
+    [
+      "refreshFogUniforms @ three.module.js:27520",
+      97.94999999999996
+    ],
+    [
+      "renderObject @ three.module.js:29954",
+      92.22000000000001
+    ],
+    [
+      "setup @ three.module.js:21687",
+      90.80399999999997
+    ],
+    [
+      "copyArray @ three.module.js:18319",
+      89.23800000000001
+    ],
+    [
+      "drawElements @ :0",
+      88.97999999999999
+    ],
+    [
+      "renderObjects @ three.module.js:29931",
+      84.61300000000001
+    ],
+    [
+      "bindBuffer @ :0",
+      81.982
+    ],
+    [
+      "markUniformsLightsNeedsUpdate @ three.module.js:30506",
+      75.83000000000001
+    ],
+    [
+      "refreshUniformsCommon @ three.module.js:27617",
+      69.81400000000001
+    ],
+    [
+      "tick @ ?qa=1:6336",
+      69.30100000000002
+    ],
+    [
+      "needsUpdate @ three.module.js:15223",
+      68.53999999999999
+    ],
+    [
+      "useProgram @ :0",
+      67.813
+    ],
+    [
+      "getBindingState @ three.module.js:15156",
+      65.57300000000001
+    ],
+    [
+      "arraysEqual @ three.module.js:18305",
+      65.021
+    ],
+    [
+      "setup @ three.module.js:15073",
+      56.54900000000001
+    ],
+    [
+      "disable @ three.module.js:23102",
+      39.973
+    ]
+  ]
+}
