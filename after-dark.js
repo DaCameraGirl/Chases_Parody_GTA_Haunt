@@ -5,22 +5,26 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { SSAOPass } from 'three/addons/postprocessing/SSAOPass.js';
 
 // All edition scenery is generated here. No external art is required to load the world.
-export function createAfterDark({ scene, renderer, camera, world, chase, state, input, showToast, ensureAudio, listener }) {
+export function createAfterDark({ scene, renderer, camera, world, chase, state, input, showToast, ensureAudio, listener, rain, rainCount }) {
   const startedAt = performance.now();
   const mobile = matchMedia('(pointer: coarse)').matches;
   const settingKey = 'chase-after-dark-graphics';
   const presets = {
-    Low: { pixel: 0.72, bloom: false, shadows: false, rain: 0.4, detail: 0, distance: 110 },
-    Medium: { pixel: 0.9, bloom: true, shadows: false, rain: 0.65, detail: 1, distance: 150 },
-    High: { pixel: 1.15, bloom: true, shadows: true, rain: 1, detail: 2, distance: 190 },
-    Ultra: { pixel: 1.5, bloom: true, shadows: true, rain: 1, detail: 3, distance: 220 }
+    Low: { pixel: 0.6, bloom: false, shadows: false, rain: 0.4, detail: 0, distance: 110 },
+    Medium: { pixel: 0.65, bloom: false, shadows: false, rain: 0.65, detail: 1, distance: 150 },
+    High: { pixel: 0.85, bloom: true, shadows: false, rain: 1, detail: 2, distance: 190 },
+    Ultra: { pixel: 1.0, bloom: true, shadows: true, rain: 1, detail: 3, distance: 220 }
   };
-  let preset = presets[localStorage.getItem(settingKey)] ? localStorage.getItem(settingKey) : (mobile ? 'Low' : 'Medium');
+  let preset = presets[localStorage.getItem(settingKey)] ? localStorage.getItem(settingKey) : 'Low';
   let photoMode = false;
   let photoYaw = 0.4;
   let photoPitch = 0.25;
   let photoDistance = 11;
+  let photoTargetHeight = 1.5;
   let adaptiveFactor = 1;
+  let slowSamples = 0;
+  let fastSamples = 0;
+  let lastQualityResize = performance.now();
   let perfTime = 0;
   let perfFrames = 0;
   let fps = 0;
@@ -299,7 +303,9 @@ export function createAfterDark({ scene, renderer, camera, world, chase, state, 
   ];
   lights.forEach(([x, z, color]) => point(district, color, 3.5, 22, x, 4.7, z));
   const flickerLights = [];
+  const districtLights = [];
   district.traverse(object => {
+    if (object.isPointLight) districtLights.push(object);
     if (object.isPointLight && object.color.r > 0.5 && object.color.b > 0.4) flickerLights.push({ object, base: object.intensity, phase: Math.random() * 6 });
   });
   animated.push(t => flickerLights.forEach(({ object, base, phase }) => {
@@ -351,33 +357,45 @@ export function createAfterDark({ scene, renderer, camera, world, chase, state, 
   const hemi = scene.children.find(o => o.isHemisphereLight);
   if (hemi) hemi.intensity = 1.45;
 
-  const composer = new EffectComposer(renderer);
-  composer.addPass(new RenderPass(scene, camera));
-  const occlusion = new SSAOPass(scene, camera, innerWidth, innerHeight);
-  occlusion.kernelRadius = 6;
-  occlusion.minDistance = 0.005;
-  occlusion.maxDistance = 0.12;
-  composer.addPass(occlusion);
-  const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.48, 0.42, 0.75);
-  composer.addPass(bloom);
+  let composer = null;
+  let occlusion = null;
+  function ensurePostprocessing() {
+    if (composer) return;
+    composer = new EffectComposer(renderer);
+    composer.addPass(new RenderPass(scene, camera));
+    occlusion = new SSAOPass(scene, camera, innerWidth, innerHeight);
+    occlusion.kernelRadius = 4;
+    occlusion.minDistance = 0.005;
+    occlusion.maxDistance = 0.12;
+    composer.addPass(occlusion);
+    const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.38, 0.3, 0.83);
+    composer.addPass(bloom);
+  }
   function resize() {
     const ratio = Math.min(devicePixelRatio || 1, presets[preset].pixel) * adaptiveFactor;
     renderer.setPixelRatio(ratio);
     renderer.setSize(innerWidth, innerHeight);
-    composer.setPixelRatio(ratio);
-    composer.setSize(innerWidth, innerHeight);
+    if (composer) {
+      composer.setPixelRatio(ratio);
+      composer.setSize(innerWidth, innerHeight);
+    }
     camera.far = presets[preset].distance;
     camera.updateProjectionMatrix();
   }
   function applyPreset(next) {
     if (!presets[next]) return;
     preset = next; localStorage.setItem(settingKey, next);
+    if (presets[next].bloom) ensurePostprocessing();
     renderer.shadowMap.enabled = presets[next].shadows;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    scene.environment = presets[next].detail >= 2 ? environment : null;
+    districtLights.forEach((light, i) => { light.visible = next === 'Ultra' || (next === 'High' && i < 8); });
     district.traverse(o => { if (o.isMesh) o.castShadow = presets[next].shadows && o.position.y < 12; });
-    smoke.forEach(m => m.visible = presets[next].detail > 0);
-    occlusion.enabled = next === 'Ultra';
+    smoke.forEach(m => m.visible = presets[next].detail >= 2);
+    if (occlusion) occlusion.enabled = next === 'Ultra';
     tireSmoke.visible = presets[next].detail > 0;
+    rain.geometry.setDrawRange(0, Math.floor(rainCount * presets[next].rain));
+    rain.userData.activeCount = Math.floor(rainCount * presets[next].rain);
     resize();
     document.getElementById('graphicsPreset').value = next;
   }
@@ -388,6 +406,8 @@ export function createAfterDark({ scene, renderer, camera, world, chase, state, 
     <label>Graphics <select id="graphicsPreset" aria-label="Graphics preset"><option>Low</option><option>Medium</option><option>High</option><option>Ultra</option></select></label>
     <button id="photoModeButton" type="button">Photo mode <kbd>P</kbd></button>
     <button id="captureButton" type="button">Capture <kbd>C</kbd></button>
+    <label>Music <input id="musicVolume" type="range" min="0" max="100" aria-label="Music volume"></label>
+    <label>Effects <input id="effectsVolume" type="range" min="0" max="100" aria-label="Effects volume"></label>
     <small id="afterDarkPerf">Measuring…</small>`;
   document.body.appendChild(controls);
   const minimap = document.createElement('canvas');
@@ -422,6 +442,18 @@ export function createAfterDark({ scene, renderer, camera, world, chase, state, 
   document.getElementById('graphicsPreset').addEventListener('change', e => applyPreset(e.target.value));
   document.getElementById('photoModeButton').addEventListener('click', togglePhoto);
   document.getElementById('captureButton').addEventListener('click', capture);
+  for (const [id, field, key, gainName, base] of [
+    ['musicVolume', 'musicLevel', 'chase-music-volume', 'musicGain', 0.35],
+    ['effectsVolume', 'effectsLevel', 'chase-effects-volume', 'gain', 0.38]
+  ]) {
+    const slider = document.getElementById(id);
+    slider.value = Math.round(listener[field] * 100);
+    slider.addEventListener('input', () => {
+      listener[field] = Number(slider.value) / 100;
+      localStorage.setItem(key, slider.value);
+      if (listener.ctx && listener[gainName]) listener[gainName].gain.setTargetAtTime(base * listener[field], listener.ctx.currentTime, 0.03);
+    });
+  }
   window.addEventListener('resize', resize);
   applyPreset(preset);
 
@@ -432,6 +464,12 @@ export function createAfterDark({ scene, renderer, camera, world, chase, state, 
     document.body.classList.toggle('photo-mode', photoMode);
     document.getElementById('photoModeButton').firstChild.textContent = photoMode ? 'Exit photo ' : 'Photo mode ';
     showToast(photoMode ? 'Photo mode: drag to orbit, scroll to zoom, C to capture.' : 'Photo mode closed.');
+  }
+  function setPhotoCamera(yaw, pitch, distance, targetHeight = 1.5) {
+    photoYaw = yaw;
+    photoPitch = pitch;
+    photoDistance = distance;
+    photoTargetHeight = targetHeight;
   }
   function beginIntro() {
     if (new URLSearchParams(location.search).has('qa')) return;
@@ -497,7 +535,7 @@ export function createAfterDark({ scene, renderer, camera, world, chase, state, 
     gain.gain.setValueAtTime(0.0001, ctx.currentTime);
     gain.gain.exponentialRampToValueAtTime(0.018, ctx.currentTime + 0.1);
     gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.1);
-    oscillator.connect(gain); gain.connect(ctx.destination);
+    oscillator.connect(gain); gain.connect(listener.gain);
     oscillator.start(); oscillator.stop(ctx.currentTime + 1.12);
   }
 
@@ -545,8 +583,8 @@ export function createAfterDark({ scene, renderer, camera, world, chase, state, 
     if (photoMode) {
       const target = state.driving ? world.cars.find(c => c.group.position.distanceTo(chase.position) < 2)?.group.position || chase.position : chase.position;
       camera.position.set(target.x + Math.sin(photoYaw) * Math.cos(photoPitch) * photoDistance,
-        target.y + 2 + Math.sin(photoPitch) * photoDistance, target.z + Math.cos(photoYaw) * Math.cos(photoPitch) * photoDistance);
-      camera.lookAt(target.x, target.y + 1.5, target.z);
+        target.y + photoTargetHeight + Math.sin(photoPitch) * photoDistance, target.z + Math.cos(photoYaw) * Math.cos(photoPitch) * photoDistance);
+      camera.lookAt(target.x, target.y + photoTargetHeight, target.z);
     }
     perfTime = (performance.now() - lastPerfSample) / 1000; perfFrames++;
     if (perfTime >= 2) {
@@ -554,12 +592,20 @@ export function createAfterDark({ scene, renderer, camera, world, chase, state, 
       lastPerfSample = performance.now(); perfFrames = 0;
       const heap = performance.memory ? `${Math.round(performance.memory.usedJSHeapSize / 1048576)} MB JS` : 'memory unavailable';
       document.getElementById('afterDarkPerf').textContent = `${fps} fps · ${heap} · ${firstFrameMs}ms first frame`;
-      if (fps < 34 && adaptiveFactor > 0.6) { adaptiveFactor = Math.max(0.6, adaptiveFactor - 0.1); resize(); }
-      else if (fps > 55 && adaptiveFactor < 1) { adaptiveFactor = Math.min(1, adaptiveFactor + 0.05); resize(); }
+      slowSamples = fps < 28 ? slowSamples + 1 : 0;
+      fastSamples = fps > 58 ? fastSamples + 1 : 0;
+      const now = performance.now();
+      if (now - lastQualityResize > 8000 && slowSamples >= 3 && adaptiveFactor > 0.85) {
+        adaptiveFactor = Math.max(0.85, adaptiveFactor - 0.05);
+        lastQualityResize = now; slowSamples = 0; resize();
+      } else if (now - lastQualityResize > 8000 && fastSamples >= 4 && adaptiveFactor < 1) {
+        adaptiveFactor = Math.min(1, adaptiveFactor + 0.05);
+        lastQualityResize = now; fastSamples = 0; resize();
+      }
     }
   }
   function render() {
-    if (presets[preset].bloom) composer.render(); else renderer.render(scene, camera);
+    if (presets[preset].bloom && composer) composer.render(); else renderer.render(scene, camera);
   }
-  return { update, render, nearestAttraction, togglePhoto, capture, beginIntro, get introActive() { return introTime > 0; }, get photoMode() { return photoMode; }, get preset() { return preset; } };
+  return { update, render, nearestAttraction, togglePhoto, setPhotoCamera, capture, beginIntro, get introActive() { return introTime > 0; }, get photoMode() { return photoMode; }, get preset() { return preset; } };
 }

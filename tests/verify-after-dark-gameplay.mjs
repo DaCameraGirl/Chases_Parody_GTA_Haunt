@@ -1,0 +1,74 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const { chromium } = require('playwright');
+const output = path.resolve(import.meta.dirname, '..', 'qa', 'gameplay-review');
+fs.mkdirSync(output, { recursive: true });
+const browser = await chromium.launch({ executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', headless: true,
+  args: ['--enable-webgl', '--use-gl=angle', '--use-angle=d3d11'] });
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+const errors = [];
+page.on('pageerror', error => errors.push(error.message));
+await page.goto('http://127.0.0.1:8000/?qa=1', { waitUntil: 'domcontentloaded' });
+await page.waitForFunction(() => {
+  const s = window.__afterDarkQA?.snapshot();
+  return s?.bodyReady && s?.clowns === 7 && s?.heroCarReady && s?.carnivalClownReady;
+}, undefined, { timeout: 30000 });
+await page.locator('#startButton').click();
+await page.waitForFunction(() => { const s = window.__afterDarkQA.snapshot(); return s.musicPlaying && s.audioState === 'running' && !s.introActive; }, undefined, { timeout: 20000 });
+const walking = await page.evaluate(() => window.__afterDarkQA.snapshot());
+const musicDiagnostics = await page.evaluate(() => window.__afterDarkQA.musicDiagnostics());
+assert.equal(walking.musicStarts, 1);
+assert(musicDiagnostics.samples > 300000 && musicDiagnostics.peak < 1 && musicDiagnostics.seamJump < .1);
+await page.evaluate(() => {
+  for (const [id, value] of [['musicVolume', '20'], ['effectsVolume', '80']]) {
+    const slider = document.getElementById(id);
+    slider.value = value;
+    slider.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+});
+await page.waitForTimeout(250);
+const volumes = await page.evaluate(() => window.__afterDarkQA.snapshot());
+assert.equal(volumes.musicLevel, .2);
+assert.equal(volumes.effectsLevel, .8);
+await page.evaluate(() => { window.__afterDarkQA.visit(20, 20, 0); window.__afterDarkQA.clearProfile(); });
+await page.keyboard.down('w');
+await page.waitForTimeout(1500);
+await page.keyboard.up('w');
+const walked = await page.evaluate(() => ({ state: window.__afterDarkQA.snapshot(), profile: window.__afterDarkQA.profile() }));
+assert(walked.state.z < 19.5, `walking stopped at z=${walked.state.z}`);
+assert(Math.abs(walked.state.musicGain - .07) < .01 && Math.abs(walked.state.effectsGain - .304) < .01);
+await page.mouse.move(700, 600);
+await page.mouse.down({ button: 'right' });
+await page.mouse.move(900, 600, { steps: 5 });
+await page.mouse.up({ button: 'right' });
+const cameraMoved = await page.evaluate(() => window.__afterDarkQA.snapshot());
+assert.notEqual(cameraMoved.inputYaw, 0);
+await page.evaluate(() => window.__afterDarkQA.stageDrive());
+await page.keyboard.press('e');
+await page.waitForFunction(() => window.__afterDarkQA.snapshot().driving);
+await page.keyboard.down('w');
+await page.waitForTimeout(3000);
+await page.keyboard.up('w');
+const driving = await page.evaluate(() => window.__afterDarkQA.snapshot());
+assert(driving.x > 25 && driving.driving && driving.heroCarReady);
+await page.keyboard.press('e');
+await page.waitForFunction(() => !window.__afterDarkQA.snapshot().driving);
+await page.evaluate(() => window.__afterDarkQA.visit(82, 44, Math.PI));
+await page.waitForFunction(() => window.__afterDarkQA.snapshot().carnivalClownState === 'chasing', undefined, { timeout: 15000 });
+const carnival = await page.evaluate(() => window.__afterDarkQA.snapshot());
+assert(carnival.carnivalClownReady);
+assert.equal(carnival.musicStarts, 1);
+assert(carnival.musicTime > walking.musicTime + 3);
+await page.screenshot({ path: path.join(output, 'carnival-encounter.png') });
+await page.evaluate(() => window.__afterDarkQA.showcaseCarnivalClown());
+await page.waitForTimeout(200);
+await page.screenshot({ path: path.join(output, 'carnival-clown-close.png') });
+await browser.close();
+assert.deepEqual(errors, []);
+const result = { walking, musicDiagnostics, volumes, walked, cameraMoved, driving, carnival, errors };
+fs.writeFileSync(path.join(output, 'gameplay.json'), JSON.stringify(result, null, 2));
+console.log(JSON.stringify({ driving: driving.x, clown: carnival.carnivalClownState, musicStarts: carnival.musicStarts, musicSeconds: carnival.musicTime, errors }));

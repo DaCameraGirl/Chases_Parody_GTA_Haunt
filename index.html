@@ -54,7 +54,7 @@
   #afterDarkControls {
     position: absolute;
     z-index: 12;
-    top: 250px;
+    top: 390px;
     left: 18px;
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -82,6 +82,7 @@
     font: inherit;
     cursor: pointer;
   }
+  #afterDarkControls input[type="range"] { width: 88px; accent-color: #ff79cc; }
   #afterDarkControls kbd { opacity: 0.6; }
   #afterDarkPerf { color: #a8bdd4; white-space: nowrap; }
   #afterDarkIntro {
@@ -1325,7 +1326,9 @@ const state = {
 };
 
 const clock = new THREE.Clock();
-const listener = { ctx: null, gain: null, musicGain: null, musicTimer: null, musicStep: 0, engineOsc: null, engineGain: null };
+const listener = { ctx: null, gain: null, musicGain: null, musicSource: null, musicPromise: null, musicStarts: 0, engineOsc: null, engineGain: null,
+  musicLevel: Number(localStorage.getItem("chase-music-volume") ?? 65) / 100,
+  effectsLevel: Number(localStorage.getItem("chase-effects-volume") ?? 70) / 100 };
 const worldBounds = 94;
 let activeCar = null;
 let runStartTime = 0;
@@ -1943,6 +1946,19 @@ createCar(-8, 11, 0, 0x7c1e31);
 createCar(14, -5, Math.PI, 0x2a5c7c);
 createCar(21, 5, Math.PI / 2, 0x5d5d5d);
 createCar(-24, -2, -Math.PI / 2, 0x463f7b);
+
+// Replace only the first car's visual model. Its group, speed, entry radius,
+// collision checks, and driving code remain the original gameplay objects.
+const heroCar = world.cars[0];
+const heroCarFallback = heroCar.group.children.slice();
+if (!(new URLSearchParams(location.search).has('qa') && new URLSearchParams(location.search).has('baseline-models'))) new GLTFLoader().load('./assets/after-dark-muscle-car.glb', gltf => {
+  for (const child of heroCarFallback) heroCar.group.remove(child);
+  gltf.scene.traverse(child => {
+    if (child.isMesh) { child.castShadow = true; child.receiveShadow = true; }
+  });
+  heroCar.group.add(gltf.scene);
+  heroCar.group.userData.upgradedModel = true;
+}, undefined, error => console.warn('Hero car GLB failed; retaining original car.', error));
 
 function createGrave(x, z, height = 1.2) {
   const head = new THREE.Mesh(
@@ -2993,6 +3009,33 @@ new GLTFLoader().load(
     if (glbSkull && glbSkull.material) {
       glbSkull.material.emissive = new THREE.Color(0xc08860);
       glbSkull.material.emissiveIntensity = 0.16;
+      if (glbSkull.material.map) {
+        // chase.glb embeds the source portrait upside down and its spherical
+        // UVs wrap most of the face around the back. Correct both in memory;
+        // the private portrait remains embedded in the existing GLB.
+        const portrait = glbSkull.material.map.image;
+        const upright = document.createElement('canvas');
+        upright.width = upright.height = 256;
+        const uctx = upright.getContext('2d');
+        uctx.translate(256, 256);
+        uctx.rotate(Math.PI);
+        uctx.drawImage(portrait, 0, 0, 256, 256);
+        const faceCanvas = document.createElement('canvas');
+        faceCanvas.width = faceCanvas.height = 256;
+        faceCanvas.getContext('2d').drawImage(upright, 50, 8, 156, 210, 0, 0, 256, 256);
+        const faceMap = new THREE.CanvasTexture(faceCanvas);
+        faceMap.colorSpace = THREE.SRGBColorSpace;
+        faceMap.flipY = false;
+        glbSkull.material.map = faceMap;
+        glbSkull.geometry = glbSkull.geometry.clone();
+        const pos = glbSkull.geometry.attributes.position;
+        const uv = new Float32Array(pos.count * 2);
+        for (let i = 0; i < pos.count; i++) {
+          uv[i * 2] = THREE.MathUtils.clamp(0.5 + pos.getX(i) / 0.92, 0, 1);
+          uv[i * 2 + 1] = THREE.MathUtils.clamp(0.5 - pos.getY(i) / 0.96, 0, 1);
+        }
+        glbSkull.geometry.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+      }
     }
 
     chaseGlbRoot = model;
@@ -3025,8 +3068,7 @@ let chaseGlbRoot = null;
 const bodyVariants = {};
 let activeBodyKey = null;
 const BODY_ANIM_FADE = 0.25;
-const CHASE_UPGRADED_HEAD_SCALE = 1.38;
-const CHASE_HEAD_OVERLAY_PARTS = new Set(["hair-afro", "nose", "chin"]);
+const CHASE_HEAD_HEIGHT_RATIO = 0.17;
 
 function loadBodyVariant(key, url, isPreferredDefault) {
   new GLTFLoader().load(
@@ -3115,14 +3157,13 @@ function loadBodyVariant(key, url, isPreferredDefault) {
       const headEndBone = model.getObjectByName("Head_end");
       if (chaseHeadTemplate && headBone && neckBone && headEndBone) {
         const headClone = chaseHeadTemplate.clone(true);
-        headClone.traverse((child) => {
-          if (child.isMesh && CHASE_HEAD_OVERLAY_PARTS.has(child.name)) {
-            child.visible = false;
-          }
-        });
         headClone.position.set(0, 0, 0);
         headClone.rotation.set(0, 0, 0);
         headClone.scale.set(1, 1, 1);
+        const chin = headClone.getObjectByName('chin');
+        if (chin) chin.visible = false;
+        const nose = headClone.getObjectByName('nose');
+        if (nose) nose.visible = false;
 
         // Size Chase's head to this body's own neck->crown span (measured
         // in the body's post-scale world units) rather than reusing the
@@ -3132,8 +3173,9 @@ function loadBodyVariant(key, url, isPreferredDefault) {
         headEndBone.updateWorldMatrix(true, false);
         headBone.updateWorldMatrix(true, false);
         const neckWorldPos = new THREE.Vector3().setFromMatrixPosition(neckBone.matrixWorld);
-        const headEndWorldPos = new THREE.Vector3().setFromMatrixPosition(headEndBone.matrixWorld);
-        const targetHeadSpan = Math.max(0.05, headEndWorldPos.y - neckWorldPos.y) * CHASE_UPGRADED_HEAD_SCALE;
+        // The pack's Head_end marker covers only a small part of its face.
+        // Fit to the full character height so the skull stays human-sized.
+        const targetHeadSpan = CHASE_TARGET_HEIGHT * CHASE_HEAD_HEIGHT_RATIO;
         const headBox = new THREE.Box3().setFromObject(headClone);
         const headOwnHeight = headBox.max.y - headBox.min.y;
 
@@ -3146,19 +3188,20 @@ function loadBodyVariant(key, url, isPreferredDefault) {
         const boneWorldScale = new THREE.Vector3();
         headBone.matrixWorld.decompose(new THREE.Vector3(), new THREE.Quaternion(), boneWorldScale);
         if (headOwnHeight > 0 && boneWorldScale.x) {
-          headClone.scale.setScalar((targetHeadSpan / headOwnHeight) / boneWorldScale.x);
+          const headScale = (targetHeadSpan / headOwnHeight) / boneWorldScale.x;
+          headClone.scale.set(headScale * 1.25, headScale, headScale * 1.18);
         }
 
-        // Likewise, a local position offset gets multiplied through that
-        // same hidden bone scale on the way to world space, so compute the
-        // desired position in world units first and let worldToLocal()
-        // invert the real (possibly weird) parent chain correctly.
-        const desiredWorldPos = new THREE.Vector3(
-          neckWorldPos.x,
-          neckWorldPos.y + targetHeadSpan * 0.08,
-          neckWorldPos.z
-        );
         headBone.add(headClone);
+        headClone.updateWorldMatrix(true, true);
+        const fittedBox = new THREE.Box3().setFromObject(headClone);
+        const fittedCenter = fittedBox.getCenter(new THREE.Vector3());
+        const currentWorldPos = headClone.getWorldPosition(new THREE.Vector3());
+        const desiredWorldPos = currentWorldPos.add(new THREE.Vector3(
+          neckWorldPos.x - fittedCenter.x,
+          neckWorldPos.y - fittedBox.min.y - targetHeadSpan * 0.35,
+          neckWorldPos.z - fittedCenter.z
+        ));
         headBone.worldToLocal(desiredWorldPos);
         headClone.position.copy(desiredWorldPos);
       }
@@ -3310,15 +3353,41 @@ new GLTFLoader().load(
     prepareDrainCreatureModel(gltf.scene, CLOWN_TARGET_HEIGHT);
     drainClownTemplate = gltf.scene;
     initDrainClowns();
+    applyCarnivalClownUpgrade();
     progressivelyLoadDrainCreatures();
   },
   undefined,
   (err) => {
     console.warn("Evil clown GLB failed to load, using fallback model.", err);
     initDrainClowns();
+    applyCarnivalClownUpgrade();
     progressivelyLoadDrainCreatures();
   }
 );
+
+// The carnival encounter keeps its existing drain state and attack logic;
+// only the final clown's appearance is swapped after its GLB streams in.
+let carnivalClownModel = null;
+function applyCarnivalClownUpgrade() {
+  if (!carnivalClownModel) return;
+  const clown = world.drainClowns.find(c => c.x === 82 && c.z === 48);
+  if (!clown || clown.group.userData.upgradedModel) return;
+  const previous = clown.group;
+  const upgraded = carnivalClownModel;
+  upgraded.position.copy(previous.position);
+  upgraded.rotation.copy(previous.rotation);
+  upgraded.visible = previous.visible;
+  scene.remove(previous);
+  scene.add(upgraded);
+  clown.group = upgraded;
+  clown.rig = collectDrainClownRig(upgraded);
+  clown.group.userData.upgradedModel = true;
+}
+if (!(new URLSearchParams(location.search).has('qa') && new URLSearchParams(location.search).has('baseline-models'))) new GLTFLoader().load('./assets/after-dark-carnival-clown.glb', gltf => {
+  prepareDrainCreatureModel(gltf.scene, 2.35);
+  carnivalClownModel = gltf.scene;
+  applyCarnivalClownUpgrade();
+}, undefined, error => console.warn('Carnival clown GLB failed; retaining original clown.', error));
 
 const noFaceMask = new THREE.Mesh(
   new THREE.SphereGeometry(0.22, 12, 12),
@@ -3382,7 +3451,7 @@ function ensureAudio() {
   }
   listener.ctx = new AudioContextCtor();
   listener.gain = listener.ctx.createGain();
-  listener.gain.gain.value = 0.38;
+  listener.gain.gain.value = 0.38 * listener.effectsLevel;
   listener.limiter = listener.ctx.createDynamicsCompressor();
   listener.limiter.threshold.value = -18;
   listener.limiter.knee.value = 12;
@@ -3392,8 +3461,9 @@ function ensureAudio() {
   listener.gain.connect(listener.limiter);
   listener.limiter.connect(listener.ctx.destination);
   listener.musicGain = listener.ctx.createGain();
-  listener.musicGain.gain.value = 1.0;
-  listener.musicGain.connect(listener.gain);
+  listener.musicGain.gain.value = 0.35 * listener.musicLevel;
+  listener.musicGain.connect(listener.limiter);
+  if (listener.ctx.state === "suspended") listener.ctx.resume().catch(() => {});
 }
 
 function playTone({ frequency = 440, frequencyEnd = frequency, duration = 0.12, type = "sine", volume = 0.4 }) {
@@ -3415,51 +3485,64 @@ function playTone({ frequency = 440, frequencyEnd = frequency, duration = 0.12, 
   osc.stop(now + duration + 0.02);
 }
 
-function playMusicVoice({ frequency = 220, frequencyEnd = frequency, duration = 0.9, type = "triangle", volume = 0.06, attack = 0.08 }) {
-  if (!listener.ctx || !listener.musicGain) {
-    return;
-  }
-  const osc = listener.ctx.createOscillator();
-  const gain = listener.ctx.createGain();
-  const now = listener.ctx.currentTime;
+function scheduleMusicVoice(ctx, output, start, { frequency, frequencyEnd = frequency, duration, type, volume, attack }) {
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  const now = start;
   osc.type = type;
   osc.frequency.setValueAtTime(frequency, now);
   osc.frequency.exponentialRampToValueAtTime(Math.max(40, frequencyEnd), now + duration);
   gain.gain.setValueAtTime(0.0001, now);
-  gain.gain.exponentialRampToValueAtTime(volume, now + attack);
+  gain.gain.exponentialRampToValueAtTime(volume, now + Math.max(0.01, attack));
   gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
   osc.connect(gain);
-  gain.connect(listener.musicGain);
+  gain.connect(output);
   osc.start(now);
   osc.stop(now + duration + 0.03);
 }
 
 function startSpookyMusic() {
-  if (!listener.ctx || listener.musicTimer) {
+  if (!listener.ctx || listener.musicSource || listener.musicPromise) {
     return;
   }
   if (listener.ctx.state === "suspended") {
     listener.ctx.resume();
   }
+  const OfflineCtor = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  if (!OfflineCtor) return;
   const bassline = [146.83, 174.61, 130.81, 164.81, 146.83, 196.0, 130.81, 174.61];
   const melody = [293.66, 261.63, 246.94, 220.0, 261.63, 329.63, 246.94, 293.66];
   const accent = [440.0, 392.0, 369.99, 329.63, 392.0, 493.88, 369.99, 440.0];
-
-  const pulse = () => {
-    const step = listener.musicStep % bassline.length;
-    playMusicVoice({ frequency: bassline[step], frequencyEnd: bassline[step] * 0.985, duration: 1.5, type: "sawtooth", volume: 0.22, attack: 0.08 });
-    playMusicVoice({ frequency: melody[step], frequencyEnd: melody[step] * 1.01, duration: 0.82, type: "triangle", volume: 0.13, attack: 0.03 });
-    if (step % 2 === 0) {
-      playMusicVoice({ frequency: accent[step], frequencyEnd: accent[step] * 1.03, duration: 0.48, type: "square", volume: 0.08, attack: 0.02 });
+  const cycleSeconds = bassline.length * 0.9;
+  const sampleRate = Math.min(listener.ctx.sampleRate, 44100);
+  const offline = new OfflineCtor(2, Math.ceil(cycleSeconds * 3 * sampleRate), sampleRate);
+  const bus = offline.createGain();
+  bus.gain.value = 0.5;
+  bus.connect(offline.destination);
+  for (let cycle = 0; cycle < 3; cycle++) {
+    for (let step = 0; step < bassline.length; step++) {
+      const at = cycle * cycleSeconds + step * 0.9;
+      scheduleMusicVoice(offline, bus, at, { frequency: bassline[step], frequencyEnd: bassline[step] * 0.985, duration: 1.5, type: "sawtooth", volume: 0.22, attack: 0.08 });
+      scheduleMusicVoice(offline, bus, at, { frequency: melody[step], frequencyEnd: melody[step] * 1.01, duration: 0.82, type: "triangle", volume: 0.13, attack: 0.03 });
+      if (step % 2 === 0) scheduleMusicVoice(offline, bus, at, { frequency: accent[step], frequencyEnd: accent[step] * 1.03, duration: 0.48, type: "square", volume: 0.08, attack: 0.02 });
+      if (step === 3 || step === 7) scheduleMusicVoice(offline, bus, at, { frequency: accent[step] * 0.5, frequencyEnd: accent[step] * 0.48, duration: 1.9, type: "sine", volume: 0.09, attack: 0.12 });
     }
-    if (step === 3 || step === 7) {
-      playMusicVoice({ frequency: accent[step] * 0.5, frequencyEnd: accent[step] * 0.48, duration: 1.9, type: "sine", volume: 0.09, attack: 0.12 });
+  }
+  listener.musicPromise = offline.startRendering().then(rendered => {
+    const length = Math.round(cycleSeconds * sampleRate);
+    const buffer = listener.ctx.createBuffer(2, length, sampleRate);
+    const offset = length;
+    for (let channel = 0; channel < 2; channel++) {
+      buffer.copyToChannel(rendered.getChannelData(channel).subarray(offset, offset + length), channel);
     }
-    listener.musicStep += 1;
-  };
-
-  pulse();
-  listener.musicTimer = window.setInterval(pulse, 900);
+    const source = listener.ctx.createBufferSource();
+    source.buffer = buffer;
+    source.loop = true;
+    source.connect(listener.musicGain);
+    source.start();
+    listener.musicSource = source;
+    listener.musicStarts += 1;
+  }).catch(error => console.warn("Music buffer failed to render", error));
 }
 
 function soundThrow() {
@@ -5666,7 +5749,7 @@ function updateAtmosphere(dt) {
   }
 
   const rainPositionsAttr = rain.geometry.attributes.position;
-  for (let i = 0; i < rainCount; i++) {
+  for (let i = 0; i < (rain.userData.activeCount || rainCount); i++) {
     const index = i * 3;
     rainPositions[index + 1] -= rainVelocity[i] * dt;
     rainPositions[index] += dt * 1.6;
@@ -5925,21 +6008,76 @@ function runQueuedActions() {
   }
 }
 
-const afterDark = createAfterDark({ scene, renderer, camera, world, chase, state, input, showToast, ensureAudio, listener });
+const afterDark = createAfterDark({ scene, renderer, camera, world, chase, state, input, showToast, ensureAudio, listener, rain, rainCount });
+const qaFrameSamples = [];
+let lastQaFrameStarted = 0;
 if (new URLSearchParams(location.search).has('qa')) {
   window.__afterDarkQA = {
     visit(x, z, yaw = input.yaw) { chase.position.set(x, 0, z); input.yaw = yaw; updateCamera(1); },
+    stageDrive() {
+      const car = world.cars[0];
+      car.group.position.set(20, 0, 20);
+      car.group.rotation.y = 0;
+      car.speed = 0;
+      chase.position.set(20, 0, 20);
+      state.health = 100;
+      state.fear = 0;
+      updateCamera(1);
+    },
+    frameChase(yaw, pitch, distance, targetHeight) {
+      if (!afterDark.photoMode) afterDark.togglePhoto();
+      afterDark.setPhotoCamera(yaw, pitch, distance, targetHeight);
+    },
+    showcaseCarnivalClown() {
+      const clown = world.drainClowns.find(c => c.x === 82 && c.z === 48);
+      world.cars[0].group.visible = false;
+      chase.position.set(-60, 0, -60);
+      chase.visible = false;
+      state.driving = false;
+      clown.group.position.set(-60, 0, -59);
+      clown.group.rotation.y = Math.PI;
+      clown.group.visible = true;
+      if (!afterDark.photoMode) afterDark.togglePhoto();
+      afterDark.setPhotoCamera(Math.PI, 0, 6, 1.15);
+    },
+    showcaseHeroCar() {
+      const car = world.cars[0];
+      car.group.position.set(20, 0, 20);
+      car.group.rotation.y = 0;
+      chase.position.set(20, 0, 20);
+      chase.visible = false;
+      state.driving = true;
+      if (!afterDark.photoMode) afterDark.togglePhoto();
+      afterDark.setPhotoCamera(0, 0.12, 5, 0.8);
+    },
+    clearProfile() { qaFrameSamples.length = 0; lastQaFrameStarted = 0; },
+    cameraPose() { return { position: camera.position.toArray(), quaternion: camera.quaternion.toArray() }; },
+    musicDiagnostics() {
+      const data = listener.musicSource?.buffer?.getChannelData(0);
+      if (!data) return null;
+      let peak = 0;
+      for (const sample of data) peak = Math.max(peak, Math.abs(sample));
+      return { samples: data.length, peak, seamJump: Math.abs(data[0] - data[data.length - 1]), sourceStarts: listener.musicStarts };
+    },
+    inspectCarnivalClown() { const c = world.drainClowns.find(c => c.x === 82 && c.z === 48); const a = []; c.group.traverse(o => { if (o.isMesh) { const b = new THREE.Box3().setFromObject(o); a.push({ name: o.name, visible: o.visible, center: b.getCenter(new THREE.Vector3()).toArray(), size: b.getSize(new THREE.Vector3()).toArray() }); } }); return a; },
+    profile() {
+      const sorted = key => qaFrameSamples.map(s => s[key]).sort((a, b) => a - b);
+      const percentile = (values, p) => values.length ? values[Math.min(values.length - 1, Math.floor(values.length * p))] : null;
+      return { samples: qaFrameSamples.length, intervalP50: percentile(sorted('interval'), 0.5), intervalP95: percentile(sorted('interval'), 0.95), updateP95: percentile(sorted('update'), 0.95), renderP95: percentile(sorted('render'), 0.95), drawCalls: renderer.info.render.calls, triangles: renderer.info.render.triangles };
+    },
     snapshot() {
       const p = activeCar?.group.position || chase.position;
       const blockers = world.solids.filter(s => Math.hypot(p.x - clamp(p.x, s.minX, s.maxX), p.z - clamp(p.z, s.minZ, s.maxZ)) < 1.55).length;
-      return { x: chase.position.x, z: chase.position.z, driving: state.driving, started: state.started, ended: state.ended, inputForward: input.forward, inputLocked: input.locked, carSpeed: activeCar?.speed || 0, blockers, preset: afterDark.preset, attraction: afterDark.nearestAttraction()?.label || null };
+      const carnivalClown = world.drainClowns.find(c => c.x === 82 && c.z === 48);
+      return { x: chase.position.x, z: chase.position.z, driving: state.driving, started: state.started, ended: state.ended, introActive: afterDark.introActive, inputForward: input.forward, inputYaw: input.yaw, inputLocked: input.locked, carSpeed: activeCar?.speed || 0, blockers, musicPlaying: !!listener.musicSource, musicStarts: listener.musicStarts, musicTime: listener.ctx?.currentTime || 0, audioState: listener.ctx?.state || null, musicLevel: listener.musicLevel, effectsLevel: listener.effectsLevel, musicGain: listener.musicGain?.gain.value ?? null, effectsGain: listener.gain?.gain.value ?? null, bodyReady: !!activeBodyKey, clowns: world.drainClowns.length, heroCarReady: !!world.cars[0].group.userData.upgradedModel, carnivalClownReady: !!carnivalClown?.group.userData.upgradedModel, carnivalClownState: carnivalClown?.state || null, preset: afterDark.preset, attraction: afterDark.nearestAttraction()?.label || null };
     }
   };
 }
 
 function tick() {
   requestAnimationFrame(tick);
-  const dt = Math.min(clock.getDelta(), 0.033);
+  const frameStarted = performance.now();
+  const dt = Math.min(clock.getDelta(), 0.08);
 
   if (state.started && !state.ended && !state.win && !afterDark.photoMode && !afterDark.introActive) {
     state.eggCooldown = Math.max(0, state.eggCooldown - dt);
@@ -6003,7 +6141,17 @@ function tick() {
   updateStatusUI();
   updateMissionPanel();
   afterDark.update(dt, clock.elapsedTime);
+  if (afterDark.photoMode) {
+    targetArrow.visible = false;
+    missionArrow.visible = false;
+  }
+  const renderStarted = performance.now();
   afterDark.render();
+  if (window.__afterDarkQA) {
+    qaFrameSamples.push({ interval: lastQaFrameStarted ? frameStarted - lastQaFrameStarted : 0, update: renderStarted - frameStarted, render: performance.now() - renderStarted });
+    if (qaFrameSamples.length > 180) qaFrameSamples.shift();
+    lastQaFrameStarted = frameStarted;
+  }
 }
 
 const bestScoreLine = document.getElementById("bestScoreLine");

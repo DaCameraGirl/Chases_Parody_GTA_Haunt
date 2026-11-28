@@ -8,12 +8,16 @@ Playable review URL: https://dacameragirl.github.io/Chases_Parody_GTA_Haunt_Afte
 
 ## Implemented milestone
 
+- Rebuilt the looping music as a pre-rendered 7.2-second Web Audio buffer with one persistent source, a limiter and separate music/effects gains. The QA buffer has 317,520 samples, a 0.155 peak and a 0.00022 seam jump. Gameplay QA observed one source while walking, driving and entering the carnival; it verified the two gain controls independently.
+- Refit Chase's own 3D head to the animated body's neck and corrected the embedded portrait's orientation and frontal UV projection in memory. The source portrait remains inside `chase.glb`; no separate private image is shipped. Review captures are in `qa/chase-review/`.
+- Frame profiling separates simulation and renderer work. On the tested GPU, the slow end of the gameplay update is about 1 ms, while rendering and browser frame pacing dominate. Low/Medium now skip postprocessing, dynamic shadows, district point lights, excess rain updates and nonessential smoke. Presets use stable light counts to prevent shader compilation hitches during the drive.
 - Connected eastbound road and walkable haunted carnival district with a Ferris wheel, carousel, booths, funhouse, gate, lights, smoke and two additional clown encounters.
 - Existing mission map, player controls, vehicles, health, fear, shops and side mission remain in place.
 - Procedural skyline with instanced windows, neon signs, wet asphalt materials, puddles, lit props and denser night lighting.
-- Original cars have reflective paint, visible seats and trim, functional front and brake lighting, changeable underglow (`U` while driving), and speed-triggered tire smoke on Medium or above.
+- The first drivable car now uses an original, batched 3D muscle car GLB with bodywork, tinted cabin, seats, rims and exhaust. Its existing driving group, entry radius and collision code remain in place. Other cars retain their existing visuals and lighting. Underglow (`U`) and tire smoke remain available.
+- One carnival drain clown now uses an original 3D GLB with modeled face, hair, suit, gloves and shoes. Its existing drain emergence, pursuit, attack and damage logic remain in place.
 - Animated title, short opening camera sequence, revised HUD palette, minimap, photo mode (`P`), screenshot (`C`), and Low/Medium/High/Ultra presets.
-- Procedural floating-point night environment provides HDR reflections. Bloom is available from Medium upward, dynamic shadows from High upward, and ambient occlusion from Ultra. Low disables all three. Adaptive pixel ratio reacts to measured frame rate.
+- Procedural floating-point night environment provides HDR reflections on High and Ultra. Bloom starts at High; dynamic shadows and ambient occlusion are reserved for Ultra. Low and Medium use stable, simpler lighting and no postprocessing. Adaptive pixel ratio reacts to measured frame rate.
 - Ferris wheel and carousel switch to simpler distant 3D geometry. Creature GLBs now load and replace fallback models progressively after the clown encounters appear.
 - Desktop and mobile layouts are both exercised by the browser regression script.
 
@@ -26,16 +30,27 @@ node tests/after-dark-browser.mjs
 
 The browser test uses installed Chrome and Playwright. It checks startup, WebGL, walking, car entry and driving, exit, graphics switching, photo capture, carnival interaction and mobile controls. It writes actual screenshots, `gameplay.webm`, and `metrics.json` under `qa/after-dark/`. It uses `?qa=1` to skip the cinematic intro and move to the carnival for repeatable captures. Baseline comparison is made with `baseline-preview.html` generated from the pre-edition commit; this temporary file is not part of the edition.
 
-The same regression also passed against the hosted review URL with zero JavaScript errors and zero missing resources. Set `AFTER_DARK_URL` to that URL and `SKIP_BASELINE=1` to repeat it; the hosted run writes to `qa/hosted-preview/`.
+The local desktop and mobile regression passed with zero JavaScript errors and zero missing resources. That runner uses SwiftShader, so its 2 fps result is only a software smoke test. To check the hosted preview, set `AFTER_DARK_URL` to the preview URL and `SKIP_BASELINE=1`; output goes to `qa/hosted-preview/`.
 
-Latest measured local run: startup controls ready in 18,028 ms; first frame after edition setup in 887 ms; 23 MB JavaScript heap; 2 fps on Chrome SwiftShader software WebGL. A separate baseline run in the same browser measured 2 fps. Earlier local and hosted runs loaded in about 9 seconds, so startup time varied substantially. These figures are recorded in [`metrics.json`](qa/after-dark/metrics.json); they do not represent GPU hardware performance. The test reported zero JavaScript errors and zero missing resources.
+### Real GPU drive profile
 
-Evidence: [before](qa/after-dark/before-start.png), [after](qa/after-dark/after-start.png), [carnival](qa/after-dark/carnival-gameplay.png), [mobile](qa/after-dark/mobile-gameplay.png), and [recorded gameplay](qa/after-dark/gameplay.webm). The before and after startup captures use the same 1280 × 720 viewport and the game's initial camera position.
+Chrome headless used ANGLE D3D11 on **AMD Radeon(TM) Graphics (0x00001506)** at 1920 × 1080. The seven-second drive starts at `(20, 20)`, holds W for 3 seconds, steers with D and W for 0.75 seconds, then holds W for 3.25 seconds into the carnival. `?qa=1&baseline-models` keeps the old car and clown visuals for the before run. Both runs use the same inputs and final rendering logic. Their endpoints vary with frame pacing, especially on High and Ultra. FPS is `1000 / median frame interval`; p95 is the slow frame interval.
+
+| Preset | Old models median FPS | New models median FPS | New p95 frame | New visual assets ready | JS heap at end |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Low | 54 | 55 | 27 ms | 7.0 s | 30 MB |
+| Medium | 38 | 31 | 44 ms | 3.3 s | 39 MB |
+| High | 24 | 22 | 86 ms | 14.2 s | 34 MB |
+| Ultra | 12 | 10 | 212 ms | 19.0 s | 30 MB |
+
+These are individual runs, not a statistically stable benchmark. Loading varies with HTTP cache and shader compilation; only JavaScript heap was measurable, not GPU memory. Low and Medium clear a 30 FPS median on this GPU, but their slower frames remain visible. High and Ultra are not playable settings on this integrated GPU. The 60 FPS hardware target remains unverified.
+
+Raw results: [before Low/Medium](qa/performance-tuned-carnival-before/metrics.json), [before High/Ultra](qa/performance-optimized-before-high/metrics.json), [after all presets](qa/performance-optimized-after/metrics.json). The [recorded Medium drive](qa/performance-optimized-after/medium-drive.webm) is actual browser gameplay. Exact camera pose comparisons: [car before](qa/model-comparison/car-before.png), [car after](qa/model-comparison/car-after.png), [clown before](qa/model-comparison/clown-before.png), [clown after](qa/model-comparison/clown-after.png), [camera coordinates](qa/model-comparison/camera-poses.json). Chase review views: [front](qa/chase-review/front-close.png), [side](qa/chase-review/side-close.png), [full body](qa/chase-review/full-body.png).
 
 ## Known limits and next work
 
 - Wet materials and puddles are glossy, but there are no screen-space planar reflections.
-- Cars retain the original geometric silhouettes. They have upgraded material, seat and lighting detail, but do not yet have fully modeled interiors or persistent skid marks.
-- Existing clown GLB and procedural rig are reused, with additional attack poses and encounters. A newly sculpted high-detail clown and full navigation AI are not yet present.
-- The environment is procedurally generated. Existing GLBs stream progressively, but texture compression and GLB mesh compression are not yet applied.
-- The browser test uses Chrome's software WebGL path. Its measured frame rate is a test-environment result, not a claim about device GPU performance. Manual visual review and device-specific performance testing remain necessary before a production replacement.
+- The new car has visible seats but no fully modeled working interior or persistent skid marks. The other cars still use their original geometric silhouettes.
+- The new carnival clown is more detailed than the original encounter model but retains the stylized look of the game. Full navigation AI and cinematic skeletal attacks are not yet present.
+- The new GLBs are small and use no external textures; the car uses eight material batches and the clown uses 20. Draco mesh compression and compressed textures are not applied.
+- Hardware performance varies. Low and Medium are the intended settings for the tested integrated AMD GPU; High and Ultra remain expensive there. Chase's facial likeness awaits the user's visual approval from the front, side and full-body captures.

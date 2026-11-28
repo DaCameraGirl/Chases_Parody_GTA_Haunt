@@ -7,6 +7,8 @@
 | Chase and evil clown GLBs | In-house GLB_FACTORY; see `THIRD_PARTY_LICENSES.md` | Original project assets |
 | Animated body GLBs | Quaternius Animated Men Pack; see `THIRD_PARTY_LICENSES.md` | CC0 1.0 |
 | Other creature GLBs | In-house GLB_FACTORY; see existing asset history | Original project assets |
+| `after-dark-muscle-car.glb` | Built from original Blender meshes by `tools/build_feature_models.py`; eight material batches, no external textures | Original project asset |
+| `after-dark-carnival-clown.glb` | Built from original Blender meshes by `tools/build_feature_models.py`; 20 material batches with named pose pivots for the existing encounter | Original project asset |
 | Three.js 0.160.0 and example modules | threejs.org via jsDelivr | MIT |
 | Google Fonts (Azeret Mono, Bungee, Space Grotesk) | Google Fonts | Open Font License; served by Google Fonts |
 
