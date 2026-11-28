@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chase's Halloween Heat</title>
+<title>Chase's Parody GTA Haunt 2.0: After Dark Edition</title>
 <meta name="description" content="A stormy Halloween parody game where Chase raids the neighborhood, dodges No-Face, and makes it home alive.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,10 +13,10 @@
     --bg-top: #070b16;
     --bg-bottom: #12030a;
     --panel: rgba(8, 12, 25, 0.76);
-    --panel-border: rgba(255, 153, 71, 0.34);
-    --accent: #ff8f3d;
-    --accent-hot: #ff543d;
-    --accent-cool: #7cf4da;
+    --panel-border: rgba(255, 89, 186, 0.42);
+    --accent: #ff58b5;
+    --accent-hot: #ff3e6a;
+    --accent-cool: #65dcff;
     --danger: #ff485d;
     --muted: #aeb6d0;
     --ink: #f6ede6;
@@ -49,6 +49,89 @@
     height: 100dvh;
     cursor: crosshair;
     touch-action: none;
+  }
+
+  #afterDarkControls {
+    position: absolute;
+    z-index: 12;
+    top: 250px;
+    left: 18px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 340px;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    color: #f9e9ff;
+    background: rgba(9, 8, 26, 0.82);
+    border: 1px solid rgba(255, 92, 191, 0.48);
+    border-radius: 10px;
+    box-shadow: 0 0 24px rgba(255, 40, 151, 0.15);
+    font: 600 11px/1.3 "Azeret Mono", monospace;
+  }
+  #afterDarkControls .ad-title { color: #ff79cc; letter-spacing: 0.12em; white-space: nowrap; }
+  #afterDarkControls .ad-title, #afterDarkPerf { grid-column: 1 / -1; }
+  #afterDarkControls .ad-title small { color: #87dcff; }
+  #afterDarkControls label { display: flex; align-items: center; gap: 5px; }
+  #afterDarkControls select, #afterDarkControls button {
+    border: 1px solid rgba(131, 207, 255, 0.35);
+    border-radius: 5px;
+    color: #f9e9ff;
+    background: #202139;
+    padding: 5px 7px;
+    font: inherit;
+    cursor: pointer;
+  }
+  #afterDarkControls kbd { opacity: 0.6; }
+  #afterDarkPerf { color: #a8bdd4; white-space: nowrap; }
+  #afterDarkIntro {
+    position: absolute;
+    z-index: 14;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    opacity: 0;
+    pointer-events: none;
+    color: #fff4fc;
+    background: linear-gradient(90deg, rgba(7, 5, 21, .62), transparent 70%);
+    text-shadow: 0 0 32px #ff4eae;
+    transition: opacity .6s;
+    font-family: "Azeret Mono", monospace;
+    letter-spacing: .25em;
+  }
+  #afterDarkIntro.active { opacity: 1; }
+  #afterDarkIntro strong { font: 900 clamp(3rem, 11vw, 9rem)/1 Bungee, sans-serif; letter-spacing: .03em; }
+  #afterDarkIntro small { color: #80dfff; }
+  #afterDarkMap {
+    position: absolute;
+    z-index: 9;
+    right: 18px;
+    top: 372px;
+    width: 96px;
+    height: 96px;
+    border-radius: 11px;
+    box-shadow: 0 0 24px rgba(255, 60, 160, 0.28);
+    pointer-events: none;
+  }
+  #centerCard:not(.hidden) h2 {
+    color: #fff5fc;
+    text-shadow: 0 0 12px #ff4ba5, 0 0 34px #943bea;
+    animation: afterDarkTitle 3s ease-in-out infinite alternate;
+  }
+  @keyframes afterDarkTitle {
+    from { text-shadow: 0 0 12px #ff4ba5, 0 0 34px #943bea; letter-spacing: 0; }
+    to { text-shadow: 0 0 22px #ff5cc4, 0 0 54px #408dff; letter-spacing: .045em; }
+  }
+  .photo-mode #hud, .photo-mode #touchControls, .photo-mode #crosshair, .photo-mode #afterDarkMap, .photo-mode #bodySwitcher, .photo-mode #toast { opacity: 0; pointer-events: none; }
+  .photo-mode #afterDarkControls { opacity: 0.8; }
+  @media (max-width: 760px) {
+    #afterDarkControls { left: 8px; top: auto; bottom: 8px; right: 8px; width: auto; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 6px; }
+    #afterDarkPerf { display: none; }
+    #afterDarkControls .ad-title { font-size: 10px; }
+    #afterDarkMap { width: 96px; height: 96px; right: 8px; top: auto; bottom: 94px; }
   }
 
   .overlay {
@@ -930,7 +1013,7 @@
       <button class="cardToggle" type="button" data-target="brandBody">_</button>
     </div>
     <div class="cardBody" id="brandBody">
-      <h1>Halloween Heat</h1>
+       <h1>After Dark Edition</h1>
       <p>Chase has one bad idea: loot the stash-rich blocks, dodge No-Face, hit the beacon, and get back to the safehouse before the whole street goes feral.</p>
     </div>
   </section>
@@ -1069,9 +1152,9 @@
 </div>
 
 <section class="panel" id="centerCard">
-  <span class="eyebrow">Single-file browser game</span>
-  <h2>Storm the Block</h2>
-  <p>Slip Chase into a disguise, raid the block for gear, light the ritual beacon, and outrun No-Face back to the safehouse. Any parked car on the block is fair game, hop in and drive.</p>
+   <span class="eyebrow">CHASE'S PARODY GTA HAUNT 2.0</span>
+   <h2>After Dark Edition</h2>
+   <p>Neon rain. A haunted midway beyond the east road. Slip Chase into a disguise, raid the block, light the beacon, and outrun No-Face. Parked cars are still yours to drive.</p>
   <p class="score-line" id="bestScoreLine"></p>
   <div class="button-row">
     <button id="startButton" type="button">Start the Night</button>
@@ -1090,6 +1173,7 @@
 <script type="module">
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { createAfterDark } from "./after-dark.js";
 
 const canvas = document.getElementById("scene");
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
@@ -1242,7 +1326,7 @@ const state = {
 
 const clock = new THREE.Clock();
 const listener = { ctx: null, gain: null, musicGain: null, musicTimer: null, musicStep: 0, engineOsc: null, engineGain: null };
-const worldBounds = 48;
+const worldBounds = 94;
 let activeCar = null;
 let runStartTime = 0;
 const HIGH_SCORE_KEY = "chaseHalloweenHeatHighScore";
@@ -1439,7 +1523,7 @@ coolStreetFill.position.set(8, 9, -6);
 scene.add(coolStreetFill);
 
 const grass = new THREE.Mesh(
-  new THREE.PlaneGeometry(180, 180),
+  new THREE.PlaneGeometry(220, 220),
   new THREE.MeshStandardMaterial({ map: grassTexture, color: 0x5a5f5a, roughness: 1, metalness: 0 })
 );
 grass.rotation.x = -Math.PI / 2;
@@ -1448,8 +1532,8 @@ scene.add(grass);
 const asphaltMaterial = new THREE.MeshStandardMaterial({
   map: asphaltTexture,
   color: 0x232830,
-  roughness: 0.88,
-  metalness: 0.0
+  roughness: 0.23,
+  metalness: 0.45
 });
 
 function addRoad(x, z, width, depth, rotation = 0) {
@@ -2380,16 +2464,16 @@ function applyDrainClownPose(clown, mode) {
   const walkSwing = Math.sin(t * 8.5);
   const idleSwing = Math.sin(t * 2.2);
   const headBob = Math.sin(t * 3.2);
-  const intensity = mode === "walk" ? 1 : 0.28;
+  const intensity = mode === "walk" ? 1 : mode === "attack" ? 1.15 : 0.28;
 
   const pose = (part, x = 0, y = 0, z = 0) => {
     if (!part) return;
     part.object.rotation.set(part.base.x + x, part.base.y + y, part.base.z + z);
   };
 
-  pose(clown.rig.head, headBob * 0.06 * intensity, idleSwing * 0.08 * intensity, idleSwing * 0.04);
-  pose(clown.rig.leftArm, -walkSwing * 0.55 * intensity, 0, -0.08 - Math.abs(walkSwing) * 0.08 * intensity);
-  pose(clown.rig.rightArm, walkSwing * 0.55 * intensity, 0, 0.08 + Math.abs(walkSwing) * 0.08 * intensity);
+  pose(clown.rig.head, headBob * 0.06 * intensity + (mode === "attack" ? 0.18 : 0), idleSwing * 0.08 * intensity, idleSwing * 0.04);
+  pose(clown.rig.leftArm, mode === "attack" ? -0.9 + Math.sin(t * 12) * 0.18 : -walkSwing * 0.55 * intensity, 0, -0.08 - Math.abs(walkSwing) * 0.08 * intensity);
+  pose(clown.rig.rightArm, mode === "attack" ? -0.9 - Math.sin(t * 12) * 0.18 : walkSwing * 0.55 * intensity, 0, 0.08 + Math.abs(walkSwing) * 0.08 * intensity);
   pose(clown.rig.leftLeg, walkSwing * 0.48 * intensity, 0, 0);
   pose(clown.rig.rightLeg, -walkSwing * 0.48 * intensity, 0, 0);
 }
@@ -2561,7 +2645,9 @@ function initDrainClowns() {
     [-14,   4, "scorpion"],
     [ 22,  14, "monster"],
     [-6, -22, "gator"],
-    [ 18, -14, "lionfish"]
+    [ 18, -14, "lionfish"],
+    [ 63,  36, "clown"],
+    [ 82,  48, "clown"]
   ];
   for (const [x, z, creatureKey] of spots) spawnDrainClown(x, z, creatureKey);
 }
@@ -2645,7 +2731,7 @@ function updateDrainClowns(dt) {
       }
       g.position.y = 0.02 + Math.sin(c.stateTime * 7) * 0.04;
       g.rotation.y = Math.atan2(cdx, cdz);
-      applyDrainClownPose(c, "walk");
+      applyDrainClownPose(c, cdist < 1.8 ? "attack" : "walk");
 
       // damage on touch - use clown-to-Chase distance
       if (cdist < 1.25 && !state.ended && !state.win && state.started) {
@@ -2939,7 +3025,7 @@ let chaseGlbRoot = null;
 const bodyVariants = {};
 let activeBodyKey = null;
 const BODY_ANIM_FADE = 0.25;
-const CHASE_UPGRADED_HEAD_SCALE = 1.08;
+const CHASE_UPGRADED_HEAD_SCALE = 1.38;
 const CHASE_HEAD_OVERLAY_PARTS = new Set(["hair-afro", "nose", "chin"]);
 
 function loadBodyVariant(key, url, isPreferredDefault) {
@@ -3543,6 +3629,13 @@ function updatePrompt() {
 
   if (carClose && (!zoneClose || carDistance <= distance)) {
     ui.promptText.textContent = "Press E to get in the car.";
+    ui.promptCard.classList.add("on");
+    return;
+  }
+
+  const attraction = afterDark?.nearestAttraction();
+  if (attraction) {
+    ui.promptText.textContent = `Press E to interact with the ${attraction.label}.`;
     ui.promptCard.classList.add("on");
     return;
   }
@@ -4859,6 +4952,7 @@ function startGame() {
     return;
   }
   state.started = true;
+  afterDark.beginIntro();
   runStartTime = clock.elapsedTime;
   ui.centerCard.classList.add("hidden");
   ensureAudio();
@@ -5799,6 +5893,8 @@ function runQueuedActions() {
       const zoneClose = zone && distance <= zone.radius + 1.1;
       if (carClose && (!zoneClose || carDistance <= distance)) {
         enterCar(car);
+      } else if (afterDark.nearestAttraction()) {
+        afterDark.nearestAttraction().action();
       } else if (zoneClose) {
         interactWithZone(zone);
       }
@@ -5807,11 +5903,23 @@ function runQueuedActions() {
   }
 }
 
+const afterDark = createAfterDark({ scene, renderer, camera, world, chase, state, input, showToast, ensureAudio, listener });
+if (new URLSearchParams(location.search).has('qa')) {
+  window.__afterDarkQA = {
+    visit(x, z, yaw = input.yaw) { chase.position.set(x, 0, z); input.yaw = yaw; updateCamera(1); },
+    snapshot() {
+      const p = activeCar?.group.position || chase.position;
+      const blockers = world.solids.filter(s => Math.hypot(p.x - clamp(p.x, s.minX, s.maxX), p.z - clamp(p.z, s.minZ, s.maxZ)) < 1.55).length;
+      return { x: chase.position.x, z: chase.position.z, driving: state.driving, started: state.started, ended: state.ended, inputForward: input.forward, inputLocked: input.locked, carSpeed: activeCar?.speed || 0, blockers, preset: afterDark.preset, attraction: afterDark.nearestAttraction()?.label || null };
+    }
+  };
+}
+
 function tick() {
   requestAnimationFrame(tick);
   const dt = Math.min(clock.getDelta(), 0.033);
 
-  if (state.started && !state.ended && !state.win) {
+  if (state.started && !state.ended && !state.win && !afterDark.photoMode && !afterDark.introActive) {
     state.eggCooldown = Math.max(0, state.eggCooldown - dt);
     state.interactCooldown = Math.max(0, state.interactCooldown - dt);
     state.lightningTimer -= dt;
@@ -5820,9 +5928,9 @@ function tick() {
       state.lightningTimer = 6 + Math.random() * 10;
     }
 
-    if (state.driving) {
+    if (state.driving && !afterDark.photoMode) {
       driveCar(dt);
-    } else {
+    } else if (!afterDark.photoMode) {
       applyMovement(dt);
     }
     updateCandies(dt);
@@ -5872,7 +5980,8 @@ function tick() {
   refreshMissionProgress();
   updateStatusUI();
   updateMissionPanel();
-  renderer.render(scene, camera);
+  afterDark.update(dt, clock.elapsedTime);
+  afterDark.render();
 }
 
 const bestScoreLine = document.getElementById("bestScoreLine");

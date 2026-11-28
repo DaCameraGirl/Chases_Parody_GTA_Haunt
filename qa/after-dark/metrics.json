@@ -1,0 +1,11 @@
+{
+  "baselineFps": 2,
+  "loadMs": 9370,
+  "perf": "3 fps · 24 MB JS · 661ms first frame",
+  "gpuRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "title": "Chase's Parody GTA Haunt 2.0: After Dark Edition",
+  "hasWebgl": true,
+  "mobileControlsVisible": true,
+  "errors": [],
+  "missing": []
+}
