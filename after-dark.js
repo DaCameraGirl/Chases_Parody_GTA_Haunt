@@ -614,5 +614,16 @@ export function createAfterDark({ scene, renderer, camera, world, chase, state, 
   function render() {
     if (presets[preset].bloom && composer) composer.render(); else renderer.render(scene, camera);
   }
+  // Most of the added city and midway never move. Keep their world matrices
+  // cached while leaving the rides and smoke free to animate normally.
+  district.updateMatrixWorld(true);
+  const movingRoots = new Set([wheelLOD, carouselLOD, ...smoke]);
+  district.traverse(object => {
+    for (let ancestor = object; ancestor && ancestor !== district; ancestor = ancestor.parent) {
+      if (movingRoots.has(ancestor)) return;
+    }
+    object.matrixAutoUpdate = false;
+    object.matrixWorldAutoUpdate = false;
+  });
   return { update, render, nearestAttraction, togglePhoto, setPhotoCamera, capture, beginIntro, get introActive() { return introTime > 0; }, get photoMode() { return photoMode; }, get preset() { return preset; } };
 }

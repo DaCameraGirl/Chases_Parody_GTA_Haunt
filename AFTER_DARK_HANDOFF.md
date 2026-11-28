@@ -87,3 +87,17 @@ Blender inspection of the source `body-man` GLBs found a skinned body with no mo
 This is **not a stutter resolution**. Precompilation moves major work into loading and the focused Start task is gone, but the full AMD runs remain inconsistent and sometimes worse than baseline. The cold Low run had no gameplay long tasks, while Low refresh had 15 and Medium repeated had 31; some long frame gaps exceeded observed JavaScript task lengths, consistent with rendering or browser scheduling stalls. A CPU trace found shader program work as a major startup cost, and a separate frame-source trace recorded both 45–100 ms renders and missed animation frames with little JavaScript work. Browser load, shader preparation and GPU contention still need investigation. The test recorded JavaScript heap, not GPU memory. The main gameplay pass still works with zero JavaScript errors or missing assets on desktop and mobile under SwiftShader; its FPS is not a hardware measurement.
 
 The Pages deployment of commit `160982f` succeeded. A subsequent live browser run loaded the hosted preview, exercised walking, driving, graphics controls, photo mode, carnival interaction and mobile controls with no JavaScript errors or missing resources. A separate live AMD D3D11 capture checked both body variants during movement and disguise; [hosted views and measurements](qa/hosted-chase-review/measurements.json) are stored with the preview evidence. The hosted functional run used SwiftShader and is excluded from the AMD frame-rate table.
+
+### Static transform follow-up
+
+A later CPU sample identified repeated `updateMatrixWorld`, matrix composition and scene projection as a sizeable part of renderer CPU time. The district now caches transforms for static buildings, booths, roads, lamps and props; the Ferris wheel, carousel, horses and smoke remain dynamic. The same 60-second AMD test was rerun at 1280 × 900. These are additional single runs and should not be read as a stable benchmark.
+
+| Preset and session | p95 frame | Worst frame | 1% low | Gameplay long tasks |
+| --- | ---: | ---: | ---: | ---: |
+| Low cold | 16.8 ms | 50.0 ms | 39.1 FPS | 0 |
+| Low refresh | 16.8 ms | 50.1 ms | 44.7 FPS | 0 |
+| Medium cold | 16.9 ms | 50.0 ms | 31.6 FPS | 0 |
+| Medium refresh | 17.2 ms | 133.3 ms | 19.4 FPS | 3 |
+| Medium repeated | 33.3 ms | 733.5 ms | 8.6 FPS | 1 |
+
+Raw [Low](qa/startup-static-matrices-low/metrics.json) and [Medium](qa/startup-static-matrices-medium/metrics.json) measurements show the first ten seconds and all later frame spikes. This improves the tested Low refresh run and Medium cold run, but the Medium repeated result still fails the 30 FPS low-frame target. The stutter remains open. Gameplay, music and opening camera regression checks passed after the transform change.
