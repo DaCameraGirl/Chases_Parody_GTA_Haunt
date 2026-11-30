@@ -54,13 +54,9 @@ This is the loud, stylized, Halloween-parody version of the game: low-poly, dram
 - `Shops and pickups` support faster replay loops.
 - `Parked cars` are all driveable, hop in for a faster, GTA-style getaway.
 
-## Language Bar
+## Built With
 
-```text
-HTML        [##############------]  58%
-JavaScript  [############--------]  31%
-CSS         [#####---------------]  11%
-```
+- One main `index.html` with inline JavaScript and CSS, using Three.js. No build step.
 
 ## Controls
 
@@ -105,6 +101,14 @@ This branch is the parody browser game on purpose. It is not the branch for true
 ```text
 Chases_Halloween_Heat_Realism
 ```
+
+## After Dark Edition
+
+A bigger After Dark Edition (haunted carnival district, neon skyline, photo mode, graphics presets) is in development on the `after-dark-edition` branch. Play it at the separate preview: https://dacameragirl.github.io/Chases_Parody_GTA_Haunt_After_Dark_Preview/ . The live game above stays the original until that edition is merged.
+
+## Status and license
+
+The original parody game is live and playable. `test_button.html` and `test_simple.html` are developer test pages, not part of the game. This repository has no LICENSE file for its own code, so no license is granted. A family fan project by Angela (DaCameraGirl), built with AI coding assistants.
 
 <p align="center">
   <img src="https://capsule-render.vercel.app/api?type=waving&height=120&section=footer&color=0:120914,50:4d1025,100:b33b47" alt="Footer" />
